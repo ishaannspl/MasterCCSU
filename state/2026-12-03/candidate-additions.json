@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "date": "2026-12-03",
+  "articles": [
+    {
+      "key": "hindustan-p07-ccsu-sports-athletics-2026-07",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 7,
+      "source_sha256": "7101786b44b942a8af2c4591e4904fbce345b5d7b9ada50ad27e47a21a7507dc",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered on full page with ruler by cloud_collage_runner.",
+      "headline": "अंतर महाविद्यालयीय एथलेटिक्स में छाए मेरठ कॉलेज के खिलाड़ी",
+      "verified_source_text": "मेरठ, संवाददाता : चौधरी चरण सिंह विश्वविद्यालय की अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता",
+      "bbox_points": [
+        12.0,
+        19.0,
+        977.1,
+        781.0
+      ]
+    },
+    {
+      "key": "jagran-p18-jagran-ccsu-sadak-suraksha-2",
+      "publication": "jagran",
+      "section": "main",
+      "page": 18,
+      "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered on full page with ruler by cloud_collage_runner.",
+      "headline": "विद्यार्थियों ने निकाली सड़क सुरक्षा जागरूकता रैली",
+      "verified_source_text": "मेरठ : सीसीएसयू के विधि अध्ययन संस्थान की ओर से सड़क सुरक्षा जागरूकता रैली निकाली गई।",
+      "bbox_points": [
+        607.0,
+        215.0,
+        801.0,
+        342.0
+      ]
+    }
+  ]
+}

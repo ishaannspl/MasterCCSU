@@ -1,0 +1,263 @@
+{
+ "date": "2026-12-03",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-my-city-p02-ccef121c9814": {
+   "source_sha256": "53f9c05614c1a0ef465fe4d1cd6d16c4ee3bc7d0760b307f2203739bef344c0e",
+   "image_sha256": "3dfcb72bb45e7f5b1c4f1d468883c8007be3673561403816dfe0e32dfbf0b11e",
+   "image_size": [
+    319,
+    663
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने पात्र विद्यार्थियों को मतदाता सूची में जोड़ने की पहल शुरू की है। Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-my-city-p05-6592c1ebee9a": {
+   "source_sha256": "1cdea8d27ef2d348269320d5bff3b3e68f1b469cd7a26fc9652d9a2203189d21",
+   "image_sha256": "b30fd9f5dbc95bbd57fc744da8c6014032485242dd0bd3d7b5aaf2e9a4647356",
+   "image_size": [
+    345,
+    713
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू ने कृषि विषयों की छूटी हुई प्रयोगात्मक और मौखिक परीक्षाओं को लेकर कार्यक्रम जारी कर दिया है Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-my-city-p05-6c505a55cc7e": {
+   "source_sha256": "1cdea8d27ef2d348269320d5bff3b3e68f1b469cd7a26fc9652d9a2203189d21",
+   "image_sha256": "0e48dcd504c2fc5697cf6c5aa96122a932ac9664132184353b5ff9604f4be813",
+   "image_size": [
+    304,
+    521
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने दिसंबर में होने वाली विषम सेमेस्टर परीक्षाओं की तैयारियों तेज कर दी  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-ghaziabad-my-city-p05-fbfb68c43d60": {
+   "source_sha256": "d56756603597361b1930b6c7e98bc58a3f67a0ba4a21f467eb8700af802e197b",
+   "image_sha256": "66e6558dd71a09e9f080f08babaf1eb98f4850e302573a4b7cef843ffdbb195f",
+   "image_size": [
+    270,
+    894
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विवि की ओर से संबद्ध महाविद्यालयों में संचालित व्यावसायिक पाठ्यक्रमों की विषम सेमेस्ट Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p06-e975aa881e94": {
+   "source_sha256": "098b44ed786a19843796fc85995dea741c11dc5112dde2f2b0be252a289748ae",
+   "image_sha256": "21a37110aef099cc5ba094e8c46c8ce4e82b2a735f73829477e30ef354a97e56",
+   "image_size": [
+    3797,
+    1047
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "हाईकोर्ट द्वारा लॉ कोर्स की संबद्धता की समय सीमा तय करने से मिलेगी राहत Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "inext-main-p04-186aefb6d71d": {
+   "source_sha256": "d0b1ab5ba9cade2780f9410e6ebc8d535946f2821647e557ee78592cb2c9d323",
+   "image_sha256": "8fccb2c1205a8c292e7f239d1f7f176a5f9d32e9493034800b447056ad32a282",
+   "image_size": [
+    445,
+    942
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू के विधि अध्ययन संस्थान की ओर से सड़क सुरक्षा जागरूकता रैली निकाली गई. Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p18-0f9504841f49": {
+   "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
+   "image_sha256": "12fcd1a5fe031790c15f46e2dfde325261a1737c2983392f423e98ec7c74c834",
+   "image_size": [
+    2630,
+    3401
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने दिसंबर में होने वाली विषम सेमेस्टर परीक्षाओं की तैयारियां तेज कर दी  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p18-98a6bd637907": {
+   "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
+   "image_sha256": "5bdb4962c1fc5526623469d78fe31077ba59e778cb1c2b94774d8f7abee96426",
+   "image_size": [
+    444,
+    881
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय की सत्र 2026-27 की महिला एवं पुरुष अंतर महाविद्यालय एथलेटिक्स प्रतियोगि Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p04-4615aee01c63": {
+   "source_sha256": "48dc95ddd76ae6c63578e21a5f62f547de6d5d42e2c1156378bb9f66c2c2829f",
+   "image_sha256": "041f9a5432126020893eb8611126796882cf77b89cd643bd77af26ece8e7c759",
+   "image_size": [
+    1061,
+    1176
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएस यूनिवर्सिटी के विधि अध्ययन संस्थान द्वारा सड़क सुरक्षा जागरूकता रैली का आयोजन उत्तर प्रदेश शा Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  }
+ },
+ "layout_presentation": {
+  "reviewed": true,
+  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (photo row + hindus#0).",
+  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
+  "article_cards": {
+   "amarujala-my-city-p02-ccef121c9814": "3dfcb72bb45e7f5b1c4f1d468883c8007be3673561403816dfe0e32dfbf0b11e",
+   "amarujala-my-city-p05-6592c1ebee9a": "b30fd9f5dbc95bbd57fc744da8c6014032485242dd0bd3d7b5aaf2e9a4647356",
+   "amarujala-my-city-p05-6c505a55cc7e": "0e48dcd504c2fc5697cf6c5aa96122a932ac9664132184353b5ff9604f4be813",
+   "amarujala-ghaziabad-my-city-p05-fbfb68c43d60": "66e6558dd71a09e9f080f08babaf1eb98f4850e302573a4b7cef843ffdbb195f",
+   "hindustan-main-p06-e975aa881e94": "21a37110aef099cc5ba094e8c46c8ce4e82b2a735f73829477e30ef354a97e56",
+   "inext-main-p04-186aefb6d71d": "8fccb2c1205a8c292e7f239d1f7f176a5f9d32e9493034800b447056ad32a282",
+   "jagran-main-p18-0f9504841f49": "12fcd1a5fe031790c15f46e2dfde325261a1737c2983392f423e98ec7c74c834",
+   "jagran-main-p18-98a6bd637907": "5bdb4962c1fc5526623469d78fe31077ba59e778cb1c2b94774d8f7abee96426",
+   "janwani-main-p04-4615aee01c63": "041f9a5432126020893eb8611126796882cf77b89cd643bd77af26ece8e7c759"
+  },
+  "frames": {
+   "janwani-main-p04-4615aee01c63": [
+    60,
+    980,
+    701,
+    1755
+   ],
+   "hindustan-main-p06-e975aa881e94": [
+    706,
+    980,
+    3272,
+    1755
+   ],
+   "jagran-main-p18-0f9504841f49": [
+    60,
+    1760,
+    1266,
+    3390
+   ],
+   "amarujala-my-city-p05-6592c1ebee9a": [
+    1271,
+    1760,
+    2028,
+    3390
+   ],
+   "amarujala-ghaziabad-my-city-p05-fbfb68c43d60": [
+    2033,
+    1760,
+    2506,
+    3390
+   ],
+   "inext-main-p04-186aefb6d71d": [
+    2511,
+    1760,
+    2900,
+    2650
+   ],
+   "amarujala-my-city-p05-6c505a55cc7e": [
+    2511,
+    2655,
+    2900,
+    3390
+   ],
+   "jagran-main-p18-98a6bd637907": [
+    2905,
+    1760,
+    3272,
+    2555
+   ],
+   "amarujala-my-city-p02-ccef121c9814": [
+    2905,
+    2560,
+    3272,
+    3390
+   ]
+  }
+ }
+}
