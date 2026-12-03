@@ -41,8 +41,11 @@ from ccsu_pipeline.common import family  # noqa: E402
 from ccsu_pipeline.headlines import headline_card  # noqa: E402
 
 if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)
+
+_SKIP_MODELS: dict[str, float] = {}
+_GOOD_MODEL: str | None = None
 
 
 def ist_today() -> str:
@@ -82,17 +85,33 @@ def gemini_api_key() -> str:
     return key
 
 
-def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float = 0.1) -> dict | list:
-    """Call Gemini Vision REST API using gemini_agent model selection + retries."""
+def _ordered_models() -> list[str]:
     key = gemini_api_key()
     cfg = GA.load_config()
-    models = GA.candidate_models(key, cfg)
+    now = time.time()
+    base = list(GA.candidate_models(key, cfg))
+    if "gemini-3-flash-preview" not in base:
+        lite_idx = next((i for i, m in enumerate(base) if "lite" in m), len(base))
+        base.insert(lite_idx, "gemini-3-flash-preview")
+    avail = [m for m in base if _SKIP_MODELS.get(m, 0.0) <= now]
+    if not avail:
+        avail = list(base)
+    if _GOOD_MODEL and _GOOD_MODEL in avail:
+        avail.remove(_GOOD_MODEL)
+        avail.insert(0, _GOOD_MODEL)
+    return avail
+
+
+def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float = 0.1) -> dict | list:
+    """Call Gemini Vision REST API with dead-model cooldown and fast failover."""
+    global _GOOD_MODEL
+    key = gemini_api_key()
     parts: list[dict] = [{"text": prompt}]
     for im in images:
         buf = io.BytesIO()
         copy = im.convert("RGB")
-        copy.thumbnail((1800, 1800))
-        copy.save(buf, format="JPEG", quality=88)
+        copy.thumbnail((1500, 1500))
+        copy.save(buf, format="JPEG", quality=86)
         parts.append({"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode("ascii")}})
 
     body = json.dumps({
@@ -101,29 +120,44 @@ def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float 
     }).encode("utf-8")
 
     last_err = None
-    for model in models:
+    for model in _ordered_models():
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for attempt in range(2):
+            t0 = time.time()
             req = urllib.request.Request(
                 url,
                 data=body,
                 headers={"Content-Type": "application/json", "x-goog-api-key": key},
             )
             try:
-                with urllib.request.urlopen(req, timeout=240) as resp:
+                with urllib.request.urlopen(req, timeout=15) as resp:
                     data = json.loads(resp.read().decode("utf-8"))
                 txt = data["candidates"][0]["content"]["parts"][0]["text"]
                 txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", txt.strip(), flags=re.S)
-                return json.loads(txt)
+                parsed = json.loads(txt)
+                _GOOD_MODEL = model
+                print(f"[gemini] ok model={model} elapsed={time.time()-t0:.1f}s imgs={len(images)}", flush=True)
+                return parsed
             except urllib.error.HTTPError as exc:
                 err_txt = exc.read().decode("utf-8", errors="replace")
-                last_err = f"{model} HTTP {exc.code}: {err_txt[:200]}"
-                if exc.code in (429, 503):
-                    time.sleep(5 * (attempt + 1))
+                last_err = f"{model} HTTP {exc.code}: {err_txt[:180]}"
+                print(f"[gemini] fail {model} HTTP {exc.code} in {time.time()-t0:.1f}s", flush=True)
+                if exc.code == 429 and attempt == 0:
+                    time.sleep(2)
                     continue
+                if exc.code in (429, 503, 500, 404):
+                    cooldown = 600 if exc.code == 503 else (120 if exc.code == 429 else 3600)
+                    _SKIP_MODELS[model] = time.time() + cooldown
+                    if _GOOD_MODEL == model:
+                        _GOOD_MODEL = None
                 break
             except Exception as exc:
                 last_err = f"{model} {type(exc).__name__}: {exc}"
+                print(f"[gemini] err {model} {type(exc).__name__} in {time.time()-t0:.1f}s: {exc}", flush=True)
+                if isinstance(exc, TimeoutError) or "timed out" in str(exc).lower():
+                    _SKIP_MODELS[model] = time.time() + 180
+                    if _GOOD_MODEL == model:
+                        _GOOD_MODEL = None
                 break
     raise RuntimeError(f"All Gemini models failed: {last_err}")
 
@@ -192,57 +226,106 @@ def discover_missed_stories(work_dir: Path, date_str: str) -> int:
             key = (pub_dir.name, p["section"], int(p["page"]))
             pages_seen[key] = {"pub": pub_dir.name, "section": p["section"], "page": int(p["page"]), "sha": p["source_sha256"]}
 
-    additions = []
+    page_items = []
     for (pub, sec, pg_num), info in sorted(pages_seen.items()):
         pdf_path = work_dir / "cache" / pub / date_str / f"page-{pg_num:02d}.pdf"
         if not pdf_path.exists():
             continue
         existing = [c for c in cands if c["publication"] == pub and c["section"] == sec and int(c["page"]) == pg_num]
         existing_desc = "\n".join(
-            f"- {c['id']}: bbox={[round(v) for v in c['bbox_points']]} text={(c.get('crop_text') or c.get('context_text') or '')[:140]}"
+            f"  - {c['id']}: bbox={[round(v) for v in c['bbox_points']]} text={(c.get('crop_text') or c.get('context_text') or '')[:120]}"
             for c in existing
-        ) or "(none)"
-
+        ) or "  (none)"
         with pymupdf.open(pdf_path) as doc:
             pw, ph = round(doc[0].rect.width, 1), round(doc[0].rect.height, 1)
+        page_items.append({
+            "pub": pub, "sec": sec, "page": pg_num, "sha": info["sha"],
+            "pdf_path": pdf_path, "pw": pw, "ph": ph, "existing_desc": existing_desc,
+            "existing_boxes": [c["bbox_points"] for c in existing],
+        })
 
-        page_img = render_ruler_region(pdf_path, None, scale=1.5, step=50)
-        prompt = f"""You are inspecting a full Hindi newspaper page ({pub}, section={sec}, page={pg_num}, size={pw}x{ph} PDF points).
+    def _overlap_ratio(a: list[float], b: list[float]) -> float:
+        ix0, iy0 = max(a[0], b[0]), max(a[1], b[1])
+        ix1, iy1 = min(a[2], b[2]), min(a[3], b[3])
+        if ix1 <= ix0 or iy1 <= iy0:
+            return 0.0
+        inter = (ix1 - ix0) * (iy1 - iy0)
+        area_a = max(1.0, (a[2] - a[0]) * (a[3] - a[1]))
+        area_b = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
+        return inter / min(area_a, area_b)
+
+    additions = []
+    batch_size = 2
+    banner_font = load_font(20)
+    for b_start in range(0, len(page_items), batch_size):
+        batch = page_items[b_start:b_start + batch_size]
+        imgs = []
+        page_blocks = []
+        for idx, it in enumerate(batch, 1):
+            im = render_ruler_region(it["pdf_path"], None, scale=1.5, step=50)
+            dr = ImageDraw.Draw(im)
+            dr.rectangle([120, 4, 420, 34], fill=(190, 0, 0))
+            dr.text((128, 7), f"IMAGE #{idx}: {it['pub']} p{it['page']}", fill=(255, 255, 255), font=banner_font)
+            imgs.append(im)
+            page_blocks.append(
+                f"Image #{idx}: pub={it['pub']}, section={it['sec']}, page={it['page']}, size={it['pw']}x{it['ph']} PDF points\n"
+                f"Existing OCR candidates (DO NOT re-add these):\n{it['existing_desc']}"
+            )
+        labels = ", ".join(f"{it['pub']} p{it['page']}" for it in batch)
+        print(f"[discover] batch {b_start // batch_size + 1}/{(len(page_items) + batch_size - 1) // batch_size}: {labels}", flush=True)
+
+        prompt = f"""You are inspecting {len(batch)} full Hindi newspaper page(s). Each image is labeled IMAGE #1 or IMAGE #2 at the top.
 Red vertical lines/numbers = X in PDF points; blue horizontal lines/numbers = Y in PDF points.
 
-Existing OCR-detected candidates on this page:
-{existing_desc}
+{chr(10).join(page_blocks)}
 
-TASK: Find ONLY positive or neutral CCSU (चौधरी चरण सिंह विश्वविद्यालय / सीसीएसयू / कुलपति प्रो. संगीता शुक्ला) news stories on this page that are NOT already covered by the existing candidates above.
+TASK: Find ONLY positive or neutral CCSU (चौधरी चरण सिंह विश्वविद्यालय / सीसीएसयू / कुलपति प्रो. संगीता शुक्ला) news stories on any of these pages that are NOT already covered by the existing candidates above.
 Rules:
-- Do NOT include exam cheating (नकल / अनुचित साधन दंड सूची), protests/gherao (हंगामा/घेराव), degree error complaints, or allegations/complaints (आरोप/शिकायतें).
-- Do NOT duplicate an existing candidate that already covers that story.
+- STRICTLY match image_index (1 or 2) to the IMAGE # banner at the top of that page!
+- Do NOT include exam cheating (नकल / अनुचित साधन दंड सूची), protests/gherao (हंगामा/घेराव), degree error complaints, allegations/complaints, tenders/ads (निविदा/टेंडर), or non-CCSU stories.
+- Do NOT duplicate or overlap an existing candidate listed above.
 - Keep CCSU-organized sports tournaments (अंतर महाविद्यालय) and CCSU campus/department events (e.g. विधि अध्ययन संस्थान, परीक्षा केंद्र, प्रैक्टिकल).
-- Give tight [left, top, right, bottom] in PDF points from the rulers (include the full headline, all columns, and any belonging photo).
+- Give TIGHT [left, top, right, bottom] in PDF points from that page's rulers enclosing ONLY that one story (do NOT bleed into neighbouring boxes/ads).
 
 Return JSON:
 {{"missed": [
-  {{"key": "short-slug", "headline": "exact Hindi headline", "verified_source_text": "exact 1-2 lines naming CCSU", "bbox_points": [L, T, R, B]}}
+  {{"image_index": 1, "key": "short-slug", "headline": "exact Hindi headline", "verified_source_text": "exact 1-2 lines naming CCSU", "bbox_points": [L, T, R, B]}}
 ]}}
 If nothing was missed, return {{"missed": []}}."""
 
-        resp = call_gemini_json(prompt, [page_img])
-        for i, item in enumerate(resp.get("missed") or []):
+        resp = call_gemini_json(prompt, imgs)
+        missed_list = resp.get("missed") if isinstance(resp, dict) else []
+        for i, item in enumerate(missed_list or []):
+            if not isinstance(item, dict):
+                continue
             box = item.get("bbox_points")
             if not (isinstance(box, list) and len(box) == 4):
                 continue
-            slug = re.sub(r"[^a-z0-9-]+", "-", f"{pub}-p{pg_num:02d}-{item.get('key', i)}").strip("-")
+            img_idx = int(item.get("image_index") or 1) - 1
+            if img_idx < 0 or img_idx >= len(batch):
+                continue
+            it = batch[img_idx]
+            pw, ph = it["pw"], it["ph"]
+            clean_box = [max(0.0, min(pw, float(box[0]))), max(0.0, min(ph, float(box[1]))), max(0.0, min(pw, float(box[2]))), max(0.0, min(ph, float(box[3])))]
+            if (clean_box[2] - clean_box[0]) < 45 or (clean_box[3] - clean_box[1]) < 45:
+                continue
+            if any(_overlap_ratio(clean_box, eb) > 0.35 for eb in it["existing_boxes"]):
+                continue
+            txt_chk = f"{item.get('headline') or ''} {item.get('verified_source_text') or ''}".lower()
+            if any(bad in txt_chk for bad in ("निविदा", "टेंडर", "आमंत्रण सूचना")):
+                continue
+            slug = re.sub(r"[^a-z0-9-]+", "-", f"{it['pub']}-p{it['page']:02d}-{item.get('key', i)}").strip("-")
             additions.append({
                 "key": slug,
-                "publication": pub,
-                "section": sec,
-                "page": pg_num,
-                "source_sha256": info["sha"],
+                "publication": it["pub"],
+                "section": it["sec"],
+                "page": it["page"],
+                "source_sha256": it["sha"],
                 "complete_source_page_reviewed": True,
                 "note": "Visually discovered on full page with ruler by cloud_collage_runner.",
                 "headline": str(item.get("headline") or "").strip(),
                 "verified_source_text": str(item.get("verified_source_text") or "").strip(),
-                "bbox_points": [max(0, min(pw, float(box[0]))), max(0, min(ph, float(box[1]))), max(0, min(pw, float(box[2]))), max(0, min(ph, float(box[3])))],
+                "bbox_points": clean_box,
             })
 
     if additions:
@@ -250,7 +333,7 @@ If nothing was missed, return {{"missed": []}}."""
             json.dumps({"version": 1, "date": date_str, "articles": additions}, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        print(f"Discovered {len(additions)} missed CCSU story/stories; refreshing manifest...")
+        print(f"Discovered {len(additions)} missed CCSU story/stories; refreshing manifest...", flush=True)
         run_cmd([PY_EXE, "-m", "ccsu_pipeline", "daily", "--offline", "--date", date_str, "--config", str(work_dir / "config.json")], ok_codes=(0, 3))
     return len(additions)
 
@@ -271,6 +354,7 @@ def review_all_candidates(work_dir: Path, date_str: str) -> tuple[dict, list[str
         by_page.setdefault((c["publication"], c["section"], int(c["page"])), []).append(c)
 
     for (pub, sec, pg_num), page_cands in sorted(by_page.items()):
+        print(f"[review] {pub} p{pg_num}: {len(page_cands)} candidate(s)...", flush=True)
         pdf_path = work_dir / "cache" / pub / date_str / f"page-{pg_num:02d}.pdf"
         with pymupdf.open(pdf_path) as doc:
             pw, ph = round(doc[0].rect.width, 1), round(doc[0].rect.height, 1)
@@ -294,7 +378,7 @@ STRICT OWNER RULES:
 - REJECT negative or mixed stories: exam cheating/UFM (नकल/दंड सूची), student protests/gherao (हंगामा/घेराव), degree errors, portal failures, allegations/complaints (आरोप/शिकायतें), or general court rulings where CCSU is only a passing mention or criticized.
 - REJECT same-page/same-paper duplicates (keep the best complete one). Note: amarujala and amarujala-ghaziabad are the SAME newspaper.
 - NEVER reject due to a bad OCR box: read the ruler coordinates of the TRUE printed CCSU story (including its belonging headline, all columns, and belonging photo) and put them in bbox_points.
-- NEVER include an unrelated neighbouring story/box/photo! If the CCSU story wraps around an unrelated box/photo (L-shape or U-shape), provide "parts_points": [[L,T,R,B], ...] covering ONLY the CCSU story parts in reading order (top headline, then columns left-to-right), plus enclosing "bbox_points".
+- NEVER include an unrelated neighbouring story/box/photo/tender (निविदा/टेंडर/ad)! Tighten bbox_points strictly around ONLY this story. If the CCSU story wraps around an unrelated box/photo (L-shape or U-shape), provide "parts_points": [[L,T,R,B], ...] covering ONLY the CCSU story parts in reading order (top headline, then columns left-to-right), plus enclosing "bbox_points".
 - Set "has_photo": true ONLY if the final cropped CCSU story itself contains a real photograph (people/event/building), else false.
 
 CANDIDATES:
@@ -315,6 +399,8 @@ Return JSON keyed by full candidate id:
   }}
 }}"""
         resp = call_gemini_json(prompt, images)
+        if not isinstance(resp, dict):
+            resp = {}
         for c in page_cands:
             cid = c["id"]
             spec = resp.get(cid)
@@ -324,8 +410,17 @@ Return JSON keyed by full candidate id:
             if spec.get("decision") != "accept":
                 decisions[cid] = {"decision": "reject", "note": str(spec.get("note") or "Rejected by selection policy.")}
                 continue
-            box = spec.get("bbox_points") or c["bbox_points"]
-            box = [max(0, min(pw, float(box[0]))), max(0, min(ph, float(box[1]))), max(0, min(pw, float(box[2]))), max(0, min(ph, float(box[3])))]
+            raw_box = spec.get("bbox_points")
+            orig_box = [float(v) for v in c["bbox_points"]]
+            if not (isinstance(raw_box, list) and len(raw_box) == 4):
+                raw_box = orig_box
+            box = [max(0.0, min(pw, float(raw_box[0]))), max(0.0, min(ph, float(raw_box[1]))), max(0.0, min(pw, float(raw_box[2]))), max(0.0, min(ph, float(raw_box[3])))]
+            ix0, iy0 = max(box[0], orig_box[0]), max(box[1], orig_box[1])
+            ix1, iy1 = min(box[2], orig_box[2]), min(box[3], orig_box[3])
+            inter = max(0.0, ix1 - ix0) * max(0.0, iy1 - iy0)
+            min_a = max(1.0, min((box[2] - box[0]) * (box[3] - box[1]), (orig_box[2] - orig_box[0]) * (orig_box[3] - orig_box[1])))
+            if (box[2] - box[0]) < 25 or (box[3] - box[1]) < 25 or (inter / min_a) < 0.25:
+                box = list(orig_box)
             entry = {
                 "decision": "accept",
                 "headline": str(spec.get("headline") or c.get("headline") or cid).strip(),
@@ -338,10 +433,12 @@ Return JSON keyed by full candidate id:
                 entry["evidence"] = f"CCSU news: {entry['headline']} — {entry['evidence']}"
             parts = spec.get("parts_points")
             if isinstance(parts, list) and len(parts) >= 2:
-                clean_parts = [
-                    [max(box[0], float(p[0])), max(box[1], float(p[1])), min(box[2], float(p[2])), min(box[3], float(p[3]))]
-                    for p in parts if isinstance(p, list) and len(p) == 4
-                ]
+                clean_parts = []
+                for p in parts:
+                    if isinstance(p, list) and len(p) == 4:
+                        cp = [max(box[0], float(p[0])), max(box[1], float(p[1])), min(box[2], float(p[2])), min(box[3], float(p[3]))]
+                        if (cp[2] - cp[0]) >= 20 and (cp[3] - cp[1]) >= 15:
+                            clean_parts.append(cp)
                 if len(clean_parts) >= 2:
                     # Use reading_order to eliminate white holes from non-rectangular cutouts!
                     entry["parts_points"] = clean_parts
@@ -429,6 +526,157 @@ def auto_reflow_tall_reading_order(work_dir: Path, date_str: str) -> None:
         rev_path.write_text(json.dumps(rev, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+def _overlay_percent_grid(im: Image.Image, label: str) -> Image.Image:
+    base = im.convert("RGBA")
+    overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    dr = ImageDraw.Draw(overlay)
+    w, h = base.size
+    font = load_font(max(14, min(28, min(w, h) // 24)))
+    for pct in range(10, 100, 10):
+        px = round(w * pct / 100.0)
+        py = round(h * pct / 100.0)
+        major = (pct % 20 == 0)
+        dr.line([(px, 0), (px, h)], fill=(220, 0, 0, 150 if major else 65), width=2 if major else 1)
+        dr.line([(0, py), (w, py)], fill=(0, 60, 220, 150 if major else 65), width=2 if major else 1)
+        if major:
+            dr.rectangle([px + 1, 2, px + 42, 24], fill=(255, 255, 255, 220))
+            dr.text((px + 3, 2), f"{pct}%", fill=(200, 0, 0, 255), font=font)
+            dr.rectangle([2, py + 1, 44, py + 23], fill=(255, 255, 255, 220))
+            dr.text((3, py + 1), f"{pct}%", fill=(0, 40, 200, 255), font=font)
+    dr.rectangle([50, 2, min(w - 4, 420), 30], fill=(0, 0, 0, 215))
+    dr.text((56, 5), label[:40], fill=(255, 255, 255, 255), font=font)
+    return Image.alpha_composite(base, overlay).convert("RGB")
+
+
+def verify_selected_crops_and_dedup(work_dir: Path, date_str: str) -> None:
+    """Pass 3: Inspect final selected/*.png crops to remove same-paper duplicates,
+    ads/tenders/non-CCSU/negative leaks, and trim stray neighbour boxes."""
+    run_dir = work_dir / "runs" / date_str
+    decs_path = work_dir / "batch_decisions.json"
+    decs = json.loads(decs_path.read_text(encoding="utf-8"))
+    man = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    by_id = {c["id"]: c for c in man.get("candidates", [])}
+
+    accepted = []
+    for cid, spec in decs.items():
+        if spec.get("decision") != "accept":
+            continue
+        sel_png = run_dir / "selected" / f"{cid}.png"
+        if not sel_png.exists():
+            continue
+        meta = by_id.get(cid, {})
+        pub = meta.get("publication") or cid.split("-")[0]
+        accepted.append({
+            "id": cid,
+            "pub": pub,
+            "family": family(pub),
+            "page": meta.get("page") or 0,
+            "headline": spec.get("headline") or cid,
+            "png": sel_png,
+        })
+    if not accepted:
+        return
+
+    changed = False
+    pf_path = work_dir / "photo-force.json"
+    pf_list = json.loads(pf_path.read_text(encoding="utf-8")) if pf_path.exists() else []
+
+    by_fam: dict[str, list[dict]] = {}
+    for a in accepted:
+        by_fam.setdefault(a["family"], []).append(a)
+
+    for fam, fam_items in sorted(by_fam.items()):
+        batch = fam_items[:6]
+        imgs = []
+        batch_lines = []
+        for idx, a in enumerate(batch, 1):
+            with Image.open(a["png"]) as raw:
+                imgs.append(_overlay_percent_grid(raw, f"#{idx} {a['id']}"))
+            batch_lines.append(f"Image #{idx}: id={a['id']} (pub={a['pub']} p{a['page']}) headline={a['headline']}")
+        print(f"[audit] family={fam}: {len(batch)} crop(s)", flush=True)
+
+        dup_rule = (
+            "1. SAME-NEWSPAPER DUPLICATES ONLY: Drop ONLY if two articles in THIS newspaper cover the EXACT SAME news event/notice "
+            "(note: amarujala and amarujala-ghaziabad are the SAME newspaper). NEVER drop different exam notices/topics as duplicates (e.g. agriculture practicals != semester exam centers)!"
+            if len(batch) > 1
+            else "1. DO NOT DROP FOR DUPLICATION (this is the only article from this newspaper; overlapping coverage in OTHER newspapers MUST be kept!)."
+        )
+
+        prompt = f"""You are doing FINAL QUALITY AUDIT on {len(batch)} cropped article PNG(s) from newspaper family "{fam}".
+Red vertical lines = X %, Blue horizontal lines = Y % (0..100).
+
+ARTICLES FROM "{fam}":
+{chr(10).join(batch_lines)}
+
+STRICT CHECKS:
+{dup_rule}
+2. NON-CCSU / BAD-NEWS / AD DROP ("drop"): Drop an article id ONLY IF it is clearly an advertisement, government tender (निविदा / आमंत्रण सूचना / NCRTC), unrelated clinic/hospital ad, negative CCSU protest/cheating/complaint/degree-error, or has NO CCSU news.
+3. TRIM ("trim_pct"): CRITICAL — look carefully at edges! If a valid CCSU story accidentally includes an unrelated neighbouring box/ad/tender/text slice at top/bottom/left/right (e.g. खेल विवि, निविदा, NCRTC, ब्रेल डाइरी, clinic ad, or cut neighbour column), return tight [L_pct, T_pct, R_pct, B_pct] (0..100) keeping ONLY the CCSU story. Omit if already clean.
+4. PHOTO ("photo"): Set true/false for each id based on whether THIS clean story contains a real news photograph (not a logo/chart/ad).
+
+Return JSON:
+{{
+  "drop": [{{"id": "...", "reason": "..."}}],
+  "trim_pct": {{"<id>": [L_pct, T_pct, R_pct, B_pct]}},
+  "photo": {{"<id>": true}}
+}}"""
+        resp = call_gemini_json(prompt, imgs)
+        if not isinstance(resp, dict):
+            continue
+
+        valid_ids = {a["id"] for a in batch}
+        for d in (resp.get("drop") or []):
+            if not isinstance(d, dict):
+                continue
+            cid = d.get("id")
+            if cid not in valid_ids or cid not in decs or decs[cid].get("decision") != "accept":
+                continue
+            reason = str(d.get("reason") or "non-CCSU/duplicate")
+            if len(batch) < 2 and any(w in reason.lower() for w in ("duplicate", "same story", "already accepted", "covered by")):
+                print(f"[audit] SKIP invalid cross-paper duplicate drop on {cid}: {reason}", flush=True)
+                continue
+            decs[cid] = {"decision": "reject", "note": f"Pass-3 audit drop: {reason}"}
+            print(f"[audit] DROP {cid}: {decs[cid]['note']}", flush=True)
+            changed = True
+
+        for cid, pcts in (resp.get("trim_pct") or {}).items():
+            if cid not in valid_ids or cid not in decs or decs[cid].get("decision") != "accept":
+                continue
+            if not (isinstance(pcts, list) and len(pcts) == 4):
+                continue
+            lp, tp, rp, bp = [max(0.0, min(100.0, float(v))) for v in pcts]
+            if (rp - lp) < 25 or (bp - tp) < 20 or (lp <= 1 and tp <= 1 and rp >= 99 and bp >= 99):
+                continue
+            x0, y0, x1, y1 = decs[cid]["bbox_points"]
+            w_pt, h_pt = x1 - x0, y1 - y0
+            new_box = [
+                round(x0 + w_pt * lp / 100.0, 1),
+                round(y0 + h_pt * tp / 100.0, 1),
+                round(x0 + w_pt * rp / 100.0, 1),
+                round(y0 + h_pt * bp / 100.0, 1),
+            ]
+            decs[cid]["bbox_points"] = new_box
+            decs[cid].pop("parts_points", None)
+            decs[cid].pop("parts_layout", None)
+            decs[cid].pop("parts_width_points", None)
+            print(f"[audit] TRIM {cid} pct={[lp,tp,rp,bp]} -> bbox={new_box}", flush=True)
+            changed = True
+
+        for cid, has_ph in (resp.get("photo") or {}).items():
+            if cid not in valid_ids or cid not in decs or decs[cid].get("decision") != "accept":
+                continue
+            pf_list = [x for x in pf_list if x != cid and x != f"-{cid}"]
+            pf_list.append(cid if has_ph else f"-{cid}")
+
+    pf_path.write_text(json.dumps(pf_list, ensure_ascii=False, indent=2), encoding="utf-8")
+    if changed:
+        decs_path.write_text(json.dumps(decs, ensure_ascii=False, indent=2), encoding="utf-8")
+        runs_dir = work_dir / "runs"
+        cfg_path = work_dir / "config.json"
+        run_cmd([PY_EXE, "quick_review.py", "apply", "--date", date_str, "--file", str(decs_path), "--runs-dir", str(runs_dir)])
+        run_cmd([PY_EXE, "-m", "ccsu_pipeline", "daily", "--offline", "--date", date_str, "--config", str(cfg_path)])
+
+
 def build_and_approve(work_dir: Path, date_str: str) -> Path:
     run_dir = work_dir / "runs" / date_str
     cfg_path = work_dir / "config.json"
@@ -437,6 +685,7 @@ def build_and_approve(work_dir: Path, date_str: str) -> Path:
 
     run_cmd([PY_EXE, "quick_review.py", "apply", "--date", date_str, "--file", str(work_dir / "batch_decisions.json"), "--runs-dir", str(runs_dir)])
     run_cmd([PY_EXE, "-m", "ccsu_pipeline", "daily", "--offline", "--date", date_str, "--config", str(cfg_path)])
+    verify_selected_crops_and_dedup(work_dir, date_str)
     run_cmd([PY_EXE, "quick_review.py", "rank", "--date", date_str, "--runs-dir", str(runs_dir)])
 
     auto_reflow_tall_reading_order(work_dir, date_str)
