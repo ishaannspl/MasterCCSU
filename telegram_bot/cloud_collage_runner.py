@@ -504,11 +504,19 @@ def recover_missed_stories(work_dir: Path, date_str: str) -> int:
         # Slice horizontally in overlapping 240pt strips so text_lines NEVER merges unrelated distant columns!
         x_step = 0.0
         while x_step < max_x:
-            strip = [x_step, 0.0, x_step + 260.0, 2000.0]
+            strip = [x_step, 0.0, x_step + 240.0, 2000.0]
             for y0, y1, x0, x1, txt in AT.text_lines(words, strip):
                 if extra_pat.search(txt):
-                    cov_hits.append({"pub": pub, "section": sec, "page": pg_num, "hit": [x0, y0, x1, y1], "headline_guess": txt[:80], "snippet": txt[:160]})
-            x_step += 160.0
+                    # Tighten hit around actual matched OCR words so distant columns aren't pulled in
+                    mw = [
+                        w["bbox"] for w in words
+                        if x0 <= w["bbox"][0] <= x1 and (y0 - 4) <= w["bbox"][1] <= (y1 + 4)
+                        and re.search(r"अ[ंँ]तर|महाविद्यालय|एथलेटिक्स|मेरठ|केंद्रों|जन|भवन|जनभवन|यातायात|नियमों", str(w.get("text") or ""), re.I)
+                    ]
+                    hx0 = min((m[0] for m in mw), default=x0)
+                    hx1 = min(x1, max((m[2] for m in mw), default=x1), hx0 + 170.0)
+                    cov_hits.append({"pub": pub, "section": sec, "page": pg_num, "hit": [hx0, y0, hx1, y1], "headline_guess": txt[:80], "snippet": txt[:160]})
+            x_step += 150.0
     uncovered_by_page: dict[tuple[str, str, int], list[dict]] = {}
     for h in cov_hits:
         key = (h["pub"], h["section"], int(h["page"]))
@@ -518,7 +526,7 @@ def recover_missed_stories(work_dir: Path, date_str: str) -> int:
         if any(_box_overlap(hbox, eb) > 0.35 for eb in decided_boxes_by_page.get(key, [])):
             continue
         snip_txt = f"{h.get('headline_guess') or ''} {h.get('snippet') or ''}"
-        if re.search(r"अनुचित\s*साधन|दंड\s*सूची|हंगामा|घेराव|डिग्रियों\s*में\s*गड़बड़ी", snip_txt):
+        if re.search(r"अनुचित\s*साधन|दंड\s*सूची|हंगामा|घेराव|डिग्रियों\s*में\s*गड़बड़ी|लॉ\s*(?:कोर्स|पाठ्यक्रम)|हाईकोर्ट\s*द्वारा\s*लॉ|संबद्धता\s*की\s*समय", snip_txt):
             continue
         uncovered_by_page.setdefault(key, []).append(h)
 
@@ -534,9 +542,9 @@ def recover_missed_stories(work_dir: Path, date_str: str) -> int:
         for h in hits:
             if not any(_box_overlap(h["hit"], dh["hit"]) > 0.25 or (abs(h["hit"][0] - dh["hit"][0]) < 120 and abs(h["hit"][1] - dh["hit"][1]) < 180) for dh in dedup_hits):
                 dedup_hits.append(h)
-        for h in dedup_hits[:3]:
+        for h in dedup_hits[:6]:
             b = h["hit"]
-            reg = [max(0.0, b[0] - 90), max(0.0, b[1] - 130), min(pw, b[2] + 150), min(ph, b[3] + 240)]
+            reg = [max(0.0, b[0] - 45), max(0.0, b[1] - 110), min(pw, b[2] + 135), min(ph, b[3] + 240)]
             with pymupdf.open(pdf_path) as doc:
                 pix = doc[0].get_pixmap(matrix=pymupdf.Matrix(1.75, 1.75), clip=pymupdf.Rect(*reg), alpha=False)
             raw_im = Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB")
@@ -1125,6 +1133,22 @@ Return JSON:
             d = decs[cid]
             x0, y0, x1, y1 = d["bbox_points"]
             w_pt, h_pt = x1 - x0, y1 - y0
+            # Guard: never allow weak Vision calls to chop continuous body columns on left/right edges!
+            pub_p, sec_p, pg_p = AT.parse_id(cid)
+            pwords = AT.ocr_words(date_str, pub_p, sec_p, pg_p) or [] if pub_p else []
+            neigh_guard_pat = re.compile(r"बास्केटबॉल|एनबीए|समीर|शहर\s*30|PGM|निविदा|टेंडर|प्रदूषण|MANOHAR|RMLIMS|LOHIA|असफलता", re.I)
+            if pwords and lp > 2.0:
+                cut_l = x0 + w_pt * lp / 100.0
+                l_words = [w for w in pwords if x0 <= w["bbox"][0] and w["bbox"][2] <= cut_l and y0 <= w["bbox"][1] <= y1]
+                if len(l_words) >= 6 and not any(neigh_guard_pat.search(str(w.get("text") or "")) for w in l_words):
+                    lp = 0.0
+            if pwords and rp < 98.0:
+                cut_r = x0 + w_pt * rp / 100.0
+                r_words = [w for w in pwords if cut_r <= w["bbox"][0] and w["bbox"][2] <= x1 and y0 <= w["bbox"][1] <= y1]
+                if len(r_words) >= 6 and not any(neigh_guard_pat.search(str(w.get("text") or "")) for w in r_words):
+                    rp = 100.0
+            if (rp - lp) < 25 or (bp - tp) < 20 or (lp <= 1 and tp <= 1 and rp >= 99 and bp >= 99):
+                continue
             new_box = [round(x0 + w_pt * lp / 100.0, 1), round(y0 + h_pt * tp / 100.0, 1), round(x0 + w_pt * rp / 100.0, 1), round(y0 + h_pt * bp / 100.0, 1)]
             trim_updates[cid] = {
                 "decision": "accept",
@@ -1404,6 +1428,20 @@ def _refine_accepted_crops_with_ocr(work_dir: Path, date_str: str, rebuild: bool
                 changed = True
                 print(f"[ocr_refine] clamped bottom neighbour {cid} B -> {cut_y}", flush=True)
 
+        # 2c. Lock width of 2-col embedded-photo VC/RajBhavan stories so edgeguard/VERIFY never bleeds right into Col 3 ads
+        if not new_parts and re.search(r"जन\s*भवन|जनभवन|राजभवन|योगाभ्यास", f"{hl} {d.get('note', '')}"):
+            for inf in imgs_info:
+                ib = inf.get("bbox")
+                if not ib or len(ib) != 4:
+                    continue
+                iw, ih = ib[2] - ib[0], ib[3] - ib[1]
+                if 170 <= iw <= pw * 0.40 and ih >= 80 and ib[0] >= b[0] - 12 and ib[1] >= b[1] - 12 and ib[3] <= b[3] + 15:
+                    if b[2] > ib[2] + 25.0:
+                        b[2] = round(min(pw, ib[2] + 4.0), 1)
+                        changed = True
+                        print(f"[ocr_refine] locked photo-column right edge {cid} R -> {b[2]}", flush=True)
+                    break
+
         # 3b. Include an unowned embedded news photograph directly above a rally/event text column BEFORE headline check
         if not new_parts and re.search(r"रैली|जागरूकता|योगाभ्यास|जन\s*भवन", f"{hl} {d.get('note', '')}"):
             for inf in imgs_info:
@@ -1431,7 +1469,8 @@ def _refine_accepted_crops_with_ocr(work_dir: Path, date_str: str, rebuild: bool
             top_txt = " ".join(l[4] for l in AT.text_lines(words, [b[0], b[1], b[2], min(b[3], b[1] + 42)]))
             matched_in_top = sum(1 for t in hl_tokens if t in top_txt)
             if matched_in_top < max(2, len(hl_tokens) - 1):
-                above_lines = AT.text_lines(words, [max(0.0, b[0] - 8), max(0.0, b[1] - 105), min(pw, b[2] + 150), b[1] + 8])
+                right_reach = min(pw, b[2] + (580.0 if (b[2] - b[0]) < 180.0 else 150.0))
+                above_lines = AT.text_lines(words, [max(0.0, b[0] - 8), max(0.0, b[1] - 105), right_reach, b[1] + 8])
                 hl_lines = [l for l in above_lines if sum(1 for t in hl_tokens if t in l[4]) >= 2 and l[0] < b[1] - 4 and l[2] < b[2] - 10]
                 if hl_lines:
                     hy0 = round(max(0.0, min(l[0] for l in hl_lines) - 5.0), 1)
