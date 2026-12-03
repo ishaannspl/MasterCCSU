@@ -2,8 +2,8 @@
   "amarujala-my-city-p02-0f0f838b69ec": {
     "decision": "reject",
     "source_sha256": "53f9c05614c1a0ef465fe4d1cd6d16c4ee3bc7d0760b307f2203739bef344c0e",
-    "note": "Negative student protest/gherao regarding degree distribution errors.",
-    "reviewed_at": "2026-12-03T13:55:39.503341+05:30",
+    "note": "Student protests and complaints regarding degree errors, hence rejected per rules.",
+    "reviewed_at": "2026-12-03T16:08:06.405211+05:30",
     "bbox_points": [
       330.0,
       752.7999877929688,
@@ -15,34 +15,34 @@
     "decision": "accept",
     "source_sha256": "53f9c05614c1a0ef465fe4d1cd6d16c4ee3bc7d0760b307f2203739bef344c0e",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-03T13:55:39.503380+05:30",
+    "reviewed_at": "2026-12-03T16:09:29.084964+05:30",
     "bbox_points": [
-      496.4,
-      578.8,
+      493.6,
+      579.5,
       572.8,
       737.6
     ],
     "headline": "मतदाता बनने को प्रेरित करेगा विवि",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
-      "sentiment": "positive",
+      "sentiment": "neutral",
       "relevance": "direct_ccsu",
       "category": "student_benefit",
       "adverse_context": "none",
-      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने पात्र विद्यार्थियों को मतदाता सूची में जोड़ने की पहल शुरू की है।",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने पात्र विद्यार्थियों को मतदाता सूची से जोड़ने की पहल शुरू की है।",
       "complete_article_checked": true,
-      "crop_binding": "14743c7044f78520fefdb1b9472d3d9b7f5f3968f32d70d107d0745342b4428f"
+      "crop_binding": "b643b13c4401fed0d959091816b3b0f5594c2d4b5c088908739d72bdcd30f48b"
     }
   },
   "amarujala-my-city-p05-6592c1ebee9a": {
     "decision": "accept",
     "source_sha256": "1cdea8d27ef2d348269320d5bff3b3e68f1b469cd7a26fc9652d9a2203189d21",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-03T13:55:39.503527+05:30",
+    "reviewed_at": "2026-12-03T16:09:19.978202+05:30",
     "bbox_points": [
-      325.2,
+      320.8,
       727.6,
-      408.0,
+      414.0,
       898.4
     ],
     "headline": "कृषि विषयों की छूटी प्रयोगात्मक परीक्षाएं 4 से",
@@ -54,37 +54,37 @@
       "adverse_context": "none",
       "evidence": "सीसीएसयू ने कृषि विषयों की छूटी हुई प्रयोगात्मक और मौखिक परीक्षाओं को लेकर कार्यक्रम जारी कर दिया है।",
       "complete_article_checked": true,
-      "crop_binding": "e26d6205b704dc1b7bebb78ee43efaa80d3135d34e2b58d424242793df2c4dfa"
+      "crop_binding": "6cf835b00147de1e58fe1bda1cbf5414d60b29977077215fbfcfbb0ca5a2a3d1"
     }
   },
   "amarujala-my-city-p05-6c505a55cc7e": {
     "decision": "accept",
     "source_sha256": "1cdea8d27ef2d348269320d5bff3b3e68f1b469cd7a26fc9652d9a2203189d21",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-03T13:55:39.503612+05:30",
+    "reviewed_at": "2026-12-03T16:10:52.083678+05:30",
     "bbox_points": [
-      420.0,
-      773.6,
-      492.8,
+      414.0,
+      787.0,
+      502.8,
       898.4
     ],
-    "headline": "विषम सेमेस्टर : परीक्षाओं के लिए केंद्रों की सूची जारी",
+    "headline": "विषम सेमेस्टर : परीक्षाओं के लिए केंद्रों की सूची",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
       "sentiment": "neutral",
       "relevance": "direct_ccsu",
       "category": "routine_notice",
       "adverse_context": "none",
-      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने दिसंबर में होने वाली विषम सेमेस्टर परीक्षाओं की तैयारियों तेज कर दी हैं।",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने दिसंबर-2026 में होने वाली विषम सेमेस्टर परीक्षाओं की तैयारियां तेज कर दी हैं।",
       "complete_article_checked": true,
-      "crop_binding": "83a47b43e8e5bd6b657dea4f2be4980c712d26345e858629d8e665857ca8ea49"
+      "crop_binding": "cf4afc622c6ad333492ef95bc88aa573689924c1465096c0acbed26fc33a3b02"
     }
   },
   "amarujala-ghaziabad-my-city-p05-b293f1e70a2a": {
     "decision": "reject",
     "source_sha256": "d56756603597361b1930b6c7e98bc58a3f67a0ba4a21f467eb8700af802e197b",
-    "note": "Not about CCSU directly; it is a private college campus placement event.",
-    "reviewed_at": "2026-12-03T13:55:39.503683+05:30",
+    "note": "Non-CCSU private college placement news (JMS Group of Institutions).",
+    "reviewed_at": "2026-12-03T16:08:06.405702+05:30",
     "bbox_points": [
       0.800000011920929,
       47.599998474121094,
@@ -96,30 +96,30 @@
     "decision": "accept",
     "source_sha256": "d56756603597361b1930b6c7e98bc58a3f67a0ba4a21f467eb8700af802e197b",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-03T13:55:39.503705+05:30",
+    "reviewed_at": "2026-12-03T16:11:54.071554+05:30",
     "bbox_points": [
-      425.9,
-      398.7,
-      490.5,
-      613.0
+      411.2,
+      360.8,
+      499.2,
+      465.2
     ],
-    "headline": "व्यावसायिक पाठ्यक्रमों की परीक्षा 10 दिसंबर से",
+    "headline": "व्यावसायिक पाठ्यक्रमों की परीक्षाएं 10 से",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
       "sentiment": "neutral",
       "relevance": "direct_ccsu",
       "category": "routine_notice",
       "adverse_context": "none",
-      "evidence": "चौधरी चरण सिंह विवि की ओर से संबद्ध महाविद्यालयों में संचालित व्यावसायिक पाठ्यक्रमों की विषम सेमेस्टर परीक्षाएं",
+      "evidence": "चौधरी चरण सिंह विवि की ओर से संबद्ध महाविद्यालयों में संचालित व्यावसायिक पाठ्यक्रमों की विषम सेमेस्टर परीक्षाएं 10 दिसंबर से जनवरी तक होंगी।",
       "complete_article_checked": true,
-      "crop_binding": "144a898441a12df8e87516ca85237cebf261642777e4737be8f1ca3c448d29f7"
+      "crop_binding": "7b170e67303f88845019dd2ab109333a0bc2e097ca5c49df65aba60263869674"
     }
   },
   "hindustan-main-p06-2ca2acb3750c": {
     "decision": "reject",
     "source_sha256": "098b44ed786a19843796fc85995dea741c11dc5112dde2f2b0be252a289748ae",
-    "note": "Duplicate of hindustan-main-p06-e975aa881e94, same-page duplicate",
-    "reviewed_at": "2026-12-03T13:55:39.503774+05:30",
+    "note": "Duplicate of hindustan-main-p06-e975aa881e94 (same page fragment)",
+    "reviewed_at": "2026-12-03T16:08:06.405849+05:30",
     "bbox_points": [
       147.60000610351562,
       156.1999969482422,
@@ -128,56 +128,69 @@
     ]
   },
   "hindustan-main-p06-e975aa881e94": {
-    "decision": "accept",
+    "decision": "reject",
     "source_sha256": "098b44ed786a19843796fc85995dea741c11dc5112dde2f2b0be252a289748ae",
-    "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-03T13:55:39.503803+05:30",
+    "note": "Final visual gate (not_ccsu): General high court ruling on law curriculum across Uttar Pradesh universities where CCSU is only inc",
+    "reviewed_at": "2026-12-03T16:16:47.961673+05:30",
     "bbox_points": [
-      33.0,
-      74.0,
+      33.20000076293945,
+      73.5999984741211,
       944.0,
-      325.0
+      1495.5999755859375
     ],
-    "headline": "लॉ पाठ्यक्रम से नहीं बिगड़ेगा विश्वविद्यालयों का सत्र",
+    "headline": "लॉ पाठ्यक्रम से नहीं बिगड़ेगा विश्वविद्यालयों का सत्र"
+  },
+  "hindustan-main-p07-e2ee5c6ff360": {
+    "decision": "accept",
+    "source_sha256": "7101786b44b942a8af2c4591e4904fbce345b5d7b9ada50ad27e47a21a7507dc",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-03T16:11:54.071752+05:30",
+    "bbox_points": [
+      34.8,
+      1269.6,
+      147.2,
+      1488.0
+    ],
+    "headline": "चौधरी चरण सिंह विश्वविद्यालय की अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
       "sentiment": "positive",
       "relevance": "direct_ccsu",
-      "category": "student_benefit",
+      "category": "meaningful_event",
       "adverse_context": "none",
-      "evidence": "हाईकोर्ट द्वारा लॉ कोर्स की संबद्धता की समय सीमा तय करने से मिलेगी राहत",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता 2026-27 का बुधवार को नोएडा में शुभारंभ हुआ।",
       "complete_article_checked": true,
-      "crop_binding": "0918d63b7f7558852c9dd5103b83b158a6b7755d8dd3dd4190c1d53fe727875b"
+      "crop_binding": "0dcb433dd4b11f28c8975a0d76b6a7673bce0ca29f223233de6740b421f7d061"
     }
   },
   "inext-main-p04-186aefb6d71d": {
     "decision": "accept",
     "source_sha256": "d0b1ab5ba9cade2780f9410e6ebc8d535946f2821647e557ee78592cb2c9d323",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-03T13:55:39.503871+05:30",
+    "reviewed_at": "2026-12-03T16:09:19.978623+05:30",
     "bbox_points": [
-      117.6,
+      113.0,
       787.2,
-      224.4,
+      228.6,
       1013.2
     ],
     "headline": "छात्रों ने निकाली जागरूकता रैली",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
-      "sentiment": "neutral",
+      "sentiment": "positive",
       "relevance": "direct_ccsu",
       "category": "meaningful_event",
       "adverse_context": "none",
       "evidence": "सीसीएसयू के विधि अध्ययन संस्थान की ओर से सड़क सुरक्षा जागरूकता रैली निकाली गई.",
       "complete_article_checked": true,
-      "crop_binding": "1c99677067bc688009f67ae2ed909d50a20cde0439f8a12b269f9af98414da7e"
+      "crop_binding": "c371204962fe2c6dc49880edbd541e4201f91f5bd458cfcf6917ae03d4fb9c44"
     }
   },
   "jagran-main-p06-557620d0a2d4": {
     "decision": "reject",
     "source_sha256": "7552f3d0648e4dd96d552804e73f348bf5eaf2c70d32d0053f56b751c871fef3",
-    "note": "Unrelated local news story about mayor/politics/RLD, not about CCSU.",
-    "reviewed_at": "2026-12-03T13:55:39.503937+05:30",
+    "note": "Duplicate of jagran-main-p06-a40488e42ad8",
+    "reviewed_at": "2026-12-03T16:08:06.406251+05:30",
     "bbox_points": [
       0.0,
       44.400001525878906,
@@ -188,8 +201,8 @@
   "jagran-main-p06-a40488e42ad8": {
     "decision": "reject",
     "source_sha256": "7552f3d0648e4dd96d552804e73f348bf5eaf2c70d32d0053f56b751c871fef3",
-    "note": "Unrelated municipal development news about mayor Harikant Ahluwalia.",
-    "reviewed_at": "2026-12-03T13:55:39.503958+05:30",
+    "note": "Not related to CCSU; covers municipal corporation development work.",
+    "reviewed_at": "2026-12-03T16:08:06.406283+05:30",
     "bbox_points": [
       0.0,
       26.0,
@@ -200,8 +213,8 @@
   "jagran-main-p06-c710bb4982fa": {
     "decision": "reject",
     "source_sha256": "7552f3d0648e4dd96d552804e73f348bf5eaf2c70d32d0053f56b751c871fef3",
-    "note": "Unrelated political party meeting (RLD).",
-    "reviewed_at": "2026-12-03T13:55:39.503978+05:30",
+    "note": "Unrelated political news about RLD, not covering CCSU.",
+    "reviewed_at": "2026-12-03T16:08:06.406312+05:30",
     "bbox_points": [
       0.4000000059604645,
       44.400001525878906,
@@ -213,12 +226,12 @@
     "decision": "accept",
     "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-03T13:55:39.503998+05:30",
+    "reviewed_at": "2026-12-03T16:11:54.071876+05:30",
     "bbox_points": [
-      229.0,
-      675.0,
-      860.0,
-      1491.0
+      690.6,
+      1298.8,
+      811.6,
+      1487.2
     ],
     "headline": "विषम सेमेस्टर परीक्षाओं के केंद्रों की सूची जारी",
     "selection_review": {
@@ -227,32 +240,33 @@
       "relevance": "direct_ccsu",
       "category": "routine_notice",
       "adverse_context": "none",
-      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने दिसंबर में होने वाली विषम सेमेस्टर परीक्षाओं की तैयारियां तेज कर दी हैं...",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने दिसंबर में होने वाली विषम सेमेस्टर परीक्षाओं की तैयारियां तेज कर दी हैं।",
       "complete_article_checked": true,
-      "crop_binding": "86afaebe81f0460adb52dcddd1c2edc44b6b84c474aee5ebb2949d3dde4db625"
+      "crop_binding": "63fe4a9789e7d75961d75b9802ff5d7691f2689f0b50adb5c3380d8159b45c73"
     }
   },
   "jagran-main-p18-2cf3fcc24cc3": {
     "decision": "reject",
     "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
-    "note": "Duplicate of jagran-main-p18-98a6bd637907",
-    "reviewed_at": "2026-12-03T13:55:39.504061+05:30",
+    "note": "Final visual gate (duplicate): Duplicate article covering the exact same CCSU athletics meet inside the same Jagran newspaper editi",
+    "reviewed_at": "2026-12-03T16:16:47.961727+05:30",
     "bbox_points": [
-      347.6000061035156,
-      995.5999755859375,
-      455.6000061035156,
-      1224.4000244140625
-    ]
+      344.20001220703125,
+      1009.5999755859375,
+      463.6000061035156,
+      1220.4000244140625
+    ],
+    "headline": "नोएडा में शुरू हुई सीसीएसयू की अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता"
   },
   "jagran-main-p18-98a6bd637907": {
     "decision": "accept",
     "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-03T13:55:39.504081+05:30",
+    "reviewed_at": "2026-12-03T16:11:54.072128+05:30",
     "bbox_points": [
-      232.4,
+      222.4,
       1007.6,
-      338.8,
+      348.8,
       1218.8
     ],
     "headline": "डिस्कस, हैमर थ्रो व ट्रिपल जंप में मेरठ के खिलाड़ियों का दबदबा",
@@ -262,58 +276,66 @@
       "relevance": "direct_ccsu",
       "category": "achievement",
       "adverse_context": "none",
-      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की सत्र 2026-27 की महिला एवं पुरुष अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता...",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की सत्र 2026-27 की महिला एवं पुरुष अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता बुधवार को नोएडा के धूम मानिकपुर स्थित एनसीपीई कालेज में शुरू हुई।",
       "complete_article_checked": true,
-      "crop_binding": "58b4bc620c4663f209f50c26e4f443078166d47a24ebaf22fcc64b56671ef525"
+      "crop_binding": "13a52e9b7f3db616b414ea9effff8788d1884169ad8717b6876a3ccc4fd8018f"
     }
   },
   "jagran-main-p18-bdb3a64ec3a5": {
-    "decision": "reject",
+    "decision": "accept",
     "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
-    "note": "Pass-3 audit drop: Incomplete text snippet / partial crop missing key reporting elements.",
-    "reviewed_at": "2026-12-03T13:55:39.504175+05:30",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-03T16:11:54.072227+05:30",
     "bbox_points": [
       10.0,
-      797.5999755859375,
-      104.0,
-      933.2000122070312
+      797.6,
+      114.0,
+      933.2
     ],
-    "headline": "विद्यार्थियों ने निकाली सड़क सुरक्षा जागरूकता रैली"
-  },
-  "jagran-main-p18-e186cf04d9a1": {
-    "decision": "reject",
-    "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
-    "note": "CBSE school event, not related to CCSU",
-    "reviewed_at": "2026-12-03T13:55:39.504200+05:30",
-    "bbox_points": [
-      605.0,
-      201.0,
-      803.0,
-      346.0
-    ],
-    "headline": "विद्यार्थियों ने निकाली सड़क सुरक्षा जागरूकता रैली"
+    "headline": "विद्यार्थियों ने निकाली सड़क सुरक्षा जागरूकता रैली",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "community_benefit",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के विधि अध्ययन संस्थान की ओर से सड़क सुरक्षा जागरूकता रैली निकाली गई।",
+      "complete_article_checked": true,
+      "crop_binding": "1e260791a6643c2f3392cbac26e48cd0cccbd469e655a799f461c0104754848e"
+    }
   },
   "janwani-main-p04-319d695f6ffd": {
-    "decision": "reject",
+    "decision": "accept",
     "source_sha256": "48dc95ddd76ae6c63578e21a5f62f547de6d5d42e2c1156378bb9f66c2c2829f",
-    "note": "Duplicate of janwani-main-p04-77bd93204bb2 which covers the complete article and headline.",
-    "reviewed_at": "2026-12-03T13:55:39.504221+05:30",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-03T16:12:26.237047+05:30",
     "bbox_points": [
-      5.599999904632568,
-      157.1999969482422,
-      144.60000610351562,
-      543.7999877929688
-    ]
+      12.1,
+      169.2,
+      145.6,
+      538.8
+    ],
+    "headline": "सीसीएसयू की अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू की सत्र 2026-27 की महिला एवं पुरुष अंतर महाविद्यालय एथलेटिक्स में आयोजन नोएडा में एनसीपीई के तत्वावधान में किया गया।",
+      "complete_article_checked": true,
+      "crop_binding": "4e0c094ee8c5764557e32a92e88532bf007e65e75b33d2b598705ef0f416a7c0"
+    }
   },
   "janwani-main-p04-4615aee01c63": {
     "decision": "accept",
     "source_sha256": "48dc95ddd76ae6c63578e21a5f62f547de6d5d42e2c1156378bb9f66c2c2829f",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-03T13:55:39.504241+05:30",
+    "reviewed_at": "2026-12-03T16:09:19.979226+05:30",
     "bbox_points": [
       13.6,
       1157.6,
-      268.0,
+      272.8,
       1439.6
     ],
     "headline": "सीसीएस के विधि अध्ययन संस्थान ने सड़क सुरक्षा का दिया संदेश",
@@ -323,22 +345,55 @@
       "relevance": "direct_ccsu",
       "category": "community_benefit",
       "adverse_context": "none",
-      "evidence": "सीसीएस यूनिवर्सिटी के विधि अध्ययन संस्थान द्वारा सड़क सुरक्षा जागरूकता रैली का आयोजन उत्तर प्रदेश शासन के निर्देशानुसार किया गया।",
+      "evidence": "सीसीएस यूनिवर्सिटी के विधि अध्ययन संस्थान सड़क सुरक्षा जागरूकता रैली का आयोजन उत्तर प्रदेश शासन के निदेशानुसार किया गया।",
       "complete_article_checked": true,
-      "crop_binding": "077dcd0f2c482b8f4d3ad910381d593d0a5e5f60c1a27ad65a436c521d14ab87"
+      "crop_binding": "9e76927611f65e12817b36eaec8e3699af885869621130af16422c9739148a3f"
     }
   },
   "janwani-main-p04-77bd93204bb2": {
-    "decision": "reject",
+    "decision": "accept",
     "source_sha256": "48dc95ddd76ae6c63578e21a5f62f547de6d5d42e2c1156378bb9f66c2c2829f",
-    "note": "Pass-3 audit drop: Contains unrelated article on the right (basketball player Sameer Singh - Inter-National Public School) not related to CCSU.",
-    "reviewed_at": "2026-12-03T13:55:39.504305+05:30",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-03T16:15:57.458206+05:30",
     "bbox_points": [
-      70.0,
-      13.0,
-      545.0,
-      539.0
+      13.6,
+      75.6,
+      673.8,
+      515.6
     ],
-    "headline": "इंटर कालेजिएट में जमकर दौड़े एथलीट्स"
+    "headline": "इंटर कालेजिएट में जमकर दौड़े एथलीट्स",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू की सत्र 2026-27 की महिला एवं पुरुष अंतर महाविद्यालय एथलेटिक्स में आयोजन नोएडा में एनसीपीई के तत्वावधान में किया गया।",
+      "complete_article_checked": true,
+      "crop_binding": "6c5d2be7ed5edb4f053ac6b27abb943c22b7bc8fe96552713c5204c549241347"
+    }
+  },
+  "jagran-main-p06-9e412aa3436c": {
+    "decision": "accept",
+    "source_sha256": "7552f3d0648e4dd96d552804e73f348bf5eaf2c70d32d0053f56b751c871fef3",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-03T16:12:26.237243+05:30",
+    "bbox_points": [
+      215.3,
+      582.6,
+      451.6,
+      871.0
+    ],
+    "headline": "जन भवन के अधिकारियों और कर्मचारियों को कराया योगाभ्यास",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "community_benefit",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय, मेरठ की विशेषज्ञ राखी सिंह व अमरपाल सिंह ने अधिकारियों एवं कर्मचारियों को संबोधित किया।",
+      "complete_article_checked": true,
+      "crop_binding": "6b3ac31968d05f0ff4b5d73cb1134dffbf976c191485ee7c77c9b221a2d8066f"
+    }
   }
 }
