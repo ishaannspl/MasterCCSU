@@ -220,7 +220,7 @@ def main() -> int:
     ap.add_argument("--skip-ocr", action="store_true", help="Only download and prepare cache without running OCR")
     args = ap.parse_args()
 
-    work_dir = Path(args.dir) if args.dir else default_dir_for(args.date)
+    work_dir = (Path(args.dir) if args.dir else default_dir_for(args.date)).resolve()
     work_dir.mkdir(parents=True, exist_ok=True)
     zip_path = work_dir / "pages.zip"
 

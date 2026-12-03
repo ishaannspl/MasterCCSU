@@ -51,7 +51,7 @@ def ist_today() -> str:
 
 def find_work_dir(date_str: str, explicit_dir: str | None) -> Path:
     if explicit_dir:
-        return Path(explicit_dir)
+        return Path(explicit_dir).resolve()
     d = datetime.strptime(date_str, "%Y-%m-%d")
     return ROOT / f"collage-{d.day}{d.strftime('%b').lower()}"
 
