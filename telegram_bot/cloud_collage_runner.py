@@ -259,7 +259,7 @@ def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float 
                         data=body,
                         headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
                     )
-                    with urllib.request.urlopen(req, timeout=14 if "lite" in model else 22) as resp:
+                    with urllib.request.urlopen(req, timeout=14 if "lite" in model else 36) as resp:
                         data = json.loads(resp.read().decode("utf-8"))
                     cand = (data.get("candidates") or [{}])[0]
                     txt = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
@@ -306,6 +306,8 @@ def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float 
                     cooldown = 30
                 elif exc.code == 429 and "lite" not in model:
                     cooldown = 180
+                elif exc.code == 503 and "lite" not in model:
+                    cooldown = 25
                 else:
                     cooldown = 300
                 _SKIP_MODELS[key_tag] = time.time() + cooldown
@@ -314,7 +316,7 @@ def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float 
             except Exception as exc:
                 last_err = f"{key_tag} {type(exc).__name__}: {exc}"
                 print(f"[vision] err {key_tag} {type(exc).__name__} in {time.time()-t0:.1f}s", flush=True)
-                _SKIP_MODELS[key_tag] = time.time() + (25 if provider == "openrouter" else 180)
+                _SKIP_MODELS[key_tag] = time.time() + (25 if (provider == "openrouter" or "lite" not in model) else 180)
                 if _GOOD_MODEL == key_tag:
                     _GOOD_MODEL = None
         if round_i == 0:
@@ -1466,8 +1468,10 @@ def _refine_accepted_crops_with_ocr(work_dir: Path, date_str: str, rebuild: bool
         apply_decisions(work_dir, date_str, updates, "ocr_refine.json")
         AT.cmd_trim(date_str, dry=False)
         if rebuild:
+            _dedup_contained_clips(work_dir, date_str, rebuild=False)
             rebuild_offline(work_dir, date_str)
-            _dedup_contained_clips(work_dir, date_str)
+    elif rebuild:
+        _dedup_contained_clips(work_dir, date_str, rebuild=True)
 
 
 def _has_pdf_photo(work_dir: Path, date_str: str, cid: str, bbox: list[float] | None) -> bool:
@@ -1676,6 +1680,8 @@ Return JSON: {{"remove": [{{"id": "...", "issue": "not_ccsu"|"not_story"|"negati
         )
         rem_list = (fg.get("remove") if isinstance(fg, dict) else []) or []
         valid_ids = {x["id"] for x in sel}
+        decs_fg = json.loads((run_dir / "decisions.json").read_text(encoding="utf-8"))
+        pf_set = set(json.loads(pf_path.read_text(encoding="utf-8"))) if pf_path.exists() else set()
         fg_rejects = {}
         for r in rem_list:
             if not isinstance(r, dict):
@@ -1683,6 +1689,14 @@ Return JSON: {{"remove": [{{"id": "...", "issue": "not_ccsu"|"not_story"|"negati
             cid = r.get("id")
             issue = str(r.get("issue") or "")
             if cid not in valid_ids:
+                continue
+            d_item = decs_fg.get(cid, {})
+            hl_ev = f"{d_item.get('headline', '')} {(d_item.get('selection_review') or {}).get('evidence', '')}"
+            if f"vc:{cid}" in pf_set or VC_STRICT.search(hl_ev) or re.search(r"जन\s*भवन|जनभवन|राजभवन", hl_ev):
+                print(f"[final_gate] PROTECT VC/RajBhavan clip {cid} from {issue} removal", flush=True)
+                continue
+            if issue == "not_ccsu" and CCSU_TOKENS.search(hl_ev) and not POLICY_REJECT_PAT.search(hl_ev):
+                print(f"[final_gate] PROTECT verified CCSU clip {cid} from false not_ccsu drop", flush=True)
                 continue
             if issue == "duplicate":
                 dup_id = r.get("dup_of_id")

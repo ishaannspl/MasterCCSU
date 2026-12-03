@@ -8,6 +8,8 @@ import json
 import os
 from pathlib import Path
 import sys
+import time
+import urllib.error
 import urllib.request
 import uuid
 from zoneinfo import ZoneInfo
@@ -33,13 +35,21 @@ def find_work_dir(date_str: str, explicit_dir: str | None) -> Path:
 
 
 def tg_call(token: str, method: str, data: bytes, content_type: str) -> dict:
-    req = urllib.request.Request(
-        f"https://api.telegram.org/bot{token}/{method}",
-        data=data,
-        headers={"Content-Type": content_type},
-    )
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read().decode("utf-8"))
+    last_err: Exception | None = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(
+                f"https://api.telegram.org/bot{token}/{method}",
+                data=data,
+                headers={"Content-Type": content_type, "Connection": "close"},
+            )
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as exc:
+            last_err = exc
+            if attempt < 2:
+                time.sleep(2.5 * (attempt + 1))
+    raise last_err  # type: ignore[misc]
 
 
 def send_text(token: str, chat_id: str, text: str) -> None:
