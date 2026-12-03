@@ -1,0 +1,30 @@
+{
+  "automation_id": "daily-ccsu-newspaper-clips",
+  "status": "ACTIVE",
+  "timezone": "Asia/Kolkata",
+  "start": "06:15",
+  "collection_retry_cutoff": "06:40",
+  "target": "07:00",
+  "first_scheduled_morning_observed": false,
+  "review_method": "Scheduled Codex visual review per DAILY-RUNBOOK.md",
+  "selection_policy": {
+    "id": "positive-neutral-ccsu",
+    "version": 2,
+    "name": "Positive and neutral CCSU news",
+    "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "collage": {
+    "enabled": true,
+    "runbook": "COLLAGE.md",
+    "canvas": [
+      3332,
+      3744
+    ],
+    "weights": {
+      "importance": 40,
+      "positivity": 30,
+      "urgency": 20,
+      "prominence": 10
+    }
+  }
+}

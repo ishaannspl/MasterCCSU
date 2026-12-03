@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive — CCSU Mission Control</title>
+<style>
+  :root { --bg:#0b1220; --panel:#111a2e; --line:#1f2b45; --text:#e5eaf5; --mute:#8b97b3; --accent:#6366f1; --ok:#10b981; --warn:#f59e0b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 16px; margin: 0; }
+  a.back, .btn { color: var(--text); text-decoration: none; background: #1b2744; padding: 8px 12px; border-radius: 8px; font-weight: 600; border: 1px solid var(--line); cursor: pointer; font: inherit; font-weight: 600; display: inline-block; }
+  .btn:hover { background: #22304f; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); }
+  select { background: #1b2744; color: var(--text); border: 1px solid var(--line); padding: 8px 10px; border-radius: 8px; font: inherit; }
+  .spacer { flex: 1; }
+  main { padding: 16px; max-width: 1400px; margin: 0 auto; }
+  h2 { font-size: 15px; margin: 22px 0 10px; display: flex; align-items: center; gap: 10px; }
+  .count { color: var(--mute); font-weight: 500; font-size: 12px; }
+  .paper { margin-bottom: 8px; padding: 6px 12px; border-radius: 8px; background: #17223b; display: inline-block; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .thumb { background: #fff; height: 220px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .body { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #1b2744; color: var(--mute); margin-right: 4px; }
+  .tag.vc { background: rgba(245,158,11,.18); color: #fcd34d; } .tag.photo { background: rgba(16,185,129,.15); color: #6ee7b7; }
+  .headline { font-weight: 600; }
+  .q { color: var(--mute); font-size: 11px; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+  .row .btn { padding: 6px 10px; font-size: 12px; }
+  .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .pagecard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .empty { color: var(--mute); padding: 30px 0; text-align: center; }
+  #msg { color: var(--mute); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="/">← Dashboard</a>
+  <h1>🗂️ Archive: cut-outs &amp; newspaper pages</h1>
+  <select id="date"></select>
+  <span id="msg"></span>
+  <span class="spacer"></span>
+  <a class="btn" id="zipCut" href="#">⬇ All cut-outs (zip)</a>
+  <a class="btn" id="zipPages" href="#">⬇ All pages (zip)</a>
+  <a class="btn primary" id="zipAll" href="#">⬇ Everything (zip)</a>
+</header>
+<main id="main"><div class="empty">Loading…</div></main>
+<script>
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+async function api(url, opts) {
+  const r = await fetch(url, opts)
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok || j.success === false) throw new Error(j.error || `HTTP ${r.status}`)
+  return j
+}
+const fileUrl = (d, kind, name, dl) => `/api/archive/${d}/file/${kind}/${encodeURIComponent(name)}${dl ? '?dl=1' : ''}`
+let current = ''
+
+async function init() {
+  const j = await api('/api/archive')
+  const have = new Set(j.days.map((x) => x.date))
+  const all = [...new Set([...j.days.map((x) => x.date), ...j.runDates])].sort().reverse()
+  $('date').innerHTML = all.map((d) => `<option value="${esc(d)}">${esc(d)}${have.has(d) ? '' : ' (no archive yet)'}</option>`).join('')
+  const want = new URLSearchParams(location.search).get('date')
+  if (want && all.includes(want)) $('date').value = want
+  else if (j.days[0]) $('date').value = j.days[0].date
+  $('date').onchange = load
+  await load()
+}
+
+async function load() {
+  current = $('date').value
+  history.replaceState(null, '', `/archive?date=${current}`)
+  for (const [id, k] of [['zipCut', 'cutouts'], ['zipPages', 'pages'], ['zipAll', 'all']]) $(id).href = `/api/archive/${current}/zip/${k}`
+  $('msg').textContent = ''
+  if (!current) { $('main').innerHTML = '<div class="empty">No days yet.</div>'; return }
+  let a
+  try { a = (await api(`/api/archive/${current}`)).archive } catch (e) {
+    $('main').innerHTML = `<div class="empty">${esc(e.message)}.<br><br><button class="btn primary" onclick="build()">Build the archive for ${esc(current)}</button><br><br><span class="q">Needs the downloaded newspapers of that day (they are removed by the daily cleanup).</span></div>`
+    return
+  }
+  const byPaper = {}
+  for (const s of a.stories) (byPaper[s.paper] ||= { stories: [], pages: [] }).stories.push(s)
+  for (const p of a.pages) (byPaper[p.paper] ||= { stories: [], pages: [] }).pages.push(p)
+  $('msg').textContent = `${a.stories.length} accepted stories · ${a.pages.length} newspaper pages · built ${a.built_at || ''}`
+  let html = ''
+  for (const paper of Object.keys(byPaper).sort()) {
+    const g = byPaper[paper]
+    html += `<h2><span class="paper">${esc(paper)}</span><span class="count">${g.stories.length} cut-out(s) · ${g.pages.length} page(s)</span></h2><div class="grid">`
+    for (const s of g.stories) {
+      html += `<div class="card"><div class="thumb">${s.cutout ? `<img loading="lazy" src="${fileUrl(current, 'cutouts', s.cutout)}" alt="">` : '<span class="q">no image</span>'}</div>
+        <div class="body"><div><span class="tag">${esc(s.paper)}</span><span class="tag">Page ${esc(s.page)}</span>${s.vc ? '<span class="tag vc">VC</span>' : ''}${s.photo ? '<span class="tag photo">photo</span>' : ''}</div>
+        <div class="headline">${esc(s.headline)}</div><div class="q">${esc(s.quality)}</div>
+        <div class="row">${s.cutout ? `<a class="btn" href="${fileUrl(current, 'cutouts', s.cutout, true)}">⬇ Cut-out PNG</a><a class="btn" target="_blank" href="${fileUrl(current, 'cutouts', s.cutout)}">Open</a>` : ''}
+        ${s.page_pdf ? `<a class="btn" href="${fileUrl(current, 'pages', s.page_pdf, true)}">⬇ Full page PDF</a>` : ''}</div></div></div>`
+    }
+    html += '</div>'
+    if (g.pages.length) {
+      html += '<div class="pages" style="margin-top:10px">' + g.pages.map((p) => `<div class="pagecard"><div><b>${esc(p.paper)}</b> · Page ${esc(p.page)}${p.section && p.section !== 'main' ? ' · ' + esc(p.section) : ''}</div>
+        <div class="q">${esc(p.size_mb)} MB · ${p.source === 'original' ? 'original PDF' : 'PDF made from the page image'}</div>
+        <div class="row"><a class="btn" href="${fileUrl(current, 'pages', p.file, true)}">⬇ Page PDF</a><a class="btn" target="_blank" href="${fileUrl(current, 'pages', p.file)}">Open</a>${p.source_url ? `<a class="btn" target="_blank" rel="noopener" href="${esc(p.source_url)}">Source</a>` : ''}</div></div>`).join('') + '</div>'
+    }
+  }
+  $('main').innerHTML = html || '<div class="empty">No accepted stories for this day.</div>'
+}
+
+async function build() {
+  $('msg').textContent = 'Building…'
+  try { const r = await api(`/api/archive/${current}/build`, { method: 'POST' }); $('msg').textContent = r.message || 'Done'; await load() } catch (e) { $('msg').textContent = '❌ ' + e.message; alert(e.message) }
+}
+init().catch((e) => { $('main').innerHTML = `<div class="empty">${esc(e.message)}</div>` })
+</script>
+</body>
+</html>

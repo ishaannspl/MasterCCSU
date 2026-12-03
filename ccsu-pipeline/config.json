@@ -1,0 +1,30 @@
+{
+  "edition": "Meerut",
+  "publications": [
+    "hindustan",
+    "janwani",
+    "jagran",
+    "inext",
+    "amarujala",
+    "dharanews",
+    "amarujala-ghaziabad",
+    "hindustan-ghaziabad",
+    "jagran-ghaziabad"
+  ],
+  "browser_channel": "msedge",
+  "request_interval_seconds": 1.5,
+  "ocr_workers": "auto",
+  "cache": ".cache",
+  "output": "runs",
+  "selection_policy": "selection-policy.json",
+  "states": {
+    "hindustan": ".auth/hindustan.json",
+    "amarujala": ".auth/amarujala.json",
+    "jagran": ".auth/jagran.json",
+    "inext": ".auth/inext.json"
+  },
+  "amarujala_sections": [
+    "main",
+    "my-city"
+  ]
+}

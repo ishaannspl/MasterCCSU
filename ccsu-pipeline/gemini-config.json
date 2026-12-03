@@ -1,0 +1,12 @@
+{
+  "models": "auto",
+  "requests_per_minute": 8,
+  "max_requests_per_24h": 300,
+  "input_tokens_per_minute": 150000,
+  "max_quota_wait_seconds": 240,
+  "thinking": true,
+  "_comment": "Free-tier safety limits for the Gemini review (gemini_agent.py). Keep them below the limits shown for your key in Google AI Studio.",
+  "max_models_per_call": 8,
+  "global_requests_per_minute": 15,
+  "global_max_requests_per_24h": 600
+}

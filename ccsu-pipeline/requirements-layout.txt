@@ -1,0 +1,4 @@
+# Optional local layout environment. Install together with requirements.txt
+# in a separate venv; do not mutate a working production environment blindly.
+paddleocr>=3,<4
+paddlepaddle>=3,<4

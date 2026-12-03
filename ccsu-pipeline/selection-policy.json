@@ -1,0 +1,42 @@
+{
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "allowed_sentiments": [
+    "positive",
+    "neutral"
+  ],
+  "required_relevance": "direct_ccsu",
+  "allowed_categories": [
+    "achievement",
+    "research",
+    "collaboration",
+    "meaningful_event",
+    "student_benefit",
+    "community_benefit",
+    "routine_notice",
+    "security_restriction",
+    "other"
+  ],
+  "exclude": [
+    "negative",
+    "mixed",
+    "venue_only",
+    "incidental",
+    "affiliated_only",
+    "unrelated",
+    "duplicate"
+  ],
+  "uncertain_action": "pending_review",
+  "review_scope": "complete_article_and_source_page",
+  "rules": [
+    "The complete article must be positive or neutral with meaningful direct CCSU involvement. A neutral article need not claim a positive achievement.",
+    "CCSU or its department/faculty/student must be the subject, organiser, beneficiary, researcher, collaborator or achiever; a venue/address mention or affiliation alone is insufficient.",
+    "Include factual CCSU student and administrative notices: exam forms, deadlines, results, fees, datesheets, admissions, course requirements and examination formats.",
+    "A factual security/access notice can qualify only if the complete story has no adverse CCSU context; never include an adverse incident or controversy merely because a restriction or remedial action is announced.",
+    "Exclude negative or mixed CCSU coverage, complaints, controversies, litigation, strikes and adverse incidents involving CCSU, even if an improvement is also announced. An ordinary published fee or deadline alone is not adverse context.",
+    "Judge the complete context, not isolated words. General social problems discussed in beneficial CCSU research are not adverse claims about CCSU.",
+    "Keep uncertain sentiment, adverse context or CCSU involvement pending; never auto-approve from a keyword or headline.",
+    "Never remove adverse passages or select a flattering fragment to turn negative or mixed coverage into eligible coverage."
+  ]
+}

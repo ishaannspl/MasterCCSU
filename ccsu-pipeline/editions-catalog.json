@@ -1,0 +1,60 @@
+[
+  {
+    "key": "amarujala-ghaziabad",
+    "paper": "amarujala",
+    "slug": "ghaziabad",
+    "name": "Ghaziabad"
+  },
+  {
+    "key": "hindustan-ghaziabad",
+    "paper": "hindustan",
+    "slug": "ghaziabad",
+    "name": "Ghaziabad"
+  },
+  {
+    "key": "jagran-ghaziabad",
+    "paper": "jagran",
+    "slug": "ghaziabad",
+    "eid": 242,
+    "name": "Ghaziabad"
+  },
+  {
+    "key": "jagran-new-ghaziabad",
+    "paper": "jagran",
+    "slug": "new-ghaziabad",
+    "eid": 247,
+    "name": "New Ghaziabad"
+  },
+  {
+    "key": "amarujala-noida",
+    "paper": "amarujala",
+    "slug": "noida",
+    "name": "Noida"
+  },
+  {
+    "key": "amarujala-greater-noida",
+    "paper": "amarujala",
+    "slug": "greater-noida",
+    "name": "Greater Noida"
+  },
+  {
+    "key": "hindustan-noida",
+    "paper": "hindustan",
+    "slug": "noida",
+    "name": "Noida"
+  },
+  {
+    "key": "jagran-noida",
+    "paper": "jagran",
+    "slug": "noida",
+    "eid": 241,
+    "name": "Noida"
+  },
+  {
+    "key": "jagran-greater-noida",
+    "paper": "jagran",
+    "slug": "greater-noida",
+    "eid": 246,
+    "name": "Greater Noida"
+  }
+]

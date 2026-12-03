@@ -1,0 +1,11 @@
+.auth/
+.cache/
+runs/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.runtime.json
+.env
+.env.*
+!.env.example

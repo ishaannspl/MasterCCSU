@@ -1,0 +1,42 @@
+{
+  "inext": {
+    "source": "https://www.inextlive.com/images/logo_inext.svg",
+    "size": [
+      2400,
+      636
+    ],
+    "processed": "Official artwork, empty margins trimmed; SVG rasterised with Playwright"
+  },
+  "amarujala": {
+    "source": "https://www.amarujala.com/ (official inline .aulogo svg)",
+    "size": [
+      2400,
+      350
+    ],
+    "processed": "Official artwork, empty margins trimmed; SVG rasterised with Playwright"
+  },
+  "hindustan": {
+    "source": "https://www.livehindustan.com/static-content/1y/lh/img/lh-logo-desk.webp",
+    "size": [
+      1108,
+      242
+    ],
+    "processed": "Official artwork, empty margins trimmed; SVG rasterised with Playwright"
+  },
+  "jagran": {
+    "source": "https://www.jagranimages.com/images/company-logo/jagran.svg",
+    "size": [
+      2400,
+      398
+    ],
+    "processed": "Official artwork, empty margins trimmed; SVG rasterised with Playwright"
+  },
+  "janwani": {
+    "source": "http://janwani.in/images/logo2.png",
+    "size": [
+      212,
+      53
+    ],
+    "processed": "Official artwork, empty margins trimmed; SVG rasterised with Playwright"
+  }
+}

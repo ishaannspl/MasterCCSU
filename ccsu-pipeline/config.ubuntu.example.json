@@ -1,0 +1,27 @@
+{
+  "edition": "Meerut",
+  "publications": [
+    "hindustan",
+    "janwani",
+    "jagran",
+    "inext",
+    "amarujala",
+    "dharanews"
+  ],
+  "browser_channel": null,
+  "request_interval_seconds": 1.5,
+  "ocr_workers": "auto",
+  "cache": ".cache",
+  "output": "runs",
+  "selection_policy": "selection-policy.json",
+  "states": {
+    "hindustan": ".auth/hindustan.json",
+    "amarujala": ".auth/amarujala.json",
+    "jagran": ".auth/jagran.json",
+    "inext": ".auth/inext.json"
+  },
+  "amarujala_sections": [
+    "main",
+    "my-city"
+  ]
+}

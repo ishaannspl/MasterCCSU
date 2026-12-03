@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCSU Mission Control</title>
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], mono: ['"JetBrains Mono"', 'monospace'] } } },
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    .pulse-dot { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+    .card { background: rgb(15 23 42 / .8); border: 1px solid rgb(30 41 59); border-radius: 1rem; }
+    .btn { padding: .45rem .8rem; border-radius: .55rem; font-size: .75rem; font-weight: 700; transition: all .15s; display: inline-flex; align-items: center; gap: .35rem; white-space: nowrap; }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn-gray { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+    .btn-gray:hover:not(:disabled) { background: #334155; }
+    .btn-green { background: #059669; color: #fff; } .btn-green:hover:not(:disabled) { background: #10b981; }
+    .btn-indigo { background: #4f46e5; color: #fff; } .btn-indigo:hover:not(:disabled) { background: #6366f1; }
+    .btn-rose { background: #e11d48; color: #fff; } .btn-rose:hover:not(:disabled) { background: #f43f5e; }
+    .btn-amber { background: #d97706; color: #fff; } .btn-amber:hover:not(:disabled) { background: #f59e0b; }
+    .btn-ghost-red { background: rgb(76 5 25 / .4); color: #fda4af; border: 1px solid rgb(136 19 55 / .5); }
+    .btn-ghost-red:hover:not(:disabled) { background: rgb(136 19 55 / .6); }
+    .chip { font-size: 10.5px; font-family: 'JetBrains Mono', monospace; padding: .15rem .5rem; border-radius: .4rem; border: 1px solid; white-space: nowrap; }
+    .chip-ok { color: #6ee7b7; background: rgb(2 44 34 / .6); border-color: rgb(6 95 70 / .5); }
+    .chip-warn { color: #fcd34d; background: rgb(69 26 3 / .5); border-color: rgb(146 64 14 / .5); }
+    .chip-bad { color: #fda4af; background: rgb(76 5 25 / .5); border-color: rgb(136 19 55 / .5); }
+    .chip-mute { color: #94a3b8; background: #0f172a; border-color: #334155; }
+    .tab-btn { padding: .75rem .25rem; font-size: .8rem; font-weight: 700; color: #94a3b8; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .tab-btn.active { color: #fff; border-color: #f43f5e; }
+    .input { width: 100%; background: #020617; border: 1px solid #1e293b; border-radius: .6rem; padding: .5rem .7rem; font-size: .8rem; color: #e2e8f0; }
+    .input:focus { outline: none; border-color: #6366f1; }
+    .toggle { position: relative; width: 38px; height: 22px; background: #334155; border-radius: 999px; transition: .2s; flex-shrink: 0; cursor: pointer; }
+    .toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .2s; }
+    input:checked + .toggle { background: #10b981; }
+    input:checked + .toggle::after { left: 19px; }
+    .h { font-size: .85rem; font-weight: 700; color: #fff; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen antialiased">
+
+  <!-- HEADER -->
+  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between gap-3 h-14">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-600 to-amber-500 flex items-center justify-center shrink-0">📰</div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold text-white truncate">CCSU Mission Control</div>
+          <div class="text-[11px] text-slate-400 font-mono truncate">Daily News Paper Prints · <span id="serverTime">--:--</span></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="busyChip" class="chip chip-warn hidden"></span>
+        <span id="connChip" class="chip chip-mute flex items-center gap-1.5"><span id="connDot" class="w-2 h-2 rounded-full bg-amber-400 pulse-dot"></span><span id="connText">Checking…</span></span>
+        <a href="/logout" class="btn btn-gray hidden sm:inline-flex">Log out</a>
+      </div>
+    </div>
+    <nav class="max-w-7xl mx-auto px-4 flex gap-5 overflow-x-auto">
+      <button class="tab-btn active" data-tab="overview">Overview</button>
+      <button class="tab-btn" data-tab="run">Today's Run</button>
+      <button class="tab-btn" data-tab="collages">Collages &amp; History</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+      <button class="tab-btn" data-tab="logs">Live Logs</button>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-5 space-y-4">
+    <!-- ALERTS -->
+    <div id="alerts" class="space-y-2"></div>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section id="tab-overview" class="tab grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <!-- WhatsApp -->
+      <div class="card p-4 space-y-3">
+        <div class="flex items-center justify-between"><div class="h">📱 WhatsApp</div><span id="waChip" class="chip chip-mute">…</span></div>
+        <div id="waLinked" class="space-y-1.5 text-xs">
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Number</span><span id="waPhone" class="font-mono text-white truncate">—</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Name</span><span id="waName" class="text-slate-200 truncate">—</span></div>
+          <div class="flex justify-between gap-2"><span class="text-slate-400">Group</span><span id="waGroup" class="text-slate-200 truncate">—</span></div>
+        </div>
+        <div id="qrBox" class="hidden text-center space-y-2 bg-slate-950 border border-amber-500/40 rounded-xl p-3">
+          <div class="text-xs font-bold text-amber-300">Scan with WhatsApp → Linked devices → Link a device</div>
+          <div class="inline-block bg-white p-2.5 rounded-lg"><img id="qrImg" alt="WhatsApp QR code" class="w-52 h-52"></div>
+          <div class="text-[11px] text-slate-400">QR codes expire after about a minute. <button class="underline text-amber-300" onclick="act('/api/wa/refresh-qr')">Get a fresh one</button></div>
+        </div>
+        <div id="waHint" class="hidden text-[11px] text-slate-400 bg-slate-950 border border-slate-800 rounded-lg p-2.5"></div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button id="btnConnect" class="btn btn-green" onclick="act('/api/wa/connect')">▶ Connect</button>
+          <button id="btnDisconnect" class="btn btn-gray" onclick="act('/api/wa/disconnect')" title="Pause the connection; the number stays linked">⏸ Disconnect</button>
+          <button class="btn btn-ghost-red" onclick="confirmAct('Unlink this WhatsApp number? It will be removed from the phone\'s Linked devices and a new QR code will appear so you can link any number.', '/api/wa/unlink')">🔗 Unlink / link new number</button>
+        </div>
+        <div class="flex gap-2 pt-1 border-t border-slate-800">
+          <input id="testText" class="input mt-2" placeholder="Test message to the group (optional)">
+          <button class="btn btn-indigo mt-2" onclick="act('/api/wa/test', { text: $('testText').value })">Send test</button>
+        </div>
+      </div>
+
+      <!-- Today's collage -->
+      <div class="card p-4 space-y-3 lg:col-span-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="h">🖼️ Today's collage <span id="todayDate" class="font-mono text-slate-400 text-xs"></span></div>
+          <div id="todayChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div class="md:col-span-3">
+            <a id="todayLink" target="_blank" class="hidden"><img id="todayImg" alt="Today's collage" class="rounded-xl border border-slate-700 w-full max-h-[460px] object-contain bg-white"></a>
+            <div id="todayEmpty" class="rounded-xl border border-dashed border-slate-700 text-center text-slate-500 text-sm py-20">No collage built for today yet.</div>
+          </div>
+          <div class="md:col-span-2 space-y-3">
+            <div>
+              <div class="text-xs font-bold text-slate-300 mb-1.5">Checks before posting</div>
+              <ul id="checks" class="text-xs space-y-1"><li class="text-slate-500">Checking…</li></ul>
+            </div>
+            <div id="blockerNote" class="text-[11px] text-amber-300 hidden"></div>
+            <div class="flex flex-col gap-2">
+              <button id="btnApprovePost" class="btn btn-green justify-center" onclick="confirmAct('Post today\'s collage to the WhatsApp group now?', '/api/action/approve-post')">✅ Approve &amp; post now</button>
+              <button id="btnApprove" class="btn btn-gray justify-center hidden" onclick="act('/api/action/approve')">👍 Approve for post time</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button class="btn btn-indigo justify-center" onclick="act('/api/action/build')">🔁 Rebuild</button>
+                <button class="btn btn-ghost-red justify-center" onclick="confirmAct('Discard today\'s collage? Nothing will be posted until it is rebuilt.', '/api/action/discard')">🗑 Discard</button>
+              </div>
+              <a id="todayDownload" class="btn btn-gray justify-center hidden">⬇ Download PNG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="card p-4 space-y-3">
+        <div class="h">⚡ Run the pipeline</div>
+        <div class="grid grid-cols-1 gap-2">
+          <button class="btn btn-indigo justify-center" onclick="act('/api/action/scrape-build')">🌐 Download papers + build collage</button>
+          <button class="btn btn-gray justify-center" onclick="act('/api/action/scrape')">Download papers only</button>
+          <button class="btn btn-gray justify-center" onclick="act('/api/action/build')">Rebuild collage only</button>
+          <button class="btn btn-rose justify-center" onclick="confirmAct('Stop the running scraper / review agent now?', '/api/action/stop')">🛑 Stop running task</button>
+        </div>
+        <div class="border-t border-slate-800 pt-3 space-y-2">
+          <div class="h">🤖 Review agent</div>
+          <div class="rounded-lg border border-slate-700 p-2 space-y-2 text-xs">
+            <div class="text-slate-300 font-bold">Who reviews the papers</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="provClaude" class="btn justify-center" onclick="setProvider('claude')">Claude (default)</button>
+              <button id="provGemini" class="btn justify-center" onclick="setProvider('gemini')">Gemini (Claude off)</button>
+            </div>
+            <label class="flex items-center justify-between gap-3 cursor-pointer"><span><b class="text-slate-200">If Claude runs out of tokens, continue with Gemini</b><br><span class="text-slate-400">Automatic. Gemini stays inside the free limits.</span></span><input id="provFallback" type="checkbox" class="h-4 w-4" onchange="saveAgentSettings()"></label>
+            <div id="provInfo" class="text-[11px] text-slate-400 leading-relaxed"></div>
+          </div>
+          <div class="flex items-center gap-2 text-xs text-slate-300"><label for="agentDate" class="font-bold">Run date</label><input id="agentDate" type="date" class="input !w-auto font-mono" oninput="this.dataset.touched = '1'" title="The day whose candidates the agent reviews. Defaults to the day selected in Today's Run."></div>
+          <div class="grid grid-cols-2 gap-2 text-xs text-slate-300">
+            <label class="space-y-1"><span class="font-bold">Model</span>
+              <select id="agentModel" class="input" onchange="agentModelChanged()">
+                <option value="">Default (Claude Sonnet 5.5)</option>
+                <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (default)</option>
+                <option value="sonnet">Claude Sonnet (latest alias)</option>
+                <option value="opus">Claude Opus (strongest, uses limits faster)</option>
+                <option value="haiku">Claude Haiku (cheapest, weakest)</option>
+                <option value="__custom">Other (type the name)…</option>
+              </select></label>
+            <label class="space-y-1"><span class="font-bold">Effort</span>
+              <select id="agentEffort" class="input" onchange="saveAgentSettings()">
+                <option value="low">Low (fewest tokens)</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select></label>
+            <input id="agentModelCustom" class="input col-span-2 hidden font-mono" placeholder="Exact Claude model id, e.g. claude-sonnet-5-5" onchange="saveAgentSettings()">
+            <label class="space-y-1 col-span-2"><span class="font-bold">Final collage check effort</span>
+              <select id="agentFinalEffort" class="input" onchange="saveAgentSettings()">
+                <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
+              </select></label>
+          </div>
+          <div class="text-[11px] text-slate-400 leading-relaxed">Saved automatically; used from the next agent run. "Default" uses CLAUDE_MODEL from .env (sonnet). If a run logs "no answer file" or "Claude says", the model name is wrong or not allowed on the account.</div>
+          <textarea id="agentNote" rows="3" class="input" placeholder="Optional instructions for today, e.g. “Keep every story that names the Vice-Chancellor; skip the sports reports.”"></textarea>
+          <button class="btn btn-indigo w-full justify-center" onclick="act('/api/action/agent-build', { date: $('agentDate').value, instructions: $('agentNote').value })">🤖 Agent: review + build collage</button>
+          <button class="btn btn-gray w-full justify-center" onclick="confirmAct(`Build the ${$('agentDate').value || 'today'} collage from the articles that are already accepted, without any AI review?`, '/api/action/quick-build', { date: $('agentDate').value })">⚡ Quick collage (no AI, no tokens)</button>
+          <div class="text-[11px] text-slate-400 leading-relaxed">Quick collage only assembles articles that were already accepted; it never decides what to keep.</div>
+        </div>
+        <div class="text-[11px] text-slate-400 leading-relaxed">Downloads take a few minutes. Follow progress in <button class="underline" onclick="showTab('logs')">Live Logs</button>; results appear under <button class="underline" onclick="showTab('run')">Today's Run</button>.</div>
+      </div>
+
+      <!-- Schedule summary -->
+      <div class="card p-4 space-y-2 text-xs">
+        <div class="flex items-center justify-between"><div class="h">⏰ Schedule</div><button class="text-indigo-300 underline" onclick="showTab('settings')">Change</button></div>
+        <div class="flex justify-between"><span class="text-slate-400">Download papers</span><span id="sumScrape" class="font-mono text-amber-300">—</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Post to group</span><span id="sumPost" class="font-mono text-rose-300">—</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Automatic posting</span><span id="sumAuto">—</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Needs approval</span><span id="sumApproval">—</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Group command</span><span id="sumCmd" class="font-mono">—</span></div>
+      </div>
+
+      <!-- Health -->
+      <div class="card p-4 space-y-2 text-xs">
+        <div class="flex items-center justify-between"><div class="h">🩺 Server health</div>
+          <button class="btn btn-ghost-red" onclick="confirmAct('Restart the bot? WhatsApp reconnects by itself in about 15 seconds.', '/api/action/restart')">♻ Restart bot</button></div>
+        <div id="health" class="space-y-1.5 text-slate-300"><div class="text-slate-500">Loading…</div></div>
+      </div>
+    </section>
+
+    <!-- ============ TODAY'S RUN ============ -->
+    <section id="tab-run" class="tab hidden space-y-4">
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <div class="h">📋 Run for</div>
+          <select id="runDate" class="input !w-auto font-mono" onchange="loadRun()"></select>
+          <span id="runStage" class="chip chip-mute"></span>
+          <span id="runSummary" class="chip chip-mute"></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-gray" onclick="loadRun()">↻ Refresh</button>
+          <input id="pastDate" type="date" class="input !w-auto font-mono" title="Pick an earlier date to download its papers">
+          <button class="btn btn-gray" onclick="scrapePastDate()">📥 Download this date</button>
+          <button class="btn btn-indigo" onclick="location.href='/archive'" title="High-quality cut-outs of accepted stories and the full newspaper pages, per paper">🗂️ Archive: cut-outs &amp; pages</button>
+          <button class="btn btn-indigo" onclick="openEditor()" title="Arrange the collage by hand: drag and resize stories">🎨 Edit collage layout</button>
+          <button class="btn btn-gray" onclick="openPreview()" title="Open the built collage">👁 Preview</button>
+          <button class="btn btn-green" onclick="approveBuilt()" title="Approve the collage that is already built (no rebuild, no AI)">✅ Approve this collage</button>
+          <button id="btnRunRebuild" class="btn btn-indigo" onclick="act('/api/action/build', { date: $('runDate').value })">🔁 Rebuild collage with my changes</button>
+        </div>
+      </div>
+      <div id="runWarn" class="hidden card p-3 text-xs text-rose-200 space-y-1"></div>
+      <div id="runReviewList" class="hidden card p-3 text-xs text-amber-200 space-y-1"></div>
+      <div id="runPapers" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
+      <div class="card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="h">Articles found <span id="runCount" class="text-slate-400 font-mono text-xs"></span></div>
+          <div class="flex gap-1.5 text-xs" id="runFilter">
+            <button class="btn btn-gray" data-f="all">All</button>
+            <button class="btn btn-gray" data-f="accept">Accepted</button>
+            <button class="btn btn-gray" data-f="reject">Rejected</button>
+          </div>
+        </div>
+        <div class="text-[11px] text-slate-400">Accept or reject any article, then click <b>Rebuild collage</b>. “Auto” hands the article back to the automatic text check.</div>
+        <div id="runGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ============ COLLAGES ============ -->
+    <section id="tab-collages" class="tab hidden space-y-4">
+      <div class="card p-4 space-y-3">
+        <div class="h">🗂 Past collages</div>
+        <div id="collageGrid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
+      </div>
+      <div class="card p-4 space-y-3">
+        <div class="h">📨 Post history</div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs">
+            <thead class="text-slate-400 text-left"><tr><th class="py-1.5 pr-3">When</th><th class="pr-3">Collage date</th><th class="pr-3">Result</th><th class="pr-3">Trigger</th><th>Details</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="tab-settings" class="tab hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <!-- schedule -->
+      <div class="card p-4 space-y-3">
+        <div class="h">⏰ Schedule &amp; posting</div>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="text-xs text-slate-300 space-y-1 block">Download papers at<input id="setScrape" type="time" class="input font-mono"></label>
+          <label class="text-xs text-slate-300 space-y-1 block">Post to group at<input id="setPost" type="time" class="input font-mono"></label>
+        </div>
+        <label class="flex items-center justify-between gap-3 text-xs cursor-pointer"><span><b class="text-slate-200">Automatic posting</b><br><span class="text-slate-400">Post the collage at post time without anyone clicking.</span></span><input id="setAuto" type="checkbox" class="hidden"><span class="toggle"></span></label>
+        <label class="flex items-center justify-between gap-3 text-xs cursor-pointer"><span><b class="text-slate-200">Require approval</b><br><span class="text-slate-400">The collage waits on this dashboard until someone approves it.</span></span><input id="setApproval" type="checkbox" class="hidden"><span class="toggle"></span></label>
+        <label class="flex items-center justify-between gap-3 text-xs cursor-pointer"><span><b class="text-slate-200">Pause today</b><br><span class="text-slate-400">Skip today's automatic post only. Resets tomorrow.</span></span><input id="setPause" type="checkbox" class="hidden"><span class="toggle"></span></label>
+        <label class="text-xs text-slate-300 space-y-1 block">Caption (<span class="font-mono">{date}</span> becomes today's date)<input id="setCaption" class="input"></label>
+        <label class="text-xs text-slate-300 space-y-1 block">Group command that posts the collage<input id="setCmd" class="input font-mono"></label>
+        <div class="border-t border-slate-800 pt-3 space-y-3">
+          <div class="text-xs text-slate-200 font-bold">🧹 Cache cleanup</div>
+          <label class="flex items-center justify-between gap-3 text-xs cursor-pointer"><span><b class="text-slate-200">Clean the downloaded papers every day</b><br><span class="text-slate-400">Deletes the newspaper downloads and OCR cache of finished days.</span></span><input id="setCleanOn" type="checkbox" class="h-4 w-4"></label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="text-xs text-slate-300 space-y-1 block">Clean up at<input id="setCleanTime" type="time" class="input font-mono"></label>
+            <label class="text-xs text-slate-300 space-y-1 block">Days of downloads to keep<input id="setCleanDays" type="number" min="0" max="60" step="1" class="input font-mono"></label>
+          </div>
+          <label class="flex items-center justify-between gap-3 text-xs cursor-pointer"><span><b class="text-slate-200">Also empty finished days, keep only the final PNG</b><br><span class="text-slate-400">Deletes everything in runs/&lt;date&gt; (decisions, clips, previews) except the final collage.png and the "posted" marker. Only after the collage exists and was posted.</span></span><input id="setCleanRuns" type="checkbox" class="h-4 w-4"></label>
+          <label class="text-xs text-slate-300 space-y-1 block">Days of full runs to keep<input id="setCleanRunsDays" type="number" min="0" max="60" step="1" class="input font-mono"></label>
+          <div class="text-[11px] text-slate-500">Counting today: 0 = clean today's too (after the collage exists), 1 = keep only today's, 2 = today's and yesterday's. A day whose collage is not built yet is always kept.</div>
+          <div class="flex items-center justify-between gap-3"><div id="cleanLast" class="text-[11px] text-slate-400">Last cleanup: …</div><button class="btn btn-amber" onclick="confirmAct('Clean up now: delete the downloaded papers of finished days and, if switched on, everything in runs/<date> except the final PNG?', '/api/action/cleanup-now')">🧹 Clean now</button></div>
+        </div>
+        <button class="btn btn-green" onclick="saveSettings()">💾 Save &amp; apply</button>
+      </div>
+
+      <!-- group -->
+      <div class="card p-4 space-y-3">
+        <div class="h">👥 WhatsApp group</div>
+        <div class="text-xs text-slate-400">Collages go only to this group; the bot ignores and refuses every other chat.</div>
+        <div class="text-xs">Current: <b id="curGroup" class="text-white"></b> <span id="curGroupChip"></span></div>
+        <div class="flex gap-2">
+          <select id="groupSelect" class="input"><option value="">Click “Load groups”…</option></select>
+          <button class="btn btn-gray" onclick="loadGroups()">Load groups</button>
+        </div>
+        <button class="btn btn-green" onclick="saveGroup()">Use this group</button>
+      </div>
+
+      <!-- sessions -->
+      <div class="card p-4 space-y-3 lg:col-span-2">
+        <div class="flex items-center justify-between"><div class="h">🔑 Newspaper logins</div><button class="btn btn-gray" onclick="loadSessions()">↻ Refresh</button></div>
+        <div class="text-[11px] text-slate-400">Logins expire every few weeks. When a paper fails to download, update its login here and click <b>Test download</b>.</div>
+        <div id="sessionGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+      </div>
+
+      <!-- newspapers & editions -->
+      <div class="card p-4 space-y-3 lg:col-span-2">
+        <div class="flex items-center justify-between"><div class="h">📰 Newspapers &amp; editions</div><button class="btn btn-gray" onclick="loadPapers()">↻ Refresh</button></div>
+        <div class="text-[11px] text-slate-400"><b>Download</b> off = skipped completely. <b>Never block</b> on = if that paper fails to download or has a story still waiting for review, the collage is still built from everything else. Saved here and used from the next run; no server files to change.</div>
+        <div class="text-[11px] font-semibold text-slate-300">Main newspapers</div>
+        <div id="paperGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        <div class="text-[11px] font-semibold text-slate-300">Other editions</div>
+        <div id="editionGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+        <button class="btn btn-green" onclick="savePapers()">💾 Save newspapers</button>
+        <details class="text-xs">
+          <summary class="cursor-pointer text-slate-300">➕ Add another edition</summary>
+          <div class="mt-2 grid grid-cols-2 lg:grid-cols-5 gap-2 items-end">
+            <label class="text-[11px] text-slate-300 space-y-1 block">Newspaper<select id="edPaper" class="input" onchange="$('edEidWrap').classList.toggle('hidden', $('edPaper').value !== 'jagran')"><option value="amarujala">Amar Ujala</option><option value="hindustan">Hindustan</option><option value="jagran">Dainik Jagran</option></select></label>
+            <label class="text-[11px] text-slate-300 space-y-1 block">City in the web address<input id="edSlug" class="input font-mono" placeholder="e.g. noida"></label>
+            <label id="edEidWrap" class="text-[11px] text-slate-300 space-y-1 block hidden">Edition number (Jagran)<input id="edEid" type="number" class="input font-mono" placeholder="e.g. 241"></label>
+            <label class="text-[11px] text-slate-300 space-y-1 block">Shown as<input id="edName" class="input" placeholder="e.g. Noida"></label>
+            <button class="btn btn-gray" onclick="addEdition()">Add</button>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1">It starts switched off. A wrong city or number only makes that edition fail to download; it never blocks the collage while "Never block" is on.</div>
+        </details>
+      </div>
+
+      <!-- rules -->
+      <div class="card p-4 space-y-3 lg:col-span-2">
+        <div class="h">🎛️ Rules</div>
+        <div class="text-[11px] text-slate-400">The built-in CCSU keywords and the ranking weights are fixed. Here you can only switch VC priority, change the gap around each story, and <b>add</b> extra keywords.</div>
+        <label class="flex items-center justify-between gap-3 text-xs cursor-pointer"><span><b class="text-slate-200">Vice-Chancellor stories first</b><br><span class="text-slate-400">Stories about the Vice-Chancellor get the top place in the collage.</span></span><input id="ruleVc" type="checkbox" class="hidden"><span class="toggle"></span></label>
+        <label class="text-xs text-slate-300 space-y-1 block">Gap around each story, in pixels (0 to 40). Empty = the default (<span id="rulePadDefault" class="font-mono">?</span>)<input id="rulePad" type="number" min="0" max="40" class="input font-mono"></label>
+        <div class="text-xs space-y-2 border-t border-slate-700 pt-3">
+          <div><b class="text-slate-200">Collage balance</b><br><span class="text-slate-400">Balanced: size follows priority (VC story biggest, stories with a photo a little bigger, the rest smaller but readable) and no story can take over the page. Classic: the old equal-text layout.</span></div>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 items-end">
+            <label class="text-[11px] text-slate-300 space-y-1 block">Layout<select id="balMode" class="input"><option value="balanced">Balanced</option><option value="classic">Classic</option></select></label>
+            <label class="text-[11px] text-slate-300 space-y-1 block">VC story size (x)<input id="balVc" type="number" step="0.1" min="1" max="3" class="input font-mono"></label>
+            <label class="text-[11px] text-slate-300 space-y-1 block">Photo story size (x)<input id="balPhoto" type="number" step="0.05" min="1" max="2.5" class="input font-mono"></label>
+            <label class="text-[11px] text-slate-300 space-y-1 block">Biggest story (% of page)<input id="balMax" type="number" step="1" min="10" max="40" class="input font-mono"></label>
+          </div>
+        </div>
+        <label class="text-xs text-slate-300 space-y-1 block">Extra CCSU keywords, one per line (added to the built-in list)<textarea id="ruleKw" rows="3" class="input font-mono"></textarea></label>
+        <button class="btn btn-green" onclick="saveRules()">💾 Save rules</button>
+      </div>
+
+      <!-- claude prompts -->
+      <div class="card p-4 space-y-3 lg:col-span-2">
+        <div class="flex items-center justify-between"><div class="h">🧠 Claude instructions</div><span id="promptChip" class="chip chip-mute"></span></div>
+        <div class="text-[11px] text-slate-400">These files tell Claude what to keep and reject. Changes apply from the next agent run. The original is kept, so <b>Reset to original</b> always works. Cannot be saved while a task is running.</div>
+        <select id="promptSel" class="input !w-auto font-mono" onchange="showPrompt()"></select>
+        <textarea id="promptText" rows="14" class="input font-mono text-[11px]"></textarea>
+        <div class="flex flex-wrap gap-2"><button class="btn btn-green" onclick="savePrompt()">💾 Save instructions</button><button class="btn btn-gray" onclick="resetPrompt()">↩ Reset to original</button></div>
+      </div>
+
+      <!-- design files -->
+      <div class="card p-4 space-y-3 lg:col-span-2">
+        <div class="flex items-center justify-between"><div class="h">🎨 Design files (template &amp; logos)</div><span id="designChip" class="chip chip-mute">…</span></div>
+        <div class="text-[11px] text-slate-400">If any of these show ❌, the collage would come out without the CCSU header or with blank boxes instead of newspaper names, so posting is blocked. Upload the real PNG and click Rebuild.</div>
+        <div id="designGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+      </div>
+
+      <div class="card p-4 space-y-2 text-xs lg:col-span-2">
+        <div class="h">🔒 Dashboard password</div>
+        <div class="text-slate-400">Change <span class="font-mono text-slate-200">dashboard.user</span> / <span class="font-mono text-slate-200">dashboard.password</span> in <span class="font-mono text-slate-200">bot-config.json</span>, then restart the bot. See DEPLOY.md.</div>
+      </div>
+    
+      <div class="card p-4 space-y-3 lg:col-span-2">
+        <div class="h">🤖 Review agent (Claude)</div>
+        <div class="text-xs text-slate-400">Send a short message to check that Claude is installed, signed in and answering on this server. Nothing is changed; it runs read-only.</div>
+        <div class="flex flex-wrap gap-2">
+          <input id="agentMsg" class="input flex-1 min-w-[16rem]" maxlength="300" value="Reply with OK only." aria-label="Message to send to Claude">
+          <button id="agentBtn" class="btn btn-indigo" onclick="testAgent()">Send to Claude</button>
+        </div>
+        <div id="agentOut" class="text-xs font-mono whitespace-pre-wrap break-words text-slate-300"></div>
+        <div class="border-t border-slate-800 pt-3 space-y-3">
+          <div class="flex items-center justify-between"><div class="text-xs text-slate-300 font-bold">Claude login and version</div><div class="flex gap-2"><span id="agentChip" class="chip chip-mute">…</span><button class="btn btn-gray" onclick="loadAgent()">↻ Refresh</button></div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="agentDrop" class="bg-slate-950 border-2 border-dashed border-slate-700 rounded-xl p-4 text-xs text-center space-y-2" ondragover="event.preventDefault()" ondrop="dropAgentAuth(event)">
+              <div class="text-slate-200 font-bold">Drop the Claude token <span class="font-mono">.txt</span> file here</div>
+              <div class="text-slate-400">Run <span class="font-mono">claude setup-token</span> on a computer where Claude is signed in, save the token (<span class="font-mono">sk-ant-...</span>) in a text file and drop it here.</div>
+              <label class="btn btn-gray justify-center cursor-pointer">⬆ Choose file<input type="file" accept=".txt,.env,text/plain" class="hidden" onchange="pickAgentAuth(event)"></label>
+              <div id="agentAuthInfo" class="text-slate-400"></div>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs space-y-2">
+              <div id="agentCli" class="text-slate-300">Claude CLI: …</div>
+              <button class="btn btn-amber w-full justify-center" onclick="confirmAct('Install the newest Claude Code CLI on the server (npm install -g @anthropic-ai/claude-code@latest)?', '/api/action/agent-update')">⬆ Update Claude CLI</button>
+              <div class="text-slate-500">The token is saved in .env on this server and is never shown or logged.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOGS ============ -->
+    <section id="tab-logs" class="tab hidden">
+      <div class="card overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-slate-800">
+          <div class="h">🖥 Live logs <span id="logCount" class="chip chip-mute ml-1">0</span></div>
+          <div class="flex items-center gap-2">
+            <input id="logFilter" class="input !w-44 !py-1" placeholder="Filter…" oninput="renderLogs()">
+            <label class="text-xs text-slate-400 flex items-center gap-1"><input id="autoScroll" type="checkbox" checked> auto-scroll</label>
+            <button class="btn btn-gray" onclick="logLines = []; renderLogs()">Clear</button>
+          </div>
+        </div>
+        <div id="terminal" class="p-4 font-mono text-[11.5px] leading-relaxed overflow-y-auto h-[65vh] bg-slate-950 text-slate-300 whitespace-pre-wrap break-words"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SESSION MODAL -->
+  <div id="sessionModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+    <div class="card max-w-lg w-full p-5 space-y-3 !bg-slate-900">
+      <div class="flex items-center justify-between"><div id="modalTitle" class="h">Update login</div><button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl">&times;</button></div>
+      <ol class="text-xs text-slate-300 space-y-1.5 list-decimal pl-4">
+        <li>Open the newspaper's e-paper site in Chrome and log in.</li>
+        <li>Either use the <b>Cookie-Editor</b> extension → Export → JSON, or drag this button to your bookmarks bar and click it on the paper's tab:
+          <a href="javascript:(function(){const c=document.cookie;if(!c){alert('No cookies found! Please log in first.');return;}navigator.clipboard.writeText(c).then(()=>{alert('Session copied. Paste it into Mission Control.');}).catch(()=>{prompt('Copy this session text:',c);});})();" onclick="alert('Drag this button to your bookmarks bar (Ctrl+Shift+B)'); return false;" class="inline-block mt-1 px-2 py-0.5 bg-indigo-600 rounded font-bold text-white text-[11px] cursor-grab">📌 Copy Session</a></li>
+        <li>Paste below and save.</li>
+      </ol>
+      <textarea id="sessionInput" rows="5" class="input font-mono" placeholder="name=value; … or Cookie-Editor JSON — or drop the .json file here" ondragover="event.preventDefault()" ondrop="dropFile(event, 'sessionInput')"></textarea>
+      <div class="flex items-center justify-between gap-2">
+        <label class="btn btn-gray cursor-pointer">⬆ Upload JSON file<input type="file" accept=".json" class="hidden" onchange="readSessionFile(event)"></label>
+        <div class="flex gap-2"><button class="btn btn-gray" onclick="closeModal()">Cancel</button><button class="btn btn-green" onclick="saveSession()">💾 Save</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-2xl"></div>
+
+<script>
+const $ = (id) => document.getElementById(id)
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+const PUB_NAMES = { amarujala: 'Amar Ujala', hindustan: 'Hindustan', jagran: 'Dainik Jagran', inext: 'iNext', janwani: 'Janwani', dharanews: 'Dhara News', 'amarujala-ghaziabad': 'Amar Ujala (Ghaziabad)', 'hindustan-ghaziabad': 'Hindustan (Ghaziabad)', 'jagran-ghaziabad': 'Dainik Jagran (Ghaziabad)' }
+let status = null
+let currentTab = 'overview'
+let imgVersion = 0
+
+function toast(msg, ok = true) {
+  const t = $('toast')
+  t.textContent = msg
+  t.className = `fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-2xl ${ok ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`
+  clearTimeout(t._h)
+  t._h = setTimeout(() => t.classList.add('hidden'), ok ? 3500 : 7000)
+}
+
+async function api(url, body) {
+  const res = await fetch(url, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  if (res.status === 401) { location.href = '/login'; throw new Error('Logged out') }
+  const data = await res.json().catch(() => ({ success: false, error: `HTTP ${res.status}` }))
+  if (!res.ok || data.success === false) throw new Error(data.error || data.message || `HTTP ${res.status}`)
+  return data
+}
+
+async function act(url, body = {}) {
+  try {
+    const r = await api(url, body)
+    toast(r.message || 'Done')
+  } catch (e) {
+    toast(e.message, false)
+  }
+  setTimeout(refreshAll, 600)
+}
+function confirmAct(msg, url, body) { if (confirm(msg)) act(url, body) }
+async function testAgent() {
+  const btn = $('agentBtn'), out = $('agentOut')
+  btn.disabled = true
+  out.className = 'text-xs font-mono whitespace-pre-wrap break-words text-slate-300'
+  out.textContent = 'Waiting for Claude… this can take up to a minute.'
+  try {
+    const r = await api('/api/agent/test', { message: $('agentMsg').value })
+    out.className = `text-xs font-mono whitespace-pre-wrap break-words ${r.ok ? 'text-emerald-300' : 'text-rose-300'}`
+    out.textContent = `${r.ok ? '✅' : '❌'} ${r.message} (${r.seconds}s)
+
+${r.ok ? r.reply : r.detail}`
+  } catch (e) {
+    out.className = 'text-xs font-mono whitespace-pre-wrap break-words text-rose-300'
+    out.textContent = `❌ ${e.message}`
+  } finally { btn.disabled = false }
+}
+function openEditor() { location.href = `/editor?date=${$('runDate').value || ''}` }
+function scrapePastDate() {
+  const date = $('pastDate').value
+  if (!date) return toast('Pick a date first', false)
+  confirmAct(`Download and scan all papers for ${date}? This takes several minutes.`, '/api/action/scrape-date', { date })
+}
+
+// ---------- tabs ----------
+function showTab(name) {
+  currentTab = name
+  document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('hidden', s.id !== `tab-${name}`))
+  document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === name))
+  if (name === 'run') loadRun()
+  if (name === 'collages') loadCollages()
+  if (name === 'settings') { fillSettings(true); loadSessions(); loadDesign(); loadAgent(); loadPapers(); loadRules(); loadPrompts() }
+  if (name === 'logs') renderLogs()
+}
+document.querySelectorAll('.tab-btn').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)))
+
+// ---------- status ----------
+async function loadStatus() {
+  try {
+    status = await api('/api/status')
+  } catch { return }
+  const s = status
+  $('serverTime').textContent = s.serverTime
+  const state = s.connected ? ['Connected', 'bg-emerald-400', 'chip-ok'] : s.qrCode ? ['Scan QR code', 'bg-amber-400 pulse-dot', 'chip-warn'] : s.manualDisconnect ? ['Disconnected', 'bg-slate-500', 'chip-mute'] : ['Connecting…', 'bg-amber-400 pulse-dot', 'chip-warn']
+  $('connText').textContent = `WhatsApp: ${state[0]}`
+  $('connDot').className = `w-2 h-2 rounded-full ${state[1]}`
+  $('connChip').className = `chip ${state[2]} flex items-center gap-1.5`
+  $('waChip').textContent = state[0]
+  $('waChip').className = `chip ${state[2]}`
+  $('busyChip').classList.toggle('hidden', !s.busy)
+  $('busyChip').textContent = `⏳ ${s.busyTask || 'working'} (running…)`
+
+  $('waPhone').textContent = s.user?.phone || 'Not linked'
+  $('waName').textContent = s.user?.name || '—'
+  $('waGroup').innerHTML = `${esc(s.group.name)} ${s.connected ? (s.group.found ? '<span class="chip chip-ok">found</span>' : '<span class="chip chip-bad">not found</span>') : ''}`
+  $('qrBox').classList.toggle('hidden', !s.qrCode)
+  if (s.qrCode) $('qrImg').src = s.qrCode
+  $('btnConnect').disabled = s.connected || !!s.qrCode
+  $('btnDisconnect').disabled = !s.connected
+  const hint = !s.connected && !s.qrCode && s.manualDisconnect ? 'Paused. Click Connect to resume with the same number, or Unlink to link a different one.'
+    : s.connected && !s.group.found ? `This number is not in a group called “${s.group.name}”. Pick the right group in Settings → WhatsApp group.` : ''
+  $('waHint').textContent = hint
+  $('waHint').classList.toggle('hidden', !hint)
+
+  // today
+  const t = s.today
+  $('todayDate').textContent = t.date
+  const chips = []
+  chips.push(t.collageReady ? '<span class="chip chip-ok">built</span>' : '<span class="chip chip-mute">not built</span>')
+  if (s.settings.requireApproval) chips.push(t.approved ? '<span class="chip chip-ok">approved</span>' : '<span class="chip chip-warn">needs approval</span>')
+  chips.push(t.posted ? `<span class="chip chip-ok">posted ${t.postedInfo?.postedAt ? new Date(t.postedInfo.postedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) : ''}</span>` : '<span class="chip chip-mute">not posted</span>')
+  $('todayChips').innerHTML = chips.join('')
+  const showPrev = !t.collageReady && t.previewReady
+  if (showPrev) chips.push('<span class="chip chip-warn">preview: not approved yet</span>')
+  $('todayChips').innerHTML = chips.join('')
+  $('todayLink').classList.toggle('hidden', !(t.collageReady || showPrev))
+  $('todayEmpty').classList.toggle('hidden', t.collageReady || showPrev)
+  if (showPrev) { const ps = `/api/collages/${t.date}.png?preview=1`; if ($('todayLink').dataset.key !== `p:${t.date}:${imgVersion}`) { $('todayImg').src = `${ps}&v=${Date.now()}`; $('todayLink').dataset.key = `p:${t.date}:${imgVersion}` } $('todayLink').href = ps }
+  $('todayDownload').classList.toggle('hidden', !t.collageReady)
+  if (t.collageReady) {
+    const src = `/api/collages/${t.date}.png`
+    if ($('todayLink').dataset.key !== `${t.date}:${imgVersion}`) {
+      $('todayImg').src = `${src}?v=${Date.now()}`
+      $('todayLink').dataset.key = `${t.date}:${imgVersion}`
+    }
+    $('todayLink').href = src
+    $('todayDownload').href = `${src}?download=1`
+  }
+  $('btnApprove').classList.toggle('hidden', !s.settings.requireApproval || t.approved)
+  $('btnApprovePost').textContent = t.posted ? '✅ Post again now' : '✅ Approve & post now'
+  const blocker = !t.posted && t.collageReady && t.autoPostBlocker ? `Automatic post at ${s.settings.postTime}: ${t.autoPostBlocker}.` : ''
+  $('blockerNote').textContent = blocker
+  $('blockerNote').classList.toggle('hidden', !blocker)
+
+  $('sumScrape').textContent = s.settings.scrapeTime
+  $('sumPost').textContent = s.settings.postTime
+  $('sumAuto').innerHTML = s.settings.pausedToday ? '<span class="chip chip-warn">paused today</span>' : s.settings.autoPost ? '<span class="chip chip-ok">on</span>' : '<span class="chip chip-bad">off</span>'
+  $('sumApproval').innerHTML = s.settings.requireApproval ? '<span class="chip chip-warn">yes</span>' : '<span class="chip chip-mute">no</span>'
+  $('sumCmd').textContent = s.settings.manualCommand
+  $('curGroup').textContent = s.group.name
+  $('curGroupChip').innerHTML = s.group.found ? '<span class="chip chip-ok">found</span>' : '<span class="chip chip-bad">not found</span>'
+  fillSettings(false)
+  renderAlerts()
+}
+
+let design = null
+let preflight = null
+async function loadChecks() {
+  try { design = await api('/api/design') } catch {}
+  try { preflight = await api('/api/preflight') } catch {}
+  const items = []
+  if (preflight) {
+    if (preflight.ok) items.push('<li class="text-emerald-300">✓ Collage built, has articles, design files are real</li>')
+    for (const p of preflight.problems) items.push(`<li class="text-rose-300">✗ ${esc(p)}</li>`)
+  }
+  if (status) {
+    items.push(status.connected ? '<li class="text-emerald-300">✓ WhatsApp connected</li>' : '<li class="text-rose-300">✗ WhatsApp not connected</li>')
+    items.push(status.group.found ? `<li class="text-emerald-300">✓ Group “${esc(status.group.name)}” found</li>` : `<li class="text-rose-300">✗ Group “${esc(status.group.name)}” not found</li>`)
+  }
+  $('checks').innerHTML = items.join('') || '<li class="text-slate-500">—</li>'
+  $('btnApprovePost').disabled = !(preflight?.ok && status?.connected && status?.group.found)
+  renderAlerts()
+}
+
+function renderAlerts() {
+  const a = []
+  if (design && !design.ok) a.push(`<div class="rounded-xl border border-rose-800/60 bg-rose-950/50 p-3 text-sm text-rose-200"><b>Design files are missing or placeholders</b> — collages would come out without the CCSU header and newspaper names, so posting is blocked. <button class="underline font-bold" onclick="showTab('settings')">Fix in Settings → Design files</button><ul class="text-xs mt-1 list-disc pl-5">${design.problems.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`)
+  if (status?.defaultPassword) a.push('<div class="rounded-xl border border-amber-800/60 bg-amber-950/40 p-3 text-xs text-amber-200">⚠️ The dashboard still uses the default password. Change dashboard.password in bot-config.json before putting it online (see DEPLOY.md).</div>')
+  $('alerts').innerHTML = a.join('')
+}
+
+async function loadHealth() {
+  try {
+    const h = await api('/api/health')
+    const gb = (n) => (n / 1024 ** 3).toFixed(1) + ' GB'
+    const dur = (s) => { const d = Math.floor(s / 86400), hh = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60); return (d ? `${d}d ` : '') + `${hh}h ${m}m` }
+    const diskWarn = h.disk && h.disk.free < 2 * 1024 ** 3
+    $('health').innerHTML = `
+      <div class="flex justify-between"><span class="text-slate-400">Bot running for</span><span class="font-mono">${dur(h.uptimeSec)}</span></div>
+      <div class="flex justify-between"><span class="text-slate-400">Bot memory</span><span class="font-mono">${(h.memory.rss / 1024 ** 2).toFixed(0)} MB</span></div>
+      <div class="flex justify-between"><span class="text-slate-400">Server memory free</span><span class="font-mono">${gb(h.memory.free)} / ${gb(h.memory.total)}</span></div>
+      <div class="flex justify-between"><span class="text-slate-400">Disk free</span><span class="font-mono ${diskWarn ? 'text-rose-300' : ''}">${h.disk ? `${gb(h.disk.free)} / ${gb(h.disk.total)}` : '—'}</span></div>
+      <div class="flex justify-between"><span class="text-slate-400">Days of runs kept</span><span class="font-mono">${h.runDays}</span></div>
+      <div class="flex justify-between"><span class="text-slate-400">Platform</span><span class="font-mono truncate ml-2">${esc(h.platform)} · node ${esc(h.node)}</span></div>
+      ${status && !status.supervised ? '<div class="text-[11px] text-amber-300 pt-1">Not running under pm2: “Restart bot” only comes back by itself with START-BOT.bat or pm2.</div>' : ''}`
+  } catch {}
+}
+
+// ---------- today's run ----------
+let runReport = null
+let runFilterVal = 'all'
+document.querySelectorAll('#runFilter button').forEach((b) => b.addEventListener('click', () => { runFilterVal = b.dataset.f; renderRunGrid() }))
+
+async function loadRun() {
+  const sel = $('runDate')
+  try {
+    const r = await api(`/api/run${sel.value ? `?date=${sel.value}` : ''}`)
+    runReport = r.report
+    const dates = r.dates.includes(r.report.date) ? r.dates : [r.report.date, ...r.dates]
+    let sums = {}
+    try { (await api('/api/runs/summary')).runs.forEach((x) => { sums[x.date] = x }) } catch {}
+    const runningDate = (status?.busy && /\d{4}-\d{2}-\d{2}/.exec(status.busyTask || ''))?.[0]
+    if ($('agentDate') && !$('agentDate').dataset.touched) $('agentDate').value = r.report.date
+    sel.innerHTML = dates.map((d) => {
+      const x = sums[d]
+      const icon = d === runningDate ? '🔄 Running' : !x ? '' : { posted: '✅ Posted', ready: '🟢 Ready to post', review: '🟡 Needs review', collected: '🔵 Downloaded', empty: '⚪ No data' }[x.state] || ''
+      return `<option value="${d}" ${d === r.report.date ? 'selected' : ''}>${d}${icon ? '  ·  ' + icon : ''}</option>`
+    }).join('')
+    const cur = sums[r.report.date]
+    $('runStage').textContent = ''
+    $('runSummary').textContent = r.report.date === runningDate ? '🔄 A task is running for this date…' : cur ? cur.label : ''
+  } catch (e) { toast(e.message, false); return }
+  const rep = runReport
+  const isToday = rep.date === status?.today.date
+  $('btnRunRebuild').disabled = false
+  { const fp = rep.failedPages || [], w = $('runWarn'); w.classList.toggle('hidden', !fp.length); w.innerHTML = fp.length ? `<div class="font-bold">⚠️ ${fp.length} page(s) could not be processed. Their stories are NOT in the collage:</div>` + fp.map((p) => `<div>${esc(PUB_NAMES[p.publication] || p.publication)} page ${esc(p.page)}: ${esc(p.error || 'failed')}</div>`).join('') + '<div class="text-rose-300">Click Rebuild collage; if it stays, tell the developer.</div>' : '' }
+  { const rl = rep.reviewList, box = $('runReviewList'); const its = (rl && rl.items) || []; box.classList.toggle('hidden', !its.length); box.innerHTML = its.length ? `<div class="font-bold">👀 ${its.length} thing(s) worth a quick look (the collage is not blocked)</div>` + its.slice(0, 20).map((x) => `<div>• ${esc(x.pub || '')} ${x.page ? 'p' + esc(x.page) : ''} ${esc(x.text || '')} — ${esc(x.note)}</div>`).join('') : '' }
+  if (!$('runSummary').textContent) $('runStage').textContent = rep.exists ? (rep.stage || 'unknown').replace(/_/g, ' ') : 'no run yet'
+  if (!rep.exists) {
+    $('runPapers').innerHTML = ''
+    $('runGrid').innerHTML = '<div class="text-sm text-slate-500 py-8 text-center col-span-full">Nothing downloaded for this day yet. Use “Download papers + build collage” on the Overview.</div>'
+    $('runCount').textContent = ''
+    return
+  }
+  $('runPapers').innerHTML = Object.entries(rep.papers).map(([k, p]) => {
+    const ok = p.status === 'collected'
+    const chip = ok ? 'chip-ok' : p.status === 'not run' ? 'chip-mute' : 'chip-bad'
+    return `<div class="card p-3 space-y-1.5 text-xs">
+      <div class="flex items-center justify-between gap-1"><b class="text-white truncate">${esc(p.name)}</b><span class="chip ${chip}">${ok ? '✓' : '✗'} ${esc(p.status.replace(/_/g, ' '))}</span></div>
+      <div class="text-slate-400">${p.pages ?? 0} pages · ${p.candidates} found · <span class="text-emerald-300">${p.accepted} accepted</span></div>
+      ${p.error ? `<div class="text-rose-300 text-[11px] break-words">${esc(p.error)}</div>` : ''}
+      ${isToday ? `<button class="btn btn-gray w-full justify-center" onclick="testPaper('${k}')">↻ Download again</button>` : ''}
+    </div>`
+  }).join('')
+  renderRunGrid()
+}
+
+function renderRunGrid() {
+  const rep = runReport
+  if (!rep?.exists) return
+  document.querySelectorAll('#runFilter button').forEach((b) => b.classList.toggle('!bg-indigo-600', b.dataset.f === runFilterVal))
+  const list = rep.candidates.filter((c) => runFilterVal === 'all' || c.decision === runFilterVal)
+  const acc = rep.candidates.filter((c) => c.decision === 'accept').length
+  $('runCount').textContent = `(${rep.candidates.length} total · ${acc} accepted · ${rep.collage.inCollage} in collage)`
+  const isToday = rep.date === status?.today.date
+  $('runGrid').innerHTML = list.map((c) => {
+    const decChip = c.decision === 'accept' ? 'chip-ok' : c.decision === 'reject' ? 'chip-bad' : 'chip-mute'
+    const btn = (d, label, cls) => `<button class="btn ${c.override === d || (d === 'auto' && !c.override) ? cls : 'btn-gray'} !py-1 !px-2" ${isToday ? '' : 'disabled'} onclick="override('${esc(c.id)}','${d}')">${label}</button>`
+    return `<div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden flex flex-col">
+      <a href="/api/run/${rep.date}/file?f=${encodeURIComponent(c.image)}" target="_blank" class="block bg-white h-44"><img loading="lazy" src="/api/run/${rep.date}/file?f=${encodeURIComponent(c.image)}" class="w-full h-full object-contain" alt=""></a>
+      <div class="p-2.5 space-y-1.5 text-xs flex-1 flex flex-col">
+        <div class="flex flex-wrap gap-1"><span class="chip chip-mute">${esc(PUB_NAMES[c.publication] || c.publication)} p${esc(c.page)}</span><span class="chip ${decChip}">${esc(c.decision)}</span>${c.inCollage ? '<span class="chip chip-ok">in collage</span>' : ''}${c.omitted ? '<span class="chip chip-warn">no room</span>' : ''}${c.override ? `<span class="chip chip-warn">manual: ${esc(c.override)}</span>` : ''}</div>
+        <div class="text-slate-100 font-semibold leading-snug">${esc(c.headline || '(no headline read)')}</div>
+        <div class="text-slate-400 text-[11px] flex-1">${esc(c.note)}</div>
+        <div class="flex gap-1.5 pt-1">${btn('accept', '✓ Accept', 'btn-green')}${btn('reject', '✗ Reject', 'btn-rose')}${btn('auto', 'Auto', 'btn-indigo')}</div>
+      </div></div>`
+  }).join('') || '<div class="text-sm text-slate-500 py-8 text-center col-span-full">No articles in this view.</div>'
+}
+
+async function override(id, decision) {
+  try {
+    const r = await api('/api/run/override', { date: runReport.date, id, decision })
+    toast(r.message)
+    loadRun()
+  } catch (e) { toast(e.message, false) }
+}
+
+function testPaper(key) {
+  confirmAct(`Download today's ${PUB_NAMES[key]} again with its saved login, then rebuild the collage? This takes a few minutes.`, '/api/sessions/test', { publisher: key })
+}
+
+// ---------- collages & history ----------
+async function loadCollages() {
+  try {
+    const [c, h] = await Promise.all([api('/api/collages'), api('/api/history')])
+    $('collageGrid').innerHTML = c.collages.map((x) => `<div class="bg-slate-950 border border-slate-800 rounded-xl overflow-hidden">
+      <a href="/api/collages/${x.date}.png" target="_blank" class="block bg-white aspect-[3332/3744]"><img loading="lazy" src="/api/collages/${x.date}.png" class="w-full h-full object-contain" alt=""></a>
+      <div class="p-2 space-y-1.5 text-xs">
+        <div class="flex items-center justify-between"><b class="font-mono">${x.date}</b>${x.posted ? '<span class="chip chip-ok">posted</span>' : '<span class="chip chip-mute">not posted</span>'}</div>
+        <div class="text-slate-400">${x.articleCount ?? '?'} articles</div>
+        <div class="flex gap-1.5"><a class="btn btn-gray !py-1 !px-2" href="/api/collages/${x.date}.png?download=1">⬇</a><button class="btn btn-indigo !py-1 !px-2" onclick="confirmAct('Post the collage for ${x.date} to the group now?', '/api/action/repost', { date: '${x.date}' })">Post to group</button></div>
+      </div></div>`).join('') || '<div class="text-sm text-slate-500 col-span-full py-6 text-center">No collages yet.</div>'
+    const cls = { sent: 'chip-ok', failed: 'chip-bad', blocked: 'chip-warn' }
+    $('historyBody').innerHTML = h.history.map((x) => `<tr class="border-t border-slate-800 align-top">
+      <td class="py-1.5 pr-3 font-mono whitespace-nowrap">${new Date(x.at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}</td>
+      <td class="pr-3 font-mono">${esc(x.date)}</td><td class="pr-3"><span class="chip ${cls[x.status] || 'chip-mute'}">${esc(x.status)}</span></td>
+      <td class="pr-3 text-slate-300">${esc(x.reason)}</td><td class="text-slate-400 break-words">${esc(x.detail)}</td></tr>`).join('') || '<tr><td colspan="5" class="text-slate-500 py-4 text-center">Nothing posted yet.</td></tr>'
+  } catch (e) { toast(e.message, false) }
+}
+
+// ---------- settings ----------
+let settingsDirty = false
+document.querySelectorAll('#tab-settings input').forEach((i) => i.addEventListener('input', () => { settingsDirty = true }))
+function fillSettings(force) {
+  if (!status || (settingsDirty && !force)) return
+  const s = status.settings
+  $('setScrape').value = s.scrapeTime
+  $('setPost').value = s.postTime
+  $('setCleanOn').checked = s.cleanupEnabled
+  $('setCleanTime').value = s.cleanupTime
+  $('setCleanDays').value = s.cleanupKeepDays
+  $('setCleanRuns').checked = s.cleanupRuns
+  $('setCleanRunsDays').value = s.cleanupRunsKeepDays
+  { const c = s.lastCleanup; $('cleanLast').textContent = c ? `Last cleanup: ${new Date(c.at).toLocaleString('en-IN')} · freed ${c.freedMB} MB (downloads ${c.cacheMB ?? c.freedMB} MB${c.runsMB ? ', runs ' + c.runsMB + ' MB' : ''}${c.days.length ? '; ' + c.days.join(', ') : ''})` : 'Last cleanup: not run yet' }
+  $('setAuto').checked = s.autoPost
+  $('setApproval').checked = s.requireApproval
+  $('setPause').checked = s.pausedToday
+  $('setCaption').value = s.caption
+  $('setCmd').value = s.manualCommand
+  settingsDirty = false
+}
+document.querySelectorAll('#tab-settings input[type=checkbox]').forEach((i) => i.addEventListener('change', () => { settingsDirty = true }))
+async function saveSettings() {
+  try {
+    const r = await api('/api/settings', {
+      scrapeTime: $('setScrape').value, postTime: $('setPost').value,
+      cleanupEnabled: $('setCleanOn').checked, cleanupTime: $('setCleanTime').value, cleanupKeepDays: Number($('setCleanDays').value), cleanupRuns: $('setCleanRuns').checked, cleanupRunsKeepDays: Number($('setCleanRunsDays').value),
+      autoPost: $('setAuto').checked, requireApproval: $('setApproval').checked, pausedToday: $('setPause').checked,
+      caption: $('setCaption').value, manualCommand: $('setCmd').value.trim(),
+    })
+    settingsDirty = false
+    toast(r.message)
+    loadStatus()
+  } catch (e) { toast(e.message, false) }
+}
+
+async function loadGroups() {
+  try {
+    const r = await api('/api/wa/groups')
+    $('groupSelect').innerHTML = r.groups.map((g) => `<option value="${esc(g.id)}" ${g.id === r.current ? 'selected' : ''}>${esc(g.subject)} (${g.size} members)</option>`).join('') || '<option value="">This number is in no groups</option>'
+  } catch (e) { toast(e.message, false) }
+}
+async function saveGroup() {
+  const id = $('groupSelect').value
+  if (!id) return toast('Load the groups and pick one first', false)
+  act('/api/wa/group', { id })
+}
+
+async function loadSessions() {
+  try {
+    const { sessions } = await api('/api/sessions')
+    $('sessionGrid').innerHTML = Object.entries(sessions).map(([k, s]) => {
+      if (!s.login) return `<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5 text-xs"><b class="text-white">${esc(s.name)}</b><div><span class="chip chip-ok">open access</span></div><div class="text-slate-400">No login needed.</div><button class="btn btn-gray w-full justify-center" onclick="testPaper('${k}')">🧪 Test</button></div>`
+      const chip = !s.exists ? '<span class="chip chip-warn">no login saved</span>' : s.allExpired ? '<span class="chip chip-bad">expired</span>' : s.ageDays > 20 ? '<span class="chip chip-warn">old</span>' : '<span class="chip chip-ok">saved</span>'
+      const exp = s.nextExpiry ? new Date(s.nextExpiry).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—'
+      return `<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5 text-xs">
+        <div class="flex items-center justify-between gap-1"><b class="text-white">${esc(s.name)}</b>${chip}</div>
+        ${s.exists ? `<div class="text-slate-400">Saved ${s.ageDays === 0 ? 'today' : `${s.ageDays} days ago`} · ${s.cookies} cookies${s.expiredCookies ? ` · <span class="text-amber-300">${s.expiredCookies} expired</span>` : ''}</div><div class="text-slate-400">Next cookie expiry: ${exp}</div>` : '<div class="text-slate-400">Downloads of this paper will fail until a login is saved.</div>'}
+        <div class="flex gap-1.5 pt-1"><button class="btn btn-amber flex-1 justify-center" onclick="openModal('${k}')">🔑 Update</button><button class="btn btn-gray flex-1 justify-center" onclick="testPaper('${k}')">🧪 Test</button></div>
+      </div>`
+    }).join('')
+  } catch (e) { toast(e.message, false) }
+}
+
+// ---- drag & drop for logins and the Claude token file ----
+function readDropped(ev) {
+  ev.preventDefault()
+  const f = ev.dataTransfer?.files?.[0]
+  return f ? f.text() : Promise.resolve('')
+}
+async function dropFile(ev, targetId) { const t = await readDropped(ev); if (t) $(targetId).value = t }
+async function sendAgentAuth(text) {
+  if (!text) return
+  if (!confirm('Replace the Claude login (token) on the server with this file?')) return
+  try { toast((await api('/api/agent/auth', { payload: text })).message); loadAgent() } catch (e) { toast(e.message, false) }
+}
+async function dropAgentAuth(ev) { sendAgentAuth(await readDropped(ev)) }
+function pickAgentAuth(ev) { const f = ev.target.files[0]; ev.target.value = ''; if (f) f.text().then(sendAgentAuth) }
+async function loadAgent() {
+  try {
+    const a = await api('/api/agent')
+    $('agentChip').textContent = a.configured ? 'agent enabled' : 'agentCommand not set'
+    $('agentChip').className = `chip ${a.configured ? 'chip-ok' : 'chip-warn'}`
+    $('agentCli').innerHTML = a.cliVersion ? `Claude CLI: <b class="text-white">${esc(a.cliVersion)}</b>` : 'Claude CLI: <span class="text-amber-300">not found on PATH</span>'
+    $('agentAuthInfo').textContent = a.auth.exists ? `Token saved ${a.auth.ageDays === 0 ? 'today' : `${a.auth.ageDays} days ago`}` : 'No Claude token on this server yet'
+  } catch (e) { toast(e.message, false) }
+}
+
+let modalPub = null
+function openModal(pub) { modalPub = pub; $('modalTitle').textContent = `Update login: ${PUB_NAMES[pub]}`; $('sessionInput').value = ''; $('sessionModal').classList.remove('hidden') }
+function closeModal() { $('sessionModal').classList.add('hidden') }
+function readSessionFile(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('sessionInput').value = r.result }; r.readAsText(f); ev.target.value = '' }
+async function saveSession() {
+  const payload = $('sessionInput').value.trim()
+  if (!payload) return toast('Paste the cookies first', false)
+  try {
+    const r = await api('/api/auth/session', { publisher: modalPub, payload })
+    toast(r.message)
+    closeModal()
+    loadSessions()
+  } catch (e) { toast(e.message, false) }
+}
+
+async function loadDesign() {
+  try {
+    design = await api('/api/design')
+    $('designChip').textContent = design.ok ? 'all real files' : `${design.problems.length} problem(s)`
+    $('designChip').className = `chip ${design.ok ? 'chip-ok' : 'chip-bad'}`
+    $('designGrid').innerHTML = design.files.map((f) => `<div class="bg-slate-950 border ${f.problem ? 'border-rose-800' : 'border-slate-800'} rounded-xl overflow-hidden text-xs flex flex-col">
+      <div class="bg-white h-24 flex items-center justify-center p-1.5">${f.exists ? `<img src="/api/design/file/${f.key}?v=${f.mtime}" class="max-h-full max-w-full object-contain" alt="">` : '<span class="text-slate-400">missing</span>'}</div>
+      <div class="p-2 space-y-1 flex-1 flex flex-col">
+        <div class="flex items-center justify-between gap-1"><b class="text-slate-100 truncate">${esc(f.label)}</b><span>${f.problem ? '❌' : '✅'}</span></div>
+        ${f.problem ? `<div class="text-rose-300 text-[10.5px] break-words">${esc(f.problem)}</div>` : `<div class="text-slate-500 font-mono text-[10px] truncate">${esc(f.rel)}</div>`}
+        <label class="btn btn-gray justify-center cursor-pointer mt-auto">⬆ Replace<input type="file" accept="image/png" class="hidden" onchange="uploadDesign('${f.key}', event)"></label>
+      </div></div>`).join('')
+    renderAlerts()
+  } catch (e) { toast(e.message, false) }
+}
+function uploadDesign(key, ev) {
+  const f = ev.target.files[0]
+  ev.target.value = ''
+  if (!f) return
+  const r = new FileReader()
+  r.onload = async () => {
+    try {
+      const res = await api('/api/design/upload', { key, data: r.result })
+      toast(res.message)
+      loadDesign()
+      loadChecks()
+    } catch (e) { toast(e.message, false) }
+  }
+  r.readAsDataURL(f)
+}
+
+// ---------- logs ----------
+let logLines = []
+function lineClass(l) {
+  if (/❌|Error|failed|🛑/i.test(l)) return 'text-rose-300'
+  if (/✅|success/i.test(l)) return 'text-emerald-300'
+  if (/⚠️|⏸️|warn/i.test(l)) return 'text-amber-300'
+  if (/\[Scraper\]|\[Builder\]/.test(l)) return 'text-sky-300'
+  return ''
+}
+function renderLogs() {
+  if (currentTab !== 'logs') return
+  const f = $('logFilter').value.toLowerCase()
+  const lines = f ? logLines.filter((l) => l.toLowerCase().includes(f)) : logLines
+  $('terminal').innerHTML = lines.map((l) => `<div class="${lineClass(l)}">${esc(l)}</div>`).join('')
+  $('logCount').textContent = lines.length
+  if ($('autoScroll').checked) $('terminal').scrollTop = $('terminal').scrollHeight
+}
+function connectLogs() {
+  const es = new EventSource('/api/logs')
+  logLines = []
+  es.onmessage = (e) => {
+    const { line } = JSON.parse(e.data)
+    logLines.push(line)
+    if (logLines.length > 2000) logLines.shift()
+    // a finished build changes the collage: refresh the preview and checks
+    if (/Builder finished|Posted|discarded|Replaced/.test(line)) { imgVersion++; setTimeout(refreshAll, 500) }
+    renderLogs()
+  }
+  es.onerror = () => { es.close(); setTimeout(connectLogs, 4000) }
+}
+
+function refreshAll() {
+  loadStatus().then(loadChecks)
+  loadHealth()
+  if (currentTab === 'run') loadRun()
+  if (currentTab === 'collages') loadCollages()
+}
+
+loadStatus().then(loadChecks)
+loadHealth()
+connectLogs()
+setInterval(loadStatus, 3000)
+
+// ---------- review agent: provider (Claude / Gemini), model + effort ----------
+const KNOWN_MODELS = ['', 'claude-sonnet-5-5', 'sonnet', 'opus', 'haiku']
+function agentModelChanged() {
+  $('agentModelCustom').classList.toggle('hidden', $('agentModel').value !== '__custom')
+  saveAgentSettings()
+}
+let agentProvider = 'claude'
+function paintProvider() {
+  const on = 'btn-indigo', off = 'btn-gray'
+  $('provClaude').className = `btn justify-center ${agentProvider === 'claude' ? on : off}`
+  $('provGemini').className = `btn justify-center ${agentProvider === 'gemini' ? 'btn-green' : off}`
+  $('provFallback').disabled = agentProvider === 'gemini'
+}
+async function setProvider(p) {
+  if (p === 'gemini' && !confirm('Switch Claude OFF and review with Gemini (free key, free limits)? Use this when Claude has no tokens left.')) return
+  agentProvider = p
+  paintProvider()
+  await saveAgentSettings()
+  loadAgentInfo()
+}
+async function loadAgentInfo() {
+  try {
+    const a = await api('/api/agent')
+    const g = a.gemini || {}
+    const used = Object.entries(g.used24h || {}).filter(([m]) => m !== 'project').map(([m, n]) => `${m}: ${n}`).join(', ')
+    const blocked = g.claudeBlocked && g.claudeBlocked.claudeBlockedUntil > Date.now() / 1000
+    $('provInfo').innerHTML = (g.keyPresent ? 'Gemini key: <b class="text-emerald-300">set</b>' : 'Gemini key: <b class="text-amber-300">missing</b> (add GEMINI_API_KEY to .env)')
+      + (used ? ` · requests in the last 24 h: ${esc(used)}` : '')
+      + (blocked ? `<br><span class="text-amber-300">Claude hit its limit (${esc(g.claudeBlocked.at || '')}); runs use Gemini until ${new Date(g.claudeBlocked.claudeBlockedUntil * 1000).toLocaleTimeString('en-IN')} or until you press Claude above.</span>` : '')
+  } catch {}
+}
+async function loadAgentSettings() {
+  try {
+    const s = await api('/api/agent-settings')
+    agentProvider = s.provider === 'gemini' ? 'gemini' : 'claude'
+    $('provFallback').checked = s.geminiFallback !== false
+    paintProvider()
+    loadAgentInfo()
+    const known = KNOWN_MODELS.includes(s.model)
+    $('agentModel').value = known ? s.model : '__custom'
+    $('agentModelCustom').value = known ? '' : s.model
+    $('agentModelCustom').classList.toggle('hidden', known)
+    $('agentEffort').value = s.effort
+    $('agentFinalEffort').value = s.finalEffort
+  } catch {}
+}
+async function saveAgentSettings() {
+  const pick = $('agentModel').value
+  const model = pick === '__custom' ? $('agentModelCustom').value.trim() : pick
+  try {
+    const r = await api('/api/agent-settings', { provider: agentProvider, geminiFallback: $('provFallback').checked, model, effort: $('agentEffort').value, finalEffort: $('agentFinalEffort').value })
+    toast(r.message)
+  } catch (e) { toast(e.message, false) }
+}
+loadAgentSettings()
+let papersState = []
+async function loadPapers() {
+  try {
+    const s = await api('/api/pipeline-settings'); papersState = s.papers
+    const card = (p, i) => `<div class="rounded-lg border border-slate-700 p-2 text-xs space-y-1"><div class="flex items-center justify-between gap-2"><span class="font-semibold text-slate-200">${esc(p.name)}</span>${p.custom ? `<button class="text-rose-400" title="Remove this edition" onclick="removeEdition('${esc(p.key)}')">✕</button>` : ''}</div>`
+      + `<label class="flex items-center justify-between gap-2 cursor-pointer"><span class="text-slate-400">Download</span><input type="checkbox" class="hidden" ${p.enabled ? 'checked' : ''} onchange="papersState[${i}].enabled=this.checked"><span class="toggle"></span></label>`
+      + `<label class="flex items-center justify-between gap-2 cursor-pointer"><span class="text-slate-400">Never block collage</span><input type="checkbox" class="hidden" ${p.optional ? 'checked' : ''} onchange="papersState[${i}].optional=this.checked"><span class="toggle"></span></label></div>`
+    $('paperGrid').innerHTML = papersState.map((p, i) => p.group === 'main' ? card(p, i) : '').join('')
+    $('editionGrid').innerHTML = papersState.map((p, i) => p.group === 'edition' ? card(p, i) : '').join('')
+  } catch {}
+}
+async function savePapers() {
+  try {
+    const r = await api('/api/pipeline-settings', { papers: papersState.map((p) => ({ key: p.key, enabled: p.enabled, optional: p.optional })) })
+    toast(r.message)
+  } catch (e) { toast(e.message, false) }
+}
+async function addEdition() {
+  try {
+    const r = await api('/api/editions/custom', { paper: $('edPaper').value, slug: $('edSlug').value, eid: $('edEid').value, name: $('edName').value })
+    toast(r.message); $('edSlug').value = ''; $('edEid').value = ''; $('edName').value = ''; loadPapers()
+  } catch (e) { toast(e.message, false) }
+}
+async function removeEdition(key) {
+  if (!confirm('Remove this edition from the list?')) return
+  try { const r = await api('/api/editions/custom-remove', { key }); toast(r.message); loadPapers() } catch (e) { toast(e.message, false) }
+}
+async function loadRules() {
+  try {
+    const r = await api('/api/rules')
+    $('ruleVc').checked = r.vcPriority
+    $('rulePad').value = r.articlePadding ?? ''
+    $('rulePadDefault').textContent = r.defaultPadding ?? '?'
+    $('ruleKw').value = (r.extraKeywords || []).join('\n')
+    const cb = r.collageBalance || {}
+    $('balMode').value = cb.mode || 'balanced'; $('balVc').value = cb.vcBoost ?? 1.5; $('balPhoto').value = cb.photoBoost ?? 1.2; $('balMax').value = Math.round((cb.maxShare ?? 0.18) * 100)
+  } catch {}
+}
+async function saveRules() {
+  try {
+    const r = await api('/api/rules', { vcPriority: $('ruleVc').checked, articlePadding: $('rulePad').value, extraKeywords: $('ruleKw').value.split('\n'),
+      collageBalance: { mode: $('balMode').value, vcBoost: $('balVc').value, photoBoost: $('balPhoto').value, maxShare: Number($('balMax').value) / 100 } })
+    toast(r.message)
+  } catch (e) { toast(e.message, false) }
+}
+let promptFiles = []
+async function loadPrompts() {
+  try {
+    const keep = $('promptSel').value
+    promptFiles = (await api('/api/prompts')).files
+    $('promptSel').innerHTML = promptFiles.map((f) => `<option value="${esc(f.name)}">${esc(f.name)}${f.edited ? ' (changed)' : ''}</option>`).join('')
+    if (promptFiles.some((f) => f.name === keep)) $('promptSel').value = keep
+    showPrompt()
+  } catch {}
+}
+function showPrompt() {
+  const f = promptFiles.find((x) => x.name === $('promptSel').value)
+  $('promptText').value = f ? f.text : ''
+  $('promptChip').textContent = f ? (f.edited ? 'changed from the original' : 'original') : ''
+}
+async function savePrompt() {
+  try { const r = await api('/api/prompts', { name: $('promptSel').value, text: $('promptText').value }); toast(r.message); loadPrompts() } catch (e) { toast(e.message, false) }
+}
+async function resetPrompt() {
+  if (!confirm('Put the original instructions back for this file? Your changes to it will be lost.')) return
+  try { const r = await api('/api/prompts/reset', { name: $('promptSel').value }); toast(r.message); loadPrompts() } catch (e) { toast(e.message, false) }
+}
+function openPreview() { window.open(`/api/collages/${$('runDate').value}.png?preview=1&v=${Date.now()}`, '_blank') }
+function approveBuilt() {
+  const d = $('runDate').value
+  if (confirm(`Approve the built collage for ${d} as it is? Look at the Preview first.`)) act('/api/action/approve-built', { date: d })
+}
+// while a run is going, keep the Run tab live without any manual refresh
+setInterval(() => { if (currentTab === 'run' && status?.busy) loadRun() }, 6000)
+setInterval(() => { loadChecks(); loadHealth() }, 30000)
+</script>
+</body>
+</html>

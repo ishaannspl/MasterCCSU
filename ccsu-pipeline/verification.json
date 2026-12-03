@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-22",
+  "checked_at": "2026-10-22T17:18:06.259936+05:30",
+  "status": "passed",
+  "regression_tests_passed": 121,
+  "code_unchanged_since_last_test_run": true,
+  "source_pages_hash_verified": 92,
+  "selected_clips": 9,
+  "counts_by_newspaper": {
+    "hindustan": 4,
+    "janwani": 3,
+    "jagran": 1,
+    "amarujala": 1
+  },
+  "sentiment_counts": {
+    "neutral": 8,
+    "positive": 1
+  },
+  "owner_excluded_basketball_removed": true,
+  "basketball_detail_panels_removed": true,
+  "all_selected_articles_once_in_collage": true,
+  "all_eligible_articles_in_collage": true,
+  "collage_status": "approved",
+  "collage_pages": [
+    {
+      "page": 1,
+      "articles": 9,
+      "image_sha256": "8bdb616853bfb9b76b646efc98956f62975d72fdf2d9b28661e4ea289e43464b",
+      "image_occupancy": 0.8121,
+      "image_fill_of_available_space": 0.9412,
+      "reserved_spacing_fraction": 0.1372,
+      "minimum_article_frame_fill": 0.9318,
+      "min_body_text_pixels": 26.0
+    }
+  ],
+  "collage_omissions": [],
+  "final_collage_files": [
+    "collage/collage.png"
+  ],
+  "all_collage_article_and_detail_pixels_match_selected_sources": true,
+  "complete_batch_gate": true,
+  "cross_newspaper_deduplication": false,
+  "manual_comparison": {
+    "manual_panels": 11,
+    "manual_panels_after_owner_basketball_exclusion": 10,
+    "matched_main_panels": 8,
+    "whole_panel_differences": 2,
+    "our_standalone_clippings": 9,
+    "additional_unique_news_over_reference": []
+  },
+  "browser": [
+    {
+      "file": "filtered.html",
+      "images": 9,
+      "broken": 0
+    },
+    {
+      "file": "report.html",
+      "images": 9,
+      "broken": 0
+    },
+    {
+      "file": "collage/index.html",
+      "images": 1,
+      "broken": 0
+    }
+  ],
+  "template_warning": "Final owner-supplied PDF template applied; embedded raster artwork retains supplied resolution.",
+  "external_delivery": "Deferred; no messages or posts sent.",
+  "template_source": "assets/CCSU-collage-template.pdf",
+  "template_preview_replaced": true,
+  "headline_source_pixels_only": true,
+  "headlines_enlarged_articles": 9,
+  "complete_body_and_photo_pixels_preserved": true,
+  "all_rendered_panels_match_reviewed_presentations": true,
+  "selection_filters_unchanged": true,
+  "final_pdf_file": "C:\\Users\\Abhishek Shivam\\Documents\\Codex\\2026-10-15\\x20\\outputs\\ccsu-collage-daily-final-2026-10-22.pdf",
+  "final_pdf_sha256": "5e78e1d634a20b2160cc27ef030c75cb2925d2c8cc293709cdf0bd4a21f461ab",
+  "pdf_pages_losslessly_match_final_pngs": true,
+  "single_page": true,
+  "repeated_detail_panels": 0,
+  "headline_body_gap_source_pixels": 4,
+  "border_inner_padding": 16,
+  "official_publisher_headings": 9,
+  "source_bound_complete_bullet_block_enlarged_once": true,
+  "source_bound_composition": true,
+  "padding_verification": {
+    "one_page": true,
+    "complete_articles": 9,
+    "publisher_headings": 9,
+    "no_repeated_excerpts": true,
+    "all_source_body_and_photo_parts_preserved": true,
+    "complete_bullet_block_enlarged_once": true,
+    "minimum_border_inset": 16,
+    "source_and_final_panel_hashes_match": true,
+    "image_sha256": "8bdb616853bfb9b76b646efc98956f62975d72fdf2d9b28661e4ea289e43464b",
+    "image_fill_of_available_space": 0.9412,
+    "minimum_article_frame_fill": 0.9318,
+    "raw_image_occupancy": 0.8121,
+    "minimum_body_text_pixels": 26.0
+  },
+  "date_presentation": {
+    "text": "22 October 2026",
+    "font_size": 72,
+    "position": [
+      2465,
+      686
+    ],
+    "anchor": "ls",
+    "ink_box": [
+      2465,
+      633,
+      2997,
+      687
+    ]
+  },
+  "daily_adaptive_design_documented": true,
+  "validated_local_handoff": true,
+  "whatsapp_sender_included": false
+}

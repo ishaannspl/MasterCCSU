@@ -1,0 +1,167 @@
+name: Daily CCSU Collage (Cloud + Telegram)
+
+on:
+  schedule:
+    # 07:15 AM IST = 01:45 UTC every day
+    - cron: '45 1 * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Action to perform'
+        required: true
+        default: 'run'
+        type: choice
+        options:
+          - run
+          - drop
+          - restore
+          - photo_on
+          - photo_off
+          - smart_edit
+          - list
+      date:
+        description: 'Date YYYY-MM-DD (blank = today IST)'
+        required: false
+        default: ''
+      items:
+        description: 'Numbers, IDs, or natural Hinglish instruction'
+        required: false
+        default: ''
+      photo_file_id:
+        description: 'Optional Telegram photo file_id for visual smart_edit'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  collage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CCSU_SITE_URL: ${{ secrets.CCSU_SITE_URL }}
+      CCSU_SITE_USER: ${{ secrets.CCSU_SITE_USER }}
+      CCSU_SITE_PASS: ${{ secrets.CCSU_SITE_PASS }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python & Node
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install system fonts & Python/Node deps
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          python -m pip install --upgrade pip
+          pip install -r ccsu-pipeline/requirements.txt
+          npm --prefix ccsu-pipeline install --no-save tesseract.js
+
+      - name: Resolve date (IST) & work folder
+        id: meta
+        run: |
+          python - <<'EOF'
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          import os
+          d = os.environ.get("INPUT_DATE", "").strip() or datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d")
+          dt = datetime.strptime(d, "%Y-%m-%d")
+          wdir = f"collage-{dt.day}{dt.strftime('%b').lower()}"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"date={d}\n")
+              f.write(f"wdir={wdir}\n")
+          EOF
+        env:
+          INPUT_DATE: ${{ github.event.inputs.date }}
+
+      - name: Restore OCR cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.meta.outputs.wdir }}/cache
+          key: ocr-cache-${{ steps.meta.outputs.date }}-${{ github.run_id }}
+          restore-keys: |
+            ocr-cache-${{ steps.meta.outputs.date }}-
+
+      - name: Restore saved run state (from collage-state branch if exists)
+        run: |
+          if git fetch origin collage-state 2>/dev/null; then
+            git checkout origin/collage-state -- "state/${{ steps.meta.outputs.date }}" 2>/dev/null || true
+          fi
+
+      - name: Fetch archive PDFs & run offline OCR
+        run: |
+          python fetch_and_prepare.py --date "${{ steps.meta.outputs.date }}" --dir "${{ steps.meta.outputs.wdir }}" --build-archive
+
+      - name: Execute action (${{ github.event.inputs.action || 'run' }})
+        run: |
+          ACTION="${{ github.event.inputs.action || 'run' }}"
+          DATE="${{ steps.meta.outputs.date }}"
+          WDIR="${{ steps.meta.outputs.wdir }}"
+          ITEMS="${{ github.event.inputs.items }}"
+          STATE="state/$DATE"
+
+          if [ "$ACTION" = "run" ]; then
+            python cloud_collage_runner.py --date "$DATE" --dir "$WDIR"
+            python telegram_notify.py --date "$DATE" --dir "$WDIR"
+          else
+            # Restore saved decisions/additions/photo-force before editing
+            mkdir -p "$WDIR/runs/$DATE"
+            [ -f "$STATE/candidate-additions.json" ] && cp "$STATE/candidate-additions.json" "$WDIR/runs/$DATE/"
+            [ -f "$STATE/decisions.json" ] && cp "$STATE/decisions.json" "$WDIR/runs/$DATE/"
+            [ -f "$STATE/photo-force.json" ] && cp "$STATE/photo-force.json" "$WDIR/"
+            [ -f "$STATE/collage-review.json" ] && cp "$STATE/collage-review.json" "$WDIR/runs/$DATE/"
+
+            if [ "$ACTION" = "list" ]; then
+              python telegram_notify.py --date "$DATE" --dir "$WDIR" --list-only
+            elif [ "$ACTION" = "drop" ]; then
+              python edit_collage.py --date "$DATE" --dir "$WDIR" --drop $ITEMS
+              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+            elif [ "$ACTION" = "restore" ]; then
+              python edit_collage.py --date "$DATE" --dir "$WDIR" --restore $ITEMS
+              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+            elif [ "$ACTION" = "photo_on" ]; then
+              python edit_collage.py --date "$DATE" --dir "$WDIR" --photo-on $ITEMS
+              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+            elif [ "$ACTION" = "photo_off" ]; then
+              python edit_collage.py --date "$DATE" --dir "$WDIR" --photo-off $ITEMS
+              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+            elif [ "$ACTION" = "smart_edit" ]; then
+              python smart_edit_from_telegram.py --date "$DATE" --dir "$WDIR" --instruction "$ITEMS" --photo-file-id "${{ github.event.inputs.photo_file_id }}"
+              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+            fi
+          fi
+
+      - name: Save small JSON state to collage-state branch (for fast /drop edits)
+        run: |
+          DATE="${{ steps.meta.outputs.date }}"
+          WDIR="${{ steps.meta.outputs.wdir }}"
+          mkdir -p /tmp/state-repo
+          git clone --depth 1 --branch collage-state "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/state-repo 2>/dev/null || (
+            git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" /tmp/state-repo
+            cd /tmp/state-repo && git checkout --orphan collage-state && git rm -rf . 2>/dev/null || true
+          )
+          mkdir -p "/tmp/state-repo/state/$DATE"
+          for f in decisions.json candidate-additions.json collage-review.json; do
+            [ -f "$WDIR/runs/$DATE/$f" ] && cp "$WDIR/runs/$DATE/$f" "/tmp/state-repo/state/$DATE/"
+          done
+          [ -f "$WDIR/photo-force.json" ] && cp "$WDIR/photo-force.json" "/tmp/state-repo/state/$DATE/"
+          cd /tmp/state-repo
+          git config user.name "ccsu-collage-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add "state/$DATE"
+          git commit -m "Update state for $DATE" || echo "No state changes"
+          git push origin collage-state
+
+      - name: Notify Telegram on failure
+        if: failure()
+        run: |
+          python telegram_notify.py --text "❌ CCSU Collage workflow failed for ${{ steps.meta.outputs.date }} (action: ${{ github.event.inputs.action || 'run' }}). Check GitHub Actions log."

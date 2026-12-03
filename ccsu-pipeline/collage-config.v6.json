@@ -1,0 +1,82 @@
+{
+    "version":  1,
+    "canvas":  [
+                   3332,
+                   3744
+               ],
+    "template":  "assets/collage-template-final.png",
+    "content_box":  [
+                        60,
+                        980,
+                        3272,
+                        3390
+                    ],
+    "date_box":  [
+                     2150,
+                     690,
+                     3150,
+                     880
+                 ],
+    "date_font_size":  145,
+    "date_format":  "%d.%m.%Y",
+    "date_color":  "#da342d",
+    "date_font_candidates":  [
+                                 "assets/fonts/Inter-ExtraBold.ttf",
+                                 "assets/fonts/Inter-Bold.ttf",
+                                 "assets/fonts/selawkb.ttf",
+                                 "C:/Windows/Fonts/segoeuib.ttf",
+                                 "C:/Windows/Fonts/arialbd.ttf",
+                                 "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+                             ],
+    "date_font_weight":  800,
+    "date_alignment":  "left_baseline",
+    "date_baseline":  825,
+    "gutter":  5,
+    "label_height":  72,
+    "header_style":  "logo_once",
+    "logo_max_width":  360,
+    "logo_max_height":  60,
+    "logos":  {
+                  "hindustan":  "assets/logos/hindustan.png",
+                  "janwani":  "assets/logos/janwani.png",
+                  "jagran":  "assets/logos/jagran.png",
+                  "inext":  "assets/logos/inext.png",
+                  "amarujala":  "assets/logos/amarujala.png",
+                  "dharanews":  "assets/logos/dharanews.png"
+              },
+    "font_candidates":  [
+                            "assets/fonts/selawk.ttf",
+                            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                            "C:/Windows/Fonts/segoeui.ttf",
+                            "C:/Windows/Fonts/arial.ttf"
+                        ],
+    "weights":  {
+                    "importance":  40,
+                    "positivity":  30,
+                    "urgency":  20,
+                    "prominence":  10
+                },
+    "hero_score":  80,
+    "hero_min_area_fraction":  0.14,
+    "hero_max_area_fraction":  0.22,
+    "hero_max_height_fraction":  0.32,
+    "max_articles":  20,
+    "max_detail_panels":  0,
+    "min_body_text_pixels":  26,
+    "min_image_occupancy":  0.9,
+    "overflow":  "single_page",
+    "date_background":  null,
+    "article_border_color":  "#d9d9e2",
+    "article_padding":  1,
+    "article_vertical_align":  "top",
+    "min_article_fill":  0.8,
+    "article_box_padding":  2,
+    "inner_gap":  6,
+    "balance":  {
+                    "mode":  "balanced",
+                    "max_share":  0.4,
+                    "vc_max_share":  0.4,
+                    "min_share":  0.02,
+                    "min_tile_fill":  0.8
+                }
+}

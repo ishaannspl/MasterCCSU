@@ -1,0 +1,606 @@
+{
+  "checked_at": "2026-10-22T13:14:45.984972+05:30",
+  "regression_tests_passed": 121,
+  "web_automation": "Python Playwright with installed Edge; no desktop computer automation",
+  "daily_2026_10_21": {
+    "status": "incomplete",
+    "delivery_allowed": false,
+    "counts": {
+      "pages": 66,
+      "approved_clips": 2,
+      "pending_review": 0
+    },
+    "publications": [
+      {
+        "publication": "hindustan",
+        "name": "Hindustan Hindi",
+        "status": "complete",
+        "expected_pages": 16,
+        "pages_processed": 16,
+        "counts": {
+          "approved": 0,
+          "excluded": 8,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "janwani",
+        "name": "Janwani",
+        "status": "incomplete",
+        "expected_pages": 0,
+        "pages_processed": 0,
+        "counts": {
+          "approved": 0,
+          "excluded": 0,
+          "pending_review": 0
+        },
+        "error": "No validated cached edition: Janwani Meerut edition unavailable for 2026-10-21: archive viewer returned zero pages"
+      },
+      {
+        "publication": "jagran",
+        "name": "Dainik Jagran",
+        "status": "complete",
+        "expected_pages": 20,
+        "pages_processed": 20,
+        "counts": {
+          "approved": 0,
+          "excluded": 4,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "inext",
+        "name": "iNext",
+        "status": "complete",
+        "expected_pages": 10,
+        "pages_processed": 10,
+        "counts": {
+          "approved": 1,
+          "excluded": 3,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "amarujala",
+        "name": "Amar Ujala",
+        "status": "complete",
+        "expected_pages": 20,
+        "pages_processed": 20,
+        "counts": {
+          "approved": 1,
+          "excluded": 5,
+          "pending_review": 0
+        },
+        "error": null
+      }
+    ],
+    "selection_policy": {
+      "id": "positive-neutral-ccsu",
+      "version": 2,
+      "name": "Positive and neutral CCSU news",
+      "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+    }
+  },
+  "janwani_2026_10_20": {
+    "status": "complete",
+    "scope": "selected_publications",
+    "delivery_allowed": false,
+    "counts": {
+      "pages": 12,
+      "approved_clips": 1,
+      "pending_review": 0
+    },
+    "selection_policy": {
+      "id": "strict-positive-ccsu",
+      "version": 1,
+      "name": "Strict positive CCSU news",
+      "fingerprint": "2f35980b6fd13a2af512009fd7b77c03478819c106b0aa5b6a3b1a0cff13a453"
+    }
+  },
+  "amarujala_archive_2026_10_16": {
+    "status": "complete",
+    "pages_processed": 28,
+    "positive_clips": 2,
+    "excluded_candidates": 30,
+    "pending_review": 0
+  },
+  "authentication": {
+    "hindustan": {
+      "publication": "Hindustan Hindi",
+      "date": "2026-10-21",
+      "fresh_context_signed_in": true,
+      "publisher_and_publisher_sso_state_only": true,
+      "otp_required": false
+    },
+    "amarujala": {
+      "status": "access_verified",
+      "signed_in": true,
+      "page3_image_loaded": true,
+      "date": "2026-10-21",
+      "publisher_only_session_reuse": true,
+      "checked_at": "2026-10-21T13:43:59.536181+05:30",
+      "browser": "headless Microsoft Edge controlled by Python Playwright",
+      "scope": "Meerut main edition, requested date and full-resolution page 3",
+      "google_state_exported": false
+    }
+  },
+  "observed_timings_seconds": {
+    "janwani_12_pages_first_ocr_one_worker_with_other_ocr_running": 532.92,
+    "amarujala_28_page_archive_collection_and_first_ocr_two_workers": 563.1,
+    "today_first_successful_amar_ocr_with_other_publishers_cached": 404.05,
+    "today_reviewed_cached_replay": 27.2,
+    "janwani_reviewed_cached_replay": 10.18,
+    "archive_108_pages_processing_with_some_ocr_cached": 722.51,
+    "archive_108_pages_reviewed_cached_replay": 27.41
+  },
+  "timing_note": "These are observed mixed-cache/concurrent development runs, not a benchmark of a cold complete five-paper batch. The 21 October Janwani edition was unavailable.",
+  "manual_quality_checks": "Complete source articles and crops reviewed for positive development and direct CCSU role. Mixed, neutral, venue-only and routine coverage removed. No negative passages were cropped away to create a positive fragment.",
+  "no_collage_connection": true,
+  "no_schedule_installed": false,
+  "no_messages_sent": true,
+  "archive_note": "16 October: 108 pages and 65 candidates reviewed; strict positive policy selects 6 articles and excludes 59 candidates. Earlier 14-clip broad selection is superseded.",
+  "final_report_qa": [
+    {
+      "date": "2026-10-16",
+      "positive_images_loaded": 6,
+      "policy_banner_visible": true,
+      "delivery_allowed": true
+    },
+    {
+      "date": "2026-10-20",
+      "positive_images_loaded": 1,
+      "policy_banner_visible": true,
+      "delivery_allowed": false
+    },
+    {
+      "date": "2026-10-21",
+      "positive_images_loaded": 1,
+      "policy_banner_visible": true,
+      "delivery_allowed": false
+    }
+  ],
+  "janwani_date_selection_fix": {
+    "adapter_bug": "Old index query omitted archive mode and returned latest instead of requested date.",
+    "route": "epaper_1_{page}_71_{date}_a.html",
+    "archive16_fresh_pdfs_validated": 12,
+    "archive20_pages_rechecked": 12,
+    "today21_result": "Correct dated viewer returned zero pages and no image; latest registered edition was 20 October.",
+    "reason_for_missing_edition": "Not established",
+    "live_checks": [
+      {
+        "name": "archive16_fresh_collect",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 54.21
+      },
+      {
+        "name": "archive20_recheck",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 18.24
+      },
+      {
+        "name": "today21_recheck",
+        "exit_code": 2,
+        "expected_exit_code": 2,
+        "seconds": 1.5
+      },
+      {
+        "name": "archive20_report",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "seconds": 3.1
+      },
+      {
+        "name": "today21_report",
+        "exit_code": 2,
+        "expected_exit_code": 2,
+        "seconds": 23.84
+      }
+    ],
+    "report_qa": [
+      {
+        "date": "2026-10-20",
+        "positive_images_loaded": 1,
+        "policy_banner_visible": true,
+        "delivery_allowed": false
+      },
+      {
+        "date": "2026-10-21",
+        "positive_images_loaded": 1,
+        "policy_banner_visible": true,
+        "delivery_allowed": false
+      }
+    ]
+  },
+  "archive_2026_10_16": {
+    "status": "complete",
+    "scope": "all_configured_publications",
+    "delivery_allowed": true,
+    "counts": {
+      "pages": 108,
+      "approved_clips": 6,
+      "pending_review": 0
+    },
+    "page_reviews_pending": 0,
+    "publications": [
+      {
+        "publication": "hindustan",
+        "name": "Hindustan Hindi",
+        "status": "complete",
+        "expected_pages": 24,
+        "pages_processed": 24,
+        "counts": {
+          "approved": 3,
+          "excluded": 4,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "janwani",
+        "name": "Janwani",
+        "status": "complete",
+        "expected_pages": 12,
+        "pages_processed": 12,
+        "counts": {
+          "approved": 0,
+          "excluded": 5,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "jagran",
+        "name": "Dainik Jagran",
+        "status": "complete",
+        "expected_pages": 30,
+        "pages_processed": 30,
+        "counts": {
+          "approved": 1,
+          "excluded": 13,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "inext",
+        "name": "iNext",
+        "status": "complete",
+        "expected_pages": 14,
+        "pages_processed": 14,
+        "counts": {
+          "approved": 0,
+          "excluded": 7,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "amarujala",
+        "name": "Amar Ujala",
+        "status": "complete",
+        "expected_pages": 28,
+        "pages_processed": 28,
+        "counts": {
+          "approved": 2,
+          "excluded": 30,
+          "pending_review": 0
+        },
+        "error": null
+      }
+    ],
+    "selection_policy": {
+      "id": "strict-positive-ccsu",
+      "version": 1,
+      "name": "Strict positive CCSU news",
+      "fingerprint": "2f35980b6fd13a2af512009fd7b77c03478819c106b0aa5b6a3b1a0cff13a453"
+    }
+  },
+  "daily_runner_validation": {
+    "unavailable_edition": {
+      "attempts": 2,
+      "clips_released": 0
+    },
+    "empty_publisher_session": {
+      "empty_session_stopped": true,
+      "attempts": 1,
+      "clips_released": 0
+    }
+  },
+  "daily_schedule": {
+    "automation_id": "daily-ccsu-newspaper-clips",
+    "status": "ACTIVE",
+    "timezone": "Asia/Kolkata",
+    "start": "06:15",
+    "collection_retry_cutoff": "06:40",
+    "target": "07:00",
+    "first_scheduled_morning_observed": false,
+    "review_method": "Scheduled Codex visual review per DAILY-RUNBOOK.md",
+    "selection_policy": {
+      "id": "positive-neutral-ccsu",
+      "version": 2,
+      "name": "Positive and neutral CCSU news",
+      "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+    }
+  },
+  "selection_policy": {
+    "id": "positive-neutral-ccsu",
+    "version": 2,
+    "name": "Positive and neutral CCSU news",
+    "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "strict_positive_selection": {
+    "assessments_rechecked": 19,
+    "approved_positive_images": 8,
+    "old_broad_approvals_blocked": true,
+    "cli_neutral_acceptance_blocked": true,
+    "selected_exports_hash_verified": 8,
+    "source_and_policy_bound": true,
+    "sentiment_review": "Scheduled Codex complete-article reasoning; Python enforces gates"
+  },
+  "positive_neutral_selection": {
+    "checked_at": "2026-10-21T17:36:44.645815+05:30",
+    "date": "2026-10-21",
+    "status": "incomplete",
+    "counts": {
+      "pages": 66,
+      "approved_clips": 2,
+      "pending_review": 0
+    },
+    "delivery_allowed": false,
+    "sentiment_counts": {
+      "positive": 1,
+      "neutral": 1
+    },
+    "regression_tests_passed": 73,
+    "negative_cli_acceptance_blocked_without_mutation": true,
+    "selected_images_verified": [
+      "inext-main-p04-f45eea8d7d67",
+      "amarujala-my-city-p05-0d8de6286222"
+    ],
+    "report_images_loaded": 2,
+    "pending_review_pages": 0,
+    "selection_policy": {
+      "id": "positive-neutral-ccsu",
+      "version": 2,
+      "name": "Positive and neutral CCSU news",
+      "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+    },
+    "publications": [
+      {
+        "publication": "hindustan",
+        "name": "Hindustan Hindi",
+        "status": "complete",
+        "expected_pages": 16,
+        "pages_processed": 16,
+        "counts": {
+          "approved": 0,
+          "excluded": 8,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "janwani",
+        "name": "Janwani",
+        "status": "incomplete",
+        "expected_pages": 0,
+        "pages_processed": 0,
+        "counts": {
+          "approved": 0,
+          "excluded": 0,
+          "pending_review": 0
+        },
+        "error": "No validated cached edition: Janwani Meerut edition unavailable for 2026-10-21: archive viewer returned zero pages"
+      },
+      {
+        "publication": "jagran",
+        "name": "Dainik Jagran",
+        "status": "complete",
+        "expected_pages": 20,
+        "pages_processed": 20,
+        "counts": {
+          "approved": 0,
+          "excluded": 4,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "inext",
+        "name": "iNext",
+        "status": "complete",
+        "expected_pages": 10,
+        "pages_processed": 10,
+        "counts": {
+          "approved": 1,
+          "excluded": 3,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "amarujala",
+        "name": "Amar Ujala",
+        "status": "complete",
+        "expected_pages": 20,
+        "pages_processed": 20,
+        "counts": {
+          "approved": 1,
+          "excluded": 5,
+          "pending_review": 0
+        },
+        "error": null
+      }
+    ]
+  },
+  "historical_snapshot_note": "16/20 October reports and strict_positive_selection validation describe the superseded v1 snapshots, not the current policy.",
+  "collage": {
+    "tests_passed": 83,
+    "canvas": [
+      3332,
+      3744
+    ],
+    "selected_articles": 2,
+    "full_article_images": 2,
+    "source_detail_panels": 3,
+    "image_occupancy": 0.954,
+    "minimum_body_text_pixels": 28.53,
+    "one_article_layout_occupancy": 0.9671,
+    "source_and_layout_hashes_verified": true,
+    "posting_allowed": false,
+    "automation_updated": true,
+    "header_style": "logo_once",
+    "captions_on_collage": false,
+    "added_headers": 2,
+    "template_original_size": [
+      292,
+      329
+    ],
+    "template_quality_warning": true
+  },
+  "daily_2026_10_22": {
+    "status": "complete",
+    "counts": {
+      "pages": 92,
+      "approved_clips": 9,
+      "pending_review": 0
+    },
+    "publications": [
+      {
+        "publication": "hindustan",
+        "name": "Hindustan Hindi",
+        "status": "complete",
+        "expected_pages": 22,
+        "pages_processed": 22,
+        "counts": {
+          "approved": 4,
+          "excluded": 4,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "janwani",
+        "name": "Janwani",
+        "status": "complete",
+        "expected_pages": 12,
+        "pages_processed": 12,
+        "counts": {
+          "approved": 3,
+          "excluded": 3,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "jagran",
+        "name": "Dainik Jagran",
+        "status": "complete",
+        "expected_pages": 22,
+        "pages_processed": 22,
+        "counts": {
+          "approved": 1,
+          "excluded": 2,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "inext",
+        "name": "iNext",
+        "status": "complete",
+        "expected_pages": 12,
+        "pages_processed": 12,
+        "counts": {
+          "approved": 0,
+          "excluded": 0,
+          "pending_review": 0
+        },
+        "error": null
+      },
+      {
+        "publication": "amarujala",
+        "name": "Amar Ujala",
+        "status": "complete",
+        "expected_pages": 24,
+        "pages_processed": 24,
+        "counts": {
+          "approved": 1,
+          "excluded": 0,
+          "pending_review": 0
+        },
+        "error": null
+      }
+    ],
+    "positive_clips": 1,
+    "neutral_clips": 8,
+    "delivery_allowed": true,
+    "candidate_search": {
+      "id": "explicit-ccsu-only",
+      "version": 1,
+      "aliases": [
+        "CCSU",
+        "CCS University",
+        "Chaudhary Charan Singh University",
+        "सीसीएसयू",
+        "सीसीएस यूनिवर्सिटी",
+        "सीसीएस विश्वविद्यालय",
+        "चौधरी चरण सिंह विश्वविद्यालय",
+        "चौधरी चरण सिंह यूनिवर्सिटी",
+        "चौधरी चरण सिंह विवि",
+        "चौ. चरण सिंह विश्वविद्यालय",
+        "चौ. चरण सिंह विवि",
+        "सीसीएस विवि"
+      ],
+      "generic_university_terms_create_candidates": false
+    },
+    "shortlist_before": 43,
+    "shortlist_after": 14,
+    "collage_status": "approved",
+    "collage_articles": 9,
+    "space_omissions": 0,
+    "template_quality_warning": true,
+    "timing": {
+      "heartbeat_trigger_ist": "2026-10-22T10:47:51.525+05:30",
+      "initial_run_start_derived_from_finished_time_and_elapsed_seconds": "2026-10-22T10:49:16.836957+05:30",
+      "initial_collection_and_scan_seconds": 1674.13,
+      "final_offline_rebuild_seconds": 25.74,
+      "target_ist": "2026-10-22T07:00:00+05:30",
+      "target_met": false,
+      "note": "This heartbeat arrived after the 07:00 target and the first collection started around 10:49. The reason for the late trigger has not been established. Existing schedule unchanged."
+    },
+    "duplicate_policy": {
+      "scope": "same_newspaper_same_date",
+      "cross_newspaper_deduplication": false,
+      "automatic_match": "identical_complete_clipping_pixels",
+      "other_duplicates": "explicit_source_bound_editorial_review"
+    },
+    "collage_pages": 2,
+    "independent_article_boundary_review": true,
+    "owner_excluded_sports": true,
+    "manual_comparison": {
+      "manual_panels": 11,
+      "manual_panels_after_owner_basketball_exclusion": 10,
+      "matched_main_panels": 8,
+      "whole_panel_differences": 2,
+      "our_standalone_clippings": 9,
+      "additional_unique_news_over_reference": []
+    }
+  },
+  "final_template_2026_10_22": {
+    "pages": 1,
+    "articles": 9,
+    "all_original_body_content_preserved": true,
+    "reviewed_complete_bullet_block_enlarged_once": true,
+    "pdf_lossless": true,
+    "minimum_article_frame_fill": 0.9318,
+    "date_baseline": 686,
+    "date_font_size": 72,
+    "local_handoff_tested": true
+  }
+}

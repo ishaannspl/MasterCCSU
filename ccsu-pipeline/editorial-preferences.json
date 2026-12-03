@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "review_instructions": [
+    "The owner does not want sports reports led by another team defeating CCSU, such as the RGPG basketball win with CCSU second. Exclude this type as an editorial preference; do not misclassify an ordinary loss as misconduct. This does not automatically exclude CCSU-focused medal or award achievements."
+  ],
+  "specific_exclusions": [
+    {
+      "date": "2026-10-22",
+      "id": "hindustan-main-p12-6d6712a5ff40",
+      "headline": "बास्केटबॉल में आरजी पीजी प्रथम",
+      "reason": "Owner explicitly declined the opponent-led basketball report with CCSU runner-up. Remove its full clipping and any photo/detail excerpts from final output."
+    }
+  ]
+}

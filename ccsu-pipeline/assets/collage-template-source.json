@@ -1,0 +1,12 @@
+{
+  "source": "CCSU-collage-template.pdf",
+  "source_sha256": "f912831fd7fe6910893fd3388d1d587d1154291401b717c1cc7477da14521ea2",
+  "rendered": "collage-template-final.png",
+  "rendered_sha256": "a2d4e9c4d1815f63082ecc17ab25d724bb10a98a24e5fd1050fb73f545a12690",
+  "canvas": [
+    3332,
+    3744
+  ],
+  "supplied_on": "2026-10-22",
+  "note": "Owner-supplied final PDF. Embedded raster artwork retains its original detail; no invented branding."
+}

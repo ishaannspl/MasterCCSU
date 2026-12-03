@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — CCSU Daily Prints Mission Control</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex items-center justify-center p-4 selection:bg-rose-500 selection:text-white">
+
+  <!-- Background decorative glow -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-rose-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-600/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <div class="relative w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl p-8 backdrop-blur-xl">
+    
+    <!-- Branding Header -->
+    <div class="text-center mb-8">
+      <div class="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-tr from-rose-600 to-amber-500 items-center justify-center shadow-lg shadow-rose-950/60 mb-3">
+        <span class="text-2xl">🗞️</span>
+      </div>
+      <h1 class="text-xl font-bold tracking-tight text-white">CCSU Daily Prints</h1>
+      <p class="text-xs text-slate-400 mt-1">Mission Control Dashboard & Delivery Bot</p>
+      <div class="inline-flex items-center gap-1.5 mt-3 px-2.5 py-1 rounded-full text-[11px] font-mono bg-slate-800/80 text-slate-300 border border-slate-700/60">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span>Secure Authentication Required</span>
+      </div>
+    </div>
+
+    <!-- Error Alert Banner -->
+    <div id="errorAlert" class="hidden mb-5 p-3 rounded-xl bg-rose-950/50 border border-rose-800/60 text-rose-300 text-xs flex items-center gap-2">
+      <span class="text-rose-400 text-base">⚠️</span>
+      <span id="errorMessage">Invalid credentials</span>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-5">
+      <div>
+        <label for="username" class="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider">Username</label>
+        <div class="relative">
+          <input 
+            type="text" 
+            id="username" 
+            name="username" 
+            required 
+            autocomplete="username"
+            autofocus
+            placeholder="admin"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition font-mono"
+          />
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="password" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">Password</label>
+          <button type="button" onclick="togglePassword()" class="text-[11px] text-slate-400 hover:text-slate-200">Show</button>
+        </div>
+        <div class="relative">
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            required 
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition font-mono"
+          />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
+        <label class="flex items-center gap-2 cursor-pointer select-none">
+          <input type="checkbox" id="remember" checked class="rounded bg-slate-950 border-slate-800 text-indigo-600 focus:ring-0">
+          <span>Remember this browser</span>
+        </label>
+        <span class="text-[11px] font-mono text-slate-500">Session: 30 Days</span>
+      </div>
+
+      <button 
+        type="submit" 
+        id="btnLogin" 
+        class="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-indigo-600 to-rose-600 hover:from-indigo-500 hover:to-rose-500 active:scale-[0.98] text-white shadow-lg shadow-indigo-950/50 transition flex items-center justify-center gap-2"
+      >
+        <span>Sign In to Mission Control</span>
+        <span class="text-base">→</span>
+      </button>
+    </form>
+
+    <div class="mt-6 pt-4 border-t border-slate-800 text-center text-[11px] text-slate-500 font-mono">
+      Chaudhary Charan Singh University, Meerut
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const p = document.getElementById('password');
+      if (p.type === 'password') {
+        p.type = 'text';
+      } else {
+        p.type = 'password';
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const userEl = document.getElementById('username');
+      const passEl = document.getElementById('password');
+      const btn = document.getElementById('btnLogin');
+      const errorAlert = document.getElementById('errorAlert');
+      const errorMsg = document.getElementById('errorMessage');
+
+      const username = userEl.value.trim();
+      const password = passEl.value;
+
+      errorAlert.classList.add('hidden');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Verifying...</span>';
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const data = await res.json();
+        if (res.ok && data.success) {
+          btn.innerHTML = '<span>✅ Access Granted! Redirecting...</span>';
+          btn.className = 'w-full py-3 px-4 rounded-xl font-bold text-sm bg-emerald-600 text-white shadow-lg transition flex items-center justify-center gap-2';
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 400);
+        } else {
+          errorMsg.textContent = data.error || 'Invalid username or password';
+          errorAlert.classList.remove('hidden');
+          passEl.value = '';
+          passEl.focus();
+          btn.disabled = false;
+          btn.innerHTML = '<span>Sign In to Mission Control</span> <span class="text-base">→</span>';
+        }
+      } catch (err) {
+        errorMsg.textContent = 'Network error connecting to Mission Control server';
+        errorAlert.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Sign In to Mission Control</span> <span class="text-base">→</span>';
+      }
+    }
+  </script>
+</body>
+</html>
