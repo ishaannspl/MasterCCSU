@@ -75,7 +75,7 @@ jobs:
           import os
           d = os.environ.get("INPUT_DATE", "").strip() or datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d")
           dt = datetime.strptime(d, "%Y-%m-%d")
-          wdir = f"collage-{dt.day}{dt.strftime('%b').lower()}"
+          wdir = f"telegram_bot/work/collage-{dt.day}{dt.strftime('%b').lower()}"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write(f"date={d}\n")
               f.write(f"wdir={wdir}\n")
@@ -86,7 +86,7 @@ jobs:
       - name: Restore OCR cache
         uses: actions/cache@v4
         with:
-          path: ${{ steps.meta.outputs.wdir }}/cache
+          path: ${{ steps.meta.outputs.wdir }}/.cache
           key: ocr-cache-${{ steps.meta.outputs.date }}-${{ github.run_id }}
           restore-keys: |
             ocr-cache-${{ steps.meta.outputs.date }}-
@@ -99,7 +99,7 @@ jobs:
 
       - name: Fetch archive PDFs & run offline OCR
         run: |
-          python fetch_and_prepare.py --date "${{ steps.meta.outputs.date }}" --dir "${{ steps.meta.outputs.wdir }}" --build-archive
+          python telegram_bot/fetch_and_prepare.py --date "${{ steps.meta.outputs.date }}" --dir "${{ steps.meta.outputs.wdir }}" --build-archive
 
       - name: Execute action (${{ github.event.inputs.action || 'run' }})
         run: |
@@ -110,8 +110,8 @@ jobs:
           STATE="state/$DATE"
 
           if [ "$ACTION" = "run" ]; then
-            python cloud_collage_runner.py --date "$DATE" --dir "$WDIR"
-            python telegram_notify.py --date "$DATE" --dir "$WDIR"
+            python telegram_bot/cloud_collage_runner.py --date "$DATE" --dir "$WDIR"
+            python telegram_bot/telegram_notify.py --date "$DATE" --dir "$WDIR"
           else
             # Restore saved decisions/additions/photo-force before editing
             mkdir -p "$WDIR/runs/$DATE"
@@ -121,22 +121,22 @@ jobs:
             [ -f "$STATE/collage-review.json" ] && cp "$STATE/collage-review.json" "$WDIR/runs/$DATE/"
 
             if [ "$ACTION" = "list" ]; then
-              python telegram_notify.py --date "$DATE" --dir "$WDIR" --list-only
+              python telegram_bot/telegram_notify.py --date "$DATE" --dir "$WDIR" --list-only
             elif [ "$ACTION" = "drop" ]; then
-              python edit_collage.py --date "$DATE" --dir "$WDIR" --drop $ITEMS
-              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+              python telegram_bot/edit_collage.py --date "$DATE" --dir "$WDIR" --drop $ITEMS
+              python telegram_bot/telegram_notify.py --date "$DATE" --dir "$WDIR"
             elif [ "$ACTION" = "restore" ]; then
-              python edit_collage.py --date "$DATE" --dir "$WDIR" --restore $ITEMS
-              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+              python telegram_bot/edit_collage.py --date "$DATE" --dir "$WDIR" --restore $ITEMS
+              python telegram_bot/telegram_notify.py --date "$DATE" --dir "$WDIR"
             elif [ "$ACTION" = "photo_on" ]; then
-              python edit_collage.py --date "$DATE" --dir "$WDIR" --photo-on $ITEMS
-              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+              python telegram_bot/edit_collage.py --date "$DATE" --dir "$WDIR" --photo-on $ITEMS
+              python telegram_bot/telegram_notify.py --date "$DATE" --dir "$WDIR"
             elif [ "$ACTION" = "photo_off" ]; then
-              python edit_collage.py --date "$DATE" --dir "$WDIR" --photo-off $ITEMS
-              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+              python telegram_bot/edit_collage.py --date "$DATE" --dir "$WDIR" --photo-off $ITEMS
+              python telegram_bot/telegram_notify.py --date "$DATE" --dir "$WDIR"
             elif [ "$ACTION" = "smart_edit" ]; then
-              python smart_edit_from_telegram.py --date "$DATE" --dir "$WDIR" --instruction "$ITEMS" --photo-file-id "${{ github.event.inputs.photo_file_id }}"
-              python telegram_notify.py --date "$DATE" --dir "$WDIR"
+              python telegram_bot/smart_edit_from_telegram.py --date "$DATE" --dir "$WDIR" --instruction "$ITEMS" --photo-file-id "${{ github.event.inputs.photo_file_id }}"
+              python telegram_bot/telegram_notify.py --date "$DATE" --dir "$WDIR"
             fi
           fi
 
@@ -164,4 +164,4 @@ jobs:
       - name: Notify Telegram on failure
         if: failure()
         run: |
-          python telegram_notify.py --text "❌ CCSU Collage workflow failed for ${{ steps.meta.outputs.date }} (action: ${{ github.event.inputs.action || 'run' }}). Check GitHub Actions log."
+          python telegram_bot/telegram_notify.py --text "❌ CCSU Collage workflow failed for ${{ steps.meta.outputs.date }} (action: ${{ github.event.inputs.action || 'run' }}). Check GitHub Actions log."

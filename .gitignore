@@ -1,5 +1,7 @@
 # Secrets & local runtime files — NEVER commit to GitHub!
 site-sync.local.json
+telegram_bot/site-sync.local.json
+telegram_bot/work/
 *.bak*
 __pycache__/
 *.pyc

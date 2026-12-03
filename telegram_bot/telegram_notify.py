@@ -12,7 +12,8 @@ import urllib.request
 import uuid
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parent
+BOT_DIR = Path(__file__).resolve().parent
+ROOT = BOT_DIR.parent
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -26,7 +27,9 @@ def find_work_dir(date_str: str, explicit_dir: str | None) -> Path:
     if explicit_dir:
         return Path(explicit_dir).resolve()
     d = datetime.strptime(date_str, "%Y-%m-%d")
-    return ROOT / f"collage-{d.day}{d.strftime('%b').lower()}"
+    tag = f"collage-{d.day}{d.strftime('%b').lower()}"
+    cand = BOT_DIR / "work" / tag
+    return cand if (cand / "runs" / date_str).exists() else (ROOT / tag)
 
 
 def tg_call(token: str, method: str, data: bytes, content_type: str) -> dict:
@@ -73,7 +76,7 @@ def send_photo(token: str, chat_id: str, photo_path: Path, caption: str) -> None
 
 
 def build_story_list(work_dir: Path, date_str: str) -> str:
-    sys.path.insert(0, str(ROOT))
+    sys.path.insert(0, str(BOT_DIR))
     import edit_collage as EC
     run_dir = work_dir / "runs" / date_str
     items = EC.load_items(run_dir)

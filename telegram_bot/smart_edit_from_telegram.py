@@ -15,13 +15,14 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent
+BOT_DIR = Path(__file__).resolve().parent
+ROOT = BOT_DIR.parent
 PIPELINE = ROOT / "ccsu-pipeline"
 PY_WIN = PIPELINE / ".venv" / "Scripts" / "python.exe"
 PY_NIX = PIPELINE / ".venv" / "bin" / "python"
 PY_EXE = str(PY_WIN if PY_WIN.exists() else (PY_NIX if PY_NIX.exists() else sys.executable))
 
-sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(BOT_DIR))
 import cloud_collage_runner as CCR  # noqa: E402
 import edit_collage as EC  # noqa: E402
 
@@ -111,8 +112,8 @@ Rules:
         raise RuntimeError(f"Could not resolve edit request '{args.instruction}': {reason}")
 
     flag = {"drop": "--drop", "restore": "--restore", "photo_on": "--photo-on", "photo_off": "--photo-off"}[action]
-    cmd = [PY_EXE, str(ROOT / "edit_collage.py"), "--date", args.date, "--dir", str(work_dir), flag, *ids]
-    proc = subprocess.run(cmd, cwd=ROOT, text=True, encoding="utf-8", errors="replace")
+    cmd = [PY_EXE, str(BOT_DIR / "edit_collage.py"), "--date", args.date, "--dir", str(work_dir), flag, *ids]
+    proc = subprocess.run(cmd, cwd=BOT_DIR, text=True, encoding="utf-8", errors="replace")
     return proc.returncode
 
 

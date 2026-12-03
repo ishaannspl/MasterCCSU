@@ -22,7 +22,8 @@ import urllib.request
 import zipfile
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parent
+BOT_DIR = Path(__file__).resolve().parent
+ROOT = BOT_DIR.parent
 PIPELINE = ROOT / "ccsu-pipeline"
 PY_WIN = PIPELINE / ".venv" / "Scripts" / "python.exe"
 PY_NIX = PIPELINE / ".venv" / "bin" / "python"
@@ -43,11 +44,13 @@ def ist_today() -> str:
 def default_dir_for(date_str: str) -> Path:
     d = datetime.strptime(date_str, "%Y-%m-%d")
     mon = d.strftime("%b").lower()
-    return ROOT / f"collage-{d.day}{mon}"
+    return BOT_DIR / "work" / f"collage-{d.day}{mon}"
 
 
 def load_credentials() -> tuple[str, str, str]:
-    cfg_path = ROOT / "site-sync.local.json"
+    cfg_path = BOT_DIR / "site-sync.local.json"
+    if not cfg_path.exists():
+        cfg_path = ROOT / "site-sync.local.json"
     cfg = {}
     if cfg_path.exists():
         cfg = json.loads(cfg_path.read_text(encoding="utf-8-sig"))
@@ -119,16 +122,16 @@ def parse_archive_pdf_name(filename: str) -> tuple[str, str, int]:
 
 def setup_run_from_zip(zip_path: Path, date_str: str, work_dir: Path) -> None:
     raw_dir = work_dir / "raw_pages"
-    cache_dir = work_dir / "cache"
+    cache_dir = work_dir / ".cache"
     runs_dir = work_dir / "runs"
     raw_dir.mkdir(parents=True, exist_ok=True)
     cache_dir.mkdir(parents=True, exist_ok=True)
     runs_dir.mkdir(parents=True, exist_ok=True)
 
     dst_models = cache_dir / "ocr-models"
-    src_models = PIPELINE / ".cache" / "ocr-models"
+    src_models = BOT_DIR / "ocr-models"
     if not src_models.exists():
-        src_models = ROOT / "ocr-models"
+        src_models = PIPELINE / ".cache" / "ocr-models"
     if not dst_models.exists() and src_models.exists():
         shutil.copytree(src_models, dst_models)
 

@@ -19,7 +19,8 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
-ROOT = Path(__file__).resolve().parent
+BOT_DIR = Path(__file__).resolve().parent
+ROOT = BOT_DIR.parent
 PIPELINE = ROOT / "ccsu-pipeline"
 PY_WIN = PIPELINE / ".venv" / "Scripts" / "python.exe"
 PY_NIX = PIPELINE / ".venv" / "bin" / "python"
@@ -39,8 +40,11 @@ def find_work_dir(date_str: str, explicit_dir: str | None) -> Path:
     if explicit_dir:
         return Path(explicit_dir).resolve()
     d = datetime.strptime(date_str, "%Y-%m-%d")
+    tag = f"collage-{d.day}{d.strftime('%b').lower()}"
     candidates = [
-        ROOT / f"collage-{d.day}{d.strftime('%b').lower()}",
+        BOT_DIR / "work" / tag,
+        ROOT / tag,
+        BOT_DIR / "work" / f"collage-{date_str}",
         ROOT / f"collage-{date_str}",
     ]
     for c in candidates:
