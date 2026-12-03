@@ -2,8 +2,8 @@ name: Daily CCSU Collage (Cloud + Telegram)
 
 on:
   schedule:
-    # 07:15 AM IST = 01:45 UTC every day
-    - cron: '45 1 * * *'
+    # 06:45 AM IST = 01:15 UTC every day
+    - cron: '15 1 * * *'
   workflow_dispatch:
     inputs:
       action:
