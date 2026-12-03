@@ -189,7 +189,7 @@ def setup_run_from_zip(zip_path: Path, date_str: str, work_dir: Path) -> None:
         "publications": sorted(by_pub.keys()),
         "browser_channel": "msedge",
         "request_interval_seconds": 1.5,
-        "ocr_workers": 4,
+        "ocr_workers": min(4, max(2, os.cpu_count() or 2)),
         "cache": cache_dir.as_posix(),
         "output": runs_dir.as_posix(),
         "selection_policy": (PIPELINE / "selection-policy.json").as_posix(),
