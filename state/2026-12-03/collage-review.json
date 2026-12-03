@@ -9,22 +9,22 @@
  "articles": {
   "amarujala-my-city-p02-ccef121c9814": {
    "source_sha256": "53f9c05614c1a0ef465fe4d1cd6d16c4ee3bc7d0760b307f2203739bef344c0e",
-   "image_sha256": "87ec1ac9b91d12a21ff269d92945edaa2c5833cbdd1c9f05ca404e83b79d77c1",
+   "image_sha256": "8c126e67595a1310f26b6bbe89d3dabb48d79cc9815f7d6a5d08fe574e9fa694",
    "image_size": [
     331,
-    660
+    492
    ],
    "scores": {
     "importance": 4,
-    "positivity": 0,
-    "urgency": 4,
-    "prominence": 2
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
    },
    "body_text_pixels": 32,
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने पात्र विद्यार्थियों को मतदाता सूची से जोड़ने की पहल शुरू की है। Evaluated and ranked for university impact.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने विद्यार्थियों को मतदाता सूची से जोड़ने की पहल शुरू की है। Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "amarujala-my-city-p05-6592c1ebee9a": {
@@ -44,7 +44,7 @@
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "सीसीएसयू ने कृषि विषयों की छूटी हुई प्रयोगात्मक और मौखिक परीक्षाओं को लेकर कार्यक्रम जारी कर दिया है Evaluated and ranked for university impact.",
+   "reason": "सीबीएसई ने कृषि विषयों की छूटी हुई प्रयोगात्मक और मौखिक परीक्षाओं को लेकर कार्यक्रम जारी कर दिया है। Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "amarujala-my-city-p05-6c505a55cc7e": {
@@ -64,14 +64,14 @@
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने दिसंबर-2026 में होने वाली विषम सेमेस्टर परीक्षाओं की तैयारियां तेज क Evaluated and ranked for university impact.",
+   "reason": "विवि प्रशासन ने एनईपी-2020 के तहत संचालित यूजी और पीजी पाठ्यक्रमों... के लिए निर्धारित परीक्षा केंद् Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "amarujala-ghaziabad-my-city-p05-fbfb68c43d60": {
    "source_sha256": "d56756603597361b1930b6c7e98bc58a3f67a0ba4a21f467eb8700af802e197b",
-   "image_sha256": "d79da4b175d530ea3d4eb46982f6213d8b618537c18133684c154fcf7ffc113e",
+   "image_sha256": "79ca302d5dfd668fd185b46079d208dd9c1f03aa05d3506e71842eb294a48efc",
    "image_size": [
-    367,
+    294,
     436
    ],
    "scores": {
@@ -87,12 +87,32 @@
    "reason": "चौधरी चरण सिंह विवि की ओर से संबद्ध महाविद्यालयों में संचालित व्यावसायिक पाठ्यक्रमों की विषम सेमेस्ट Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
-  "hindustan-main-p06-e975aa881e94": {
+  "hindustan-main-p06-94888f198bd5": {
    "source_sha256": "098b44ed786a19843796fc85995dea741c11dc5112dde2f2b0be252a289748ae",
-   "image_sha256": "a983cbfcb0e978a95eade689043d5a371658b3d4b2b33bb4be5dce679c4cca9e",
+   "image_sha256": "f3cb03c2a037bb4bc74a05614535a0429136c4a085675611c331c00163dba41b",
    "image_size": [
-    3796,
-    5926
+    910,
+    618
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "दस दिसंबर से दो पालियों में प्रस्तावित यूजी-पीजी एनईपी ट्रेडिशनल एवं ऑनर्स कोर्स की विषम सेमेस्टर पर Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p06-b59d115e1fa3": {
+   "source_sha256": "098b44ed786a19843796fc85995dea741c11dc5112dde2f2b0be252a289748ae",
+   "image_sha256": "03cebedf47b12b91184d491a4491a91421d0be0b544420ff6e30c157691ff6ec",
+   "image_size": [
+    916,
+    319
    ],
    "scores": {
     "importance": 4,
@@ -104,7 +124,7 @@
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "बार काउंसिल ऑफ इंडिया (बीसीआई) से लॉ पाठ्यक्रमों में देरी से कॉलेजों को मिलने वाले अनुमोदन से अब विश Evaluated and ranked for university impact.",
+   "reason": "सीसीएसयू कैंपस स्थित विधि अध्ययन संस्थान द्वारा सड़क सुरक्षा जागरूकता रैली निकालते हुए विद्यार्थियों Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "hindustan-main-p07-e2ee5c6ff360": {
@@ -124,7 +144,7 @@
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय की अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता 2026-27 का बुधवार को नोएडा मे Evaluated and ranked for university impact.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय की अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता का बुधवार शुभारंभ हुआ। Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "inext-main-p04-186aefb6d71d": {
@@ -147,32 +167,32 @@
    "reason": "सीसीएसयू के विधि अध्ययन संस्थान की ओर से सड़क सुरक्षा जागरूकता रैली निकाली गई. Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
-  "jagran-main-p06-9e412aa3436c": {
+  "jagran-main-p06-557620d0a2d4": {
    "source_sha256": "7552f3d0648e4dd96d552804e73f348bf5eaf2c70d32d0053f56b751c871fef3",
-   "image_sha256": "1dba87b0dab2895aa7de32b6cdb758d91cbcd1c3d15be132821bdeb4f47ba4b0",
+   "image_sha256": "3cbe5c12fb48ac30d433278c665b2a1b9804b7c1ed7277f238840db77085f723",
    "image_size": [
-    985,
-    1203
+    952,
+    1912
    ],
    "scores": {
     "importance": 4,
-    "positivity": 3,
-    "urgency": 2,
-    "prominence": 4
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
    },
    "body_text_pixels": 32,
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय, मेरठ की विशेषज्ञ राखी सिंह व अमरपाल सिंह ने अधिकारियों एवं कर्मचारियों Evaluated and ranked for university impact.",
+   "reason": "जन भवन के अधिकारियों एवं कर्मचारियों को योग, शारीरिक स्वास्थ्य तथा स्वस्थ जीवनशैली के प्रति जागरूक क Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "jagran-main-p18-0f9504841f49": {
    "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
-   "image_sha256": "18dc4e0f56619ed23edb5375f7e5ab94174fa3b6274d21cfd07a8b8e9bc08b32",
+   "image_sha256": "3d09ed9e8126c89160b901ed747d9bf9f0e18d6c72fbcee1b424d99241a31820",
    "image_size": [
-    505,
-    786
+    764,
+    1060
    ],
    "scores": {
     "importance": 4,
@@ -204,7 +224,7 @@
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "नोएडा में शुरू हुई सीसीएसयू की अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता Evaluated and ranked for university impact.",
+   "reason": "नास में शुरू हुई सीसीएसयू की अंतर महाविद्यालय एथलेटिक्स प्रतियोगिता Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "jagran-main-p18-98a6bd637907": {
@@ -229,16 +249,16 @@
   },
   "jagran-main-p18-bdb3a64ec3a5": {
    "source_sha256": "9ad227f0421d863166a691d36a3f94202f432c582f75ed75b78b88f41cb59f48",
-   "image_sha256": "1ae4af939720b504d950e4dde40fcd8c928656b693778d0cdc224c32d6841174",
+   "image_sha256": "378329de52fdda970190302fe796fe57758d9844626b02b5bf5608e6e2fb0d49",
    "image_size": [
-    434,
-    566
+    909,
+    1376
    ],
    "scores": {
     "importance": 4,
     "positivity": 3,
     "urgency": 2,
-    "prominence": 3
+    "prominence": 4
    },
    "body_text_pixels": 32,
    "branding_present": false,
@@ -249,10 +269,10 @@
   },
   "janwani-main-p04-319d695f6ffd": {
    "source_sha256": "48dc95ddd76ae6c63578e21a5f62f547de6d5d42e2c1156378bb9f66c2c2829f",
-   "image_sha256": "779abcc400da9a8a9668cbf0a47b749405ad354ac1f164e8f8a6ccb55add1955",
+   "image_sha256": "2348dee66c4bdebeb0a3f273edcf04c4fe98bdca46ac8951a77c123321c3919e",
    "image_size": [
-    557,
-    1540
+    1088,
+    5786
    ],
    "scores": {
     "importance": 4,
@@ -265,7 +285,25 @@
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
    "reason": "सीसीएसयू की सत्र 2026-27 की महिला एवं पुरुष अंतर महाविद्यालय एथलेटिक्स में आयोजन नोएडा में एनसीपीई क Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed reading_order stack into balanced columns.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      1088,
+      393
+     ]
+    ],
+    "body_start_y": 397,
+    "scale": 1.9,
+    "body_split_ys": [
+     2933
+    ],
+    "spacing_pixels": 16
+   }
   },
   "janwani-main-p04-4615aee01c63": {
    "source_sha256": "48dc95ddd76ae6c63578e21a5f62f547de6d5d42e2c1156378bb9f66c2c2829f",
@@ -284,128 +322,8 @@
    "branding_present": true,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "सीसीएस यूनिवर्सिटी के विधि अध्ययन संस्थान सड़क सुरक्षा जागरूकता रैली का आयोजन उत्तर प्रदेश शासन के न Evaluated and ranked for university impact.",
+   "reason": "सीसीएस यूनिवर्सिटी के विधि अध्ययन संस्थान द्वारा सड़क सुरक्षा जागरूकता रैली का आयोजन उत्तर प्रदेश शा Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  },
-  "janwani-main-p04-77bd93204bb2": {
-   "source_sha256": "48dc95ddd76ae6c63578e21a5f62f547de6d5d42e2c1156378bb9f66c2c2829f",
-   "image_sha256": "260419aefc829be4350ecc5d97e4df893c8020f9aeb3a73251cbeeb46d4eda7f",
-   "image_size": [
-    2752,
-    1834
-   ],
-   "scores": {
-    "importance": 4,
-    "positivity": 3,
-    "urgency": 2,
-    "prominence": 4
-   },
-   "body_text_pixels": 32,
-   "branding_present": true,
-   "masthead_present": false,
-   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "सीसीएसयू की सत्र 2026-27 की महिला एवं पुरुष अंतर महाविद्यालय एथलेटिक्स में आयोजन नोएडा में एनसीपीई क Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  }
- },
- "layout_presentation": {
-  "reviewed": true,
-  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (one row).",
-  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
-  "article_cards": {
-   "amarujala-my-city-p02-ccef121c9814": "87ec1ac9b91d12a21ff269d92945edaa2c5833cbdd1c9f05ca404e83b79d77c1",
-   "amarujala-my-city-p05-6592c1ebee9a": "fdf6815901c9cff2219b48394be10b820c86c1326064612d216a0cb7809112be",
-   "amarujala-my-city-p05-6c505a55cc7e": "3db2d1d147a1e16ea7e29dc2c166c9025ec82c530c5687ae785cc2e9b4052fcb",
-   "amarujala-ghaziabad-my-city-p05-fbfb68c43d60": "d79da4b175d530ea3d4eb46982f6213d8b618537c18133684c154fcf7ffc113e",
-   "hindustan-main-p07-e2ee5c6ff360": "d5bdbffdf345e27360a72d1955181cb0ea1a611db4bb4a3d49ceea5d423d40fd",
-   "inext-main-p04-186aefb6d71d": "3bd6ace9af1c47aad9dd36d478f820f6892faa2ff81f6db8c8957229c3e5c8a4",
-   "jagran-main-p06-9e412aa3436c": "1dba87b0dab2895aa7de32b6cdb758d91cbcd1c3d15be132821bdeb4f47ba4b0",
-   "jagran-main-p18-0f9504841f49": "18dc4e0f56619ed23edb5375f7e5ab94174fa3b6274d21cfd07a8b8e9bc08b32",
-   "jagran-main-p18-98a6bd637907": "44cba88c8655faccbe2393818a2b9651af930439025a217d575b28376fc149bf",
-   "jagran-main-p18-bdb3a64ec3a5": "1ae4af939720b504d950e4dde40fcd8c928656b693778d0cdc224c32d6841174",
-   "janwani-main-p04-319d695f6ffd": "779abcc400da9a8a9668cbf0a47b749405ad354ac1f164e8f8a6ccb55add1955",
-   "janwani-main-p04-4615aee01c63": "8e0d7a6bed98fd9f439b5137799c49cc7b143f6f98126813cfd0d2f56fc44ca5",
-   "janwani-main-p04-77bd93204bb2": "260419aefc829be4350ecc5d97e4df893c8020f9aeb3a73251cbeeb46d4eda7f"
-  },
-  "frames": {
-   "janwani-main-p04-77bd93204bb2": [
-    60,
-    980,
-    1542,
-    2041
-   ],
-   "janwani-main-p04-4615aee01c63": [
-    1547,
-    980,
-    2456,
-    2041
-   ],
-   "jagran-main-p06-9e412aa3436c": [
-    2461,
-    980,
-    3272,
-    2041
-   ],
-   "amarujala-ghaziabad-my-city-p05-fbfb68c43d60": [
-    60,
-    2046,
-    1138,
-    3390
-   ],
-   "jagran-main-p18-98a6bd637907": [
-    1143,
-    2046,
-    1912,
-    3390
-   ],
-   "amarujala-my-city-p05-6592c1ebee9a": [
-    1917,
-    2046,
-    2308,
-    2826
-   ],
-   "amarujala-my-city-p05-6c505a55cc7e": [
-    1917,
-    2831,
-    2308,
-    3390
-   ],
-   "jagran-main-p18-0f9504841f49": [
-    2313,
-    2046,
-    2653,
-    2642
-   ],
-   "amarujala-my-city-p02-ccef121c9814": [
-    2313,
-    2647,
-    2653,
-    3390
-   ],
-   "inext-main-p04-186aefb6d71d": [
-    2658,
-    2046,
-    2969,
-    2717
-   ],
-   "hindustan-main-p07-e2ee5c6ff360": [
-    2658,
-    2722,
-    2969,
-    3390
-   ],
-   "janwani-main-p04-319d695f6ffd": [
-    2974,
-    2046,
-    3272,
-    2929
-   ],
-   "jagran-main-p18-bdb3a64ec3a5": [
-    2974,
-    2934,
-    3272,
-    3390
-   ]
   }
  }
 }

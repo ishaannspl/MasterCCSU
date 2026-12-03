@@ -3,20 +3,54 @@
   "date": "2026-12-03",
   "articles": [
     {
-      "key": "jagran-p06-cov-jan-bhavan-yogabhyas",
-      "publication": "jagran",
+      "key": "hindustan-p06-cov-exam-centers",
+      "publication": "hindustan",
       "section": "main",
       "page": 6,
-      "source_sha256": "7552f3d0648e4dd96d552804e73f348bf5eaf2c70d32d0053f56b751c871fef3",
+      "source_sha256": "098b44ed786a19843796fc85995dea741c11dc5112dde2f2b0be252a289748ae",
       "complete_source_page_reviewed": true,
       "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
-      "headline": "जन भवन के अधिकारियों और कर्मचारियों को कराया योगाभ्यास",
-      "verified_source_text": "इसमें चौधरी चरण सिंह विश्वविद्यालय, मेरठ की विशेषज्ञ राखी सिंह व अमरपाल सिंह ने अधिकारियों एवं कर्मचारियों को संबोधित किया।",
+      "headline": "188 केंद्रों पर होंगी दस दिसंबर से सेमेस्टर परीक्षाएं",
+      "verified_source_text": "बुधवार को चौधरी चरण सिंह विवि ने केंद्रों की सूची जारी कर दी।",
       "bbox_points": [
-        223.3,
-        586.6,
-        433.6,
-        877.0
+        501.8,
+        326.2,
+        717.6,
+        484.3
+      ]
+    },
+    {
+      "key": "hindustan-p06-cov-traffic-rally",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 6,
+      "source_sha256": "098b44ed786a19843796fc85995dea741c11dc5112dde2f2b0be252a289748ae",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "यातायात नियमों का पालन करने की अपील",
+      "verified_source_text": "सीसीएसयू कैंपस स्थित विधि अध्ययन संस्थान द्वारा सड़क सुरक्षा जागरूकता रैली निकालते हुए",
+      "bbox_points": [
+        723.0,
+        640.7,
+        939.3,
+        718.5
+      ]
+    },
+    {
+      "key": "janwani-p04-cov-athletics-meet",
+      "publication": "janwani",
+      "section": "main",
+      "page": 4,
+      "source_sha256": "48dc95ddd76ae6c63578e21a5f62f547de6d5d42e2c1156378bb9f66c2c2829f",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "इंटर कालेजिएट में जमकर",
+      "verified_source_text": "सीसीएसयू की सत्र 2026 की महिला एवं पुरुष अंतर महाविद्यालय एथलेटिक्स में आयोजन",
+      "bbox_points": [
+        21.0,
+        71.5,
+        353.0,
+        403.0
       ]
     }
   ]
