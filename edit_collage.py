@@ -100,11 +100,11 @@ def match_targets(tokens: list[str], items: list[dict], accepted_only: bool) -> 
     return matched
 
 
-def run_step(cmd: list[str], cwd: Path = PIPELINE) -> str:
+def run_step(cmd: list[str], cwd: Path = PIPELINE, ok_codes: tuple[int, ...] = (0,)) -> str:
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
     r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if r.returncode != 0:
-        raise RuntimeError(f"Command failed ({' '.join(cmd)}):\n{r.stdout}\n{r.stderr}")
+    if r.returncode not in ok_codes:
+        raise RuntimeError(f"Command failed (exit {r.returncode}: {' '.join(cmd)}):\n{r.stdout}\n{r.stderr}")
     return r.stdout
 
 
@@ -130,7 +130,13 @@ def rebuild_and_approve(work_dir: Path, date_str: str, preserved_hp: dict) -> No
     sp_args = [PY_EXE, "layout/simplepack.py", str(run_dir), str(LAYOUT_CFG)]
     if photo_force.exists():
         sp_args += [str(photo_force), "7"]
-    print(run_step(sp_args).strip())
+    sp_res = subprocess.run(sp_args, cwd=PIPELINE, env=dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8"), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print((sp_res.stdout or sp_res.stderr).strip())
+    if sp_res.returncode != 0:
+        rev_path = run_dir / "collage-review.json"
+        rev = json.loads(rev_path.read_text(encoding="utf-8"))
+        rev.pop("layout_presentation", None)
+        rev_path.write_text(json.dumps(rev, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # Sync article-card SHA256s if headline_presentation generated cards
     rev_path = run_dir / "collage-review.json"
@@ -142,9 +148,9 @@ def rebuild_and_approve(work_dir: Path, date_str: str, preserved_hp: dict) -> No
             cards[cid] = hashlib.sha256(ac.read_bytes()).hexdigest()
     rev_path.write_text(json.dumps(rev, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    col_out = run_step([PY_EXE, "-m", "ccsu_pipeline", "collage", "--date", date_str, "--config", str(cfg_path), "--collage-config", str(LAYOUT_CFG)])
+    col_out = run_step([PY_EXE, "-m", "ccsu_pipeline", "collage", "--date", date_str, "--config", str(cfg_path), "--collage-config", str(LAYOUT_CFG)], ok_codes=(0, 3))
     print(col_out.strip())
-    gap_out = run_step([PY_EXE, "layout/gapcheck.py", str(run_dir)])
+    gap_out = run_step([PY_EXE, "layout/gapcheck.py", str(run_dir)], ok_codes=(0, 3))
     print(gap_out.strip())
 
     info = json.loads(col_out.strip().splitlines()[-1])

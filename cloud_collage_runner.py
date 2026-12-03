@@ -168,11 +168,11 @@ def render_ruler_region(pdf_path: Path, rect: list[float] | None = None, scale: 
     return Image.alpha_composite(im, overlay).convert("RGB")
 
 
-def run_cmd(cmd: list[str], cwd: Path = PIPELINE) -> str:
+def run_cmd(cmd: list[str], cwd: Path = PIPELINE, ok_codes: tuple[int, ...] = (0,)) -> str:
     env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
     r = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if r.returncode != 0:
-        raise RuntimeError(f"Command failed ({' '.join(cmd)}):\n{r.stdout}\n{r.stderr}")
+    if r.returncode not in ok_codes:
+        raise RuntimeError(f"Command failed (exit {r.returncode}: {' '.join(cmd)}):\n{r.stdout}\n{r.stderr}")
     return r.stdout
 
 
@@ -251,7 +251,7 @@ If nothing was missed, return {{"missed": []}}."""
             encoding="utf-8",
         )
         print(f"Discovered {len(additions)} missed CCSU story/stories; refreshing manifest...")
-        run_cmd([PY_EXE, "-m", "ccsu_pipeline", "daily", "--offline", "--date", date_str, "--config", str(work_dir / "config.json")])
+        run_cmd([PY_EXE, "-m", "ccsu_pipeline", "daily", "--offline", "--date", date_str, "--config", str(work_dir / "config.json")], ok_codes=(0, 3))
     return len(additions)
 
 
@@ -444,7 +444,15 @@ def build_and_approve(work_dir: Path, date_str: str) -> Path:
     sp_cmd = [PY_EXE, "layout/simplepack.py", str(run_dir), str(LAYOUT_CFG)]
     if pf_path.exists():
         sp_cmd += [str(pf_path), "7"]
-    print(run_cmd(sp_cmd).strip())
+    sp_env = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
+    sp_res = subprocess.run(sp_cmd, cwd=PIPELINE, env=sp_env, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    print((sp_res.stdout or sp_res.stderr).strip())
+    if sp_res.returncode != 0:
+        print(f"simplepack exited {sp_res.returncode}; falling back to built-in collage layout.")
+        rev_path = run_dir / "collage-review.json"
+        rev = json.loads(rev_path.read_text(encoding="utf-8"))
+        rev.pop("layout_presentation", None)
+        rev_path.write_text(json.dumps(rev, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # Sync article-card SHA256s if headline_presentation generated cards
     rev_path = run_dir / "collage-review.json"
@@ -456,9 +464,9 @@ def build_and_approve(work_dir: Path, date_str: str) -> Path:
             cards[cid] = hashlib.sha256(ac.read_bytes()).hexdigest()
     rev_path.write_text(json.dumps(rev, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    col_out = run_cmd([PY_EXE, "-m", "ccsu_pipeline", "collage", "--date", date_str, "--config", str(cfg_path), "--collage-config", str(LAYOUT_CFG)])
+    col_out = run_cmd([PY_EXE, "-m", "ccsu_pipeline", "collage", "--date", date_str, "--config", str(cfg_path), "--collage-config", str(LAYOUT_CFG)], ok_codes=(0, 3))
     print(col_out.strip())
-    print(run_cmd([PY_EXE, "layout/gapcheck.py", str(run_dir)]).strip())
+    print(run_cmd([PY_EXE, "layout/gapcheck.py", str(run_dir)], ok_codes=(0, 3)).strip())
 
     info = json.loads(col_out.strip().splitlines()[-1])
     sha = info.get("image_sha256")

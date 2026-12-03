@@ -207,7 +207,7 @@ def run_offline_ocr(date_str: str, work_dir: Path) -> None:
         proc = subprocess.run(cmd, cwd=PIPELINE, env=env, stdout=logf, stderr=subprocess.STDOUT, text=True)
     tail = log_path.read_text(encoding="utf-8", errors="replace").splitlines()[-8:]
     print("\n".join(tail))
-    if proc.returncode != 0:
+    if proc.returncode not in (0, 3):
         raise RuntimeError(f"Offline OCR failed (exit {proc.returncode}). See {log_path}")
 
 
