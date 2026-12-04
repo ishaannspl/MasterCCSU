@@ -62,12 +62,17 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install system fonts & Python/Node deps
+      - name: Install system fonts, Antigravity CLI, & Python/Node deps
         run: |
-          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-noto-core poppler-utils
           python -m pip install --upgrade pip
           pip install -r ccsu-pipeline/requirements.txt
           npm --prefix ccsu-pipeline install --no-save tesseract.js
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/agy" --version || agy --version || true
+          mkdir -p "$HOME/.gemini/antigravity-cli"
+          printf '{"modelProvider":"gemini"}\n' > "$HOME/.gemini/antigravity-cli/settings.json"
 
       - name: Resolve date (IST) & work folder
         id: meta
@@ -113,8 +118,13 @@ jobs:
           STATE="state/$DATE"
 
           if [ "$ACTION" = "run" ]; then
-            python telegram_bot/cloud_collage_runner.py --date "$DATE" --dir "$WDIR"
-            python telegram_bot/telegram_notify.py --date "$DATE" --dir "$WDIR"
+            if python vps_agent/run_daily_agy.py --date "$DATE" --dir "$WDIR" --skip-fetch --print-timeout 900s; then
+              echo "Antigravity CLI succeeded!"
+            else
+              echo "Antigravity CLI failed or hit quota; falling back to cloud_collage_runner.py..."
+              python telegram_bot/cloud_collage_runner.py --date "$DATE" --dir "$WDIR"
+              python telegram_bot/telegram_notify.py --date "$DATE" --dir "$WDIR"
+            fi
           else
             # Restore saved decisions/additions/photo-force before editing
             mkdir -p "$WDIR/runs/$DATE"

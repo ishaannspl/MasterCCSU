@@ -133,13 +133,15 @@ def send_telegram_collage(final_png: Path, summary: str, date_str: str, work_dir
 def main() -> int:
     ap = argparse.ArgumentParser(description="Run Antigravity CLI headless to generate daily CCSU collage.")
     ap.add_argument("--date", default=ist_today(), help="Date YYYY-MM-DD (default: today IST)")
+    ap.add_argument("--dir", help="Explicit collage work directory")
     ap.add_argument("--skip-fetch", action="store_true", help="Skip downloading pages from site if already present")
     ap.add_argument("--no-telegram", action="store_true", help="Do not send final collage to Telegram")
+    ap.add_argument("--print-timeout", default="900s", help="Headless agy print timeout (default: 900s)")
     args = ap.parse_args()
 
     load_dotenv(VPS_DIR / ".env")
     date_str = args.date
-    work_dir = work_dir_for(date_str)
+    work_dir = Path(args.dir).resolve() if args.dir else work_dir_for(date_str)
     final_png = final_png_for(work_dir, date_str)
     work_dir.mkdir(parents=True, exist_ok=True)
 
@@ -156,28 +158,38 @@ def main() -> int:
 
     agy = find_agy_bin()
     prompt = build_daily_prompt(date_str, work_dir, final_png)
-    cmd = [
+    base_cmd = [
         agy,
         "-p", prompt,
         "--dangerously-skip-permissions",
         "--add-dir", str(ROOT),
+        "--print-timeout", args.print_timeout,
         "--output-format", "json",
     ]
     model = os.environ.get("AGY_MODEL", "").strip()
     if model:
-        cmd += ["--model", model]
+        base_cmd += ["--model", model]
 
-    print(f"Launching headless agy for {date_str}...", flush=True)
-    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    # Try GEMINI_API_KEY (and GEMINI_API_KEY_2 if present) or cached OAuth session
+    k1 = os.environ.get("GEMINI_API_KEY", "").strip()
+    k2 = os.environ.get("GEMINI_API_KEY_2", "").strip()
+    key_attempts = [k for k in (k1, k2) if k] or [""]
+    proc = None
+    for idx, key in enumerate(key_attempts, 1):
+        env_run = dict(os.environ)
+        if key:
+            env_run["GEMINI_API_KEY"] = key
+        print(f"Launching headless agy for {date_str} (attempt {idx}/{len(key_attempts)})...", flush=True)
+        proc = subprocess.run(base_cmd, cwd=ROOT, env=env_run, capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if proc.returncode == 0 and final_png.exists():
+            break
+        err_snip = (proc.stderr or proc.stdout or f"exit {proc.returncode}")[-800:]
+        print(f"agy attempt {idx} did not complete cleanly: {err_snip}", file=sys.stderr, flush=True)
+
+    assert proc is not None
     if proc.returncode != 0:
         err_msg = (proc.stderr or proc.stdout or f"exit {proc.returncode}")[-1500:]
         print("agy failed:", err_msg, file=sys.stderr, flush=True)
-        token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-        chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-        if not args.no_telegram and token and chat_id:
-            sys.path.insert(0, str(BOT_DIR))
-            import telegram_notify as TN
-            TN.send_text(token, chat_id, f"CCSU Daily Agy run failed for {date_str}:\n{err_msg[:800]}")
         return proc.returncode
 
     conv_id = ""
@@ -201,7 +213,8 @@ def main() -> int:
         if alt.exists():
             shutil.copy2(alt, final_png)
         else:
-            raise FileNotFoundError(f"Expected output collage not found at {final_png}")
+            print(f"Expected output collage not found at {final_png}", file=sys.stderr, flush=True)
+            return 2
 
     if not args.no_telegram:
         send_telegram_collage(final_png, summary, date_str, work_dir)
