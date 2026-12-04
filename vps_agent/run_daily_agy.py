@@ -12,6 +12,7 @@ from datetime import datetime
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -158,33 +159,49 @@ def main() -> int:
 
     agy = find_agy_bin()
     prompt = build_daily_prompt(date_str, work_dir, final_png)
-    base_cmd = [
-        agy,
-        "-p", prompt,
-        "--dangerously-skip-permissions",
-        "--add-dir", str(ROOT),
-        "--print-timeout", args.print_timeout,
-        "--output-format", "json",
-    ]
-    model = os.environ.get("AGY_MODEL", "").strip()
-    if model:
-        base_cmd += ["--model", model]
+    explicit_model = os.environ.get("AGY_MODEL", "").strip()
+    if not explicit_model:
+        try:
+            m_res = subprocess.run([agy, "models"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15)
+            print("Available agy models:\n" + (m_res.stdout or m_res.stderr or "")[:800], flush=True)
+        except Exception:
+            pass
+
+    # On Free Tier AI Studio keys, gemini-3.1-pro has near-zero quota; try Flash models cleanly
+    model_candidates = [explicit_model] if explicit_model else ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3-flash", ""]
 
     # Try GEMINI_API_KEY (and GEMINI_API_KEY_2 if present) or cached OAuth session
     k1 = os.environ.get("GEMINI_API_KEY", "").strip()
     k2 = os.environ.get("GEMINI_API_KEY_2", "").strip()
     key_attempts = [k for k in (k1, k2) if k] or [""]
     proc = None
-    for idx, key in enumerate(key_attempts, 1):
-        env_run = dict(os.environ)
-        if key:
-            env_run["GEMINI_API_KEY"] = key
-        print(f"Launching headless agy for {date_str} (attempt {idx}/{len(key_attempts)})...", flush=True)
-        proc = subprocess.run(base_cmd, cwd=ROOT, env=env_run, capture_output=True, text=True, encoding="utf-8", errors="replace")
-        if proc.returncode == 0 and final_png.exists():
+    succeeded = False
+    for m_name in model_candidates:
+        if succeeded:
             break
-        err_snip = (proc.stderr or proc.stdout or f"exit {proc.returncode}")[-800:]
-        print(f"agy attempt {idx} did not complete cleanly: {err_snip}", file=sys.stderr, flush=True)
+        cmd_try = [
+            agy,
+            "-p", prompt,
+            "--dangerously-skip-permissions",
+            "--add-dir", str(ROOT),
+            "--print-timeout", args.print_timeout,
+            "--output-format", "json",
+        ]
+        if m_name:
+            cmd_try += ["--model", m_name]
+        for idx, key in enumerate(key_attempts, 1):
+            env_run = dict(os.environ)
+            if key:
+                env_run["GEMINI_API_KEY"] = key
+            print(f"Launching headless agy for {date_str} (model={m_name or 'default'}, key {idx}/{len(key_attempts)})...", flush=True)
+            proc = subprocess.run(cmd_try, cwd=ROOT, env=env_run, capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if proc.returncode == 0 and final_png.exists():
+                succeeded = True
+                break
+            err_snip = (proc.stderr or proc.stdout or f"exit {proc.returncode}")[-800:]
+            print(f"agy attempt (model={m_name or 'default'}, key {idx}) failed: {err_snip}", file=sys.stderr, flush=True)
+            if re.search(r"unknown model|not found|invalid model|unsupported model", err_snip, re.I):
+                break  # Skip remaining keys for an unrecognized model ID
 
     assert proc is not None
     if proc.returncode != 0:

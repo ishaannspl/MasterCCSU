@@ -221,18 +221,26 @@ if os.environ.get('TWO_GROUPS') == '1' and vcband and others:      # owner 28 No
     for i_, (area, fr_, bh, sub) in enumerate(tg[:int(os.environ.get('TG_KEEP', '10'))]):
         nm = 'two groups #%d' % i_
         MIXSUB[nm] = sub; shapes.append((nm, (fr_, bh)))
-def band_ok(sh, nm=''):
+def band_ok(sh, nm='', vc_ratio=None):
     if not sh: return False
     bf, bh = sh
     bmax = float(os.environ.get('PHOTO2_BAND_MAX', '0.78')) if nm.startswith('photo 2-row') else float(os.environ.get('BAND_MAX', '0.62'))
     if bh > bmax * H: return False
     if any(f[2] - f[0] - 2 * pad < 200 for c, f in bf): return False
-    if vcs:                                              # VC photos must be clearly bigger than every other photo
+    req = VC_BIGGER if vc_ratio is None else vc_ratio
+    if vcs and req > 0:                                  # VC photos must be clearly bigger than every other photo
         va = min((f[2] - f[0]) * (f[3] - f[1]) for c, f in bf if c in vcs)
         oa = max([(f[2] - f[0]) * (f[3] - f[1]) for c, f in bf if c in others] or [0])
-        if va < VC_BIGGER * oa: return False
+        if va < req * oa: return False
     return True
-shapes = [(n, s_) for n, s_ in shapes if band_ok(s_, n)]
+raw_shapes = list(shapes)
+shapes = [(n, s_) for n, s_ in raw_shapes if band_ok(s_, n)]
+if vcs and not shapes:                                   # If strict 1.15x VC ratio finds zero valid bands, allow equal/relaxed VC-on-top bands before failing into fallback
+    for r_ in (0.95, 0.70, 0.0):
+        shapes = [(n, s_) for n, s_ in raw_shapes if band_ok(s_, n, vc_ratio=r_)]
+        if shapes:
+            print(f'relaxed VC ratio -> {r_} yielded {len(shapes)} band shape(s)')
+            break
 PHOTO_IDS = {c['id'] for c in items if is_photo(c)}
 MAIN_ID = os.environ.get('MAIN_ID', '')                 # owner 30 Nov: ALL photo stories left-to-right in the top 2-3 rows, this one slightly the biggest, text stories below
 if os.environ.get('PHOTO_ROWS') == '1':
