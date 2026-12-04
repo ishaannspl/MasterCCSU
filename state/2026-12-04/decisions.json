@@ -3,35 +3,13 @@
     "decision": "accept",
     "source_sha256": "79511b5ada95fbd7369ad19583ef392802ef6b09124e266392b6f6e880018c35",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:25:51.661640+05:30",
+    "reviewed_at": "2026-12-04T19:09:39.420564+05:30",
     "bbox_points": [
-      0.0,
-      54.9,
-      368.0,
-      302.0
+      0.9,
+      64.7,
+      380.0,
+      665.5
     ],
-    "parts_points": [
-      [
-        0.0,
-        54.9,
-        368.0,
-        109.8
-      ],
-      [
-        0.0,
-        109.8,
-        160.0,
-        302.0
-      ],
-      [
-        160.0,
-        109.8,
-        368.0,
-        292.8
-      ]
-    ],
-    "parts_layout": "reading_order",
-    "parts_width_points": 208.0,
     "headline": "पैदल चाल में अंकित कुमार रहे अव्वल",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
@@ -41,14 +19,14 @@
       "adverse_context": "none",
       "evidence": "चौधरी चरण सिंह विश्वविद्यालय की सत्र 2026-27 की अंतर महाविद्यालय महिला एवं पुरुष एथलेटिक्स प्रतियोगिता का आयोजन एनसीपीई नोएडा में किया जा रहा है।",
       "complete_article_checked": true,
-      "crop_binding": "a01ba0ccf72f8919ea00859df4edfab1c8f971060af6f095f64f9de15e08b9f0"
+      "crop_binding": "771720713aaddafcf3fcaf3fb9cac64076bba39e5df0b37aafc55ea32391c3ce"
     }
   },
   "amarujala-my-city-p05-81af12fbf623": {
     "decision": "reject",
     "source_sha256": "79511b5ada95fbd7369ad19583ef392802ef6b09124e266392b6f6e880018c35",
-    "note": "This is a duplicate fragment of the story already accepted in amarujala-my-city-p05-4b36669668ee on the same page.",
-    "reviewed_at": "2026-12-04T14:21:51.010371+05:30",
+    "note": "Contained inside multi-column CCSU clip amarujala-my-city-p05-4b36669668ee",
+    "reviewed_at": "2026-12-04T19:07:10.563823+05:30",
     "bbox_points": [
       0.4000000059604645,
       104.4000015258789,
@@ -60,7 +38,7 @@
     "decision": "accept",
     "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:22:11.235251+05:30",
+    "reviewed_at": "2026-12-04T19:07:05.574604+05:30",
     "bbox_points": [
       2.4,
       52.6,
@@ -96,23 +74,33 @@
     }
   },
   "amarujala-my-city-p06-72b0d35f0bb8": {
-    "decision": "reject",
+    "decision": "accept",
     "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
-    "note": "Final visual gate (duplicate): This is a duplicate snippet/fragment of the same story from the same newspaper edition.",
-    "reviewed_at": "2026-12-04T14:26:45.957754+05:30",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-04T19:07:45.619144+05:30",
     "bbox_points": [
-      332.0,
-      754.2000122070312,
-      445.1000061035156,
-      897.5999755859375
+      329.0,
+      754.2,
+      439.1,
+      897.6
     ],
-    "headline": "उपस्थिति आपत्ति के लिए पर"
+    "headline": "उपस्थिति आपत्ति के लिए पर",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "CCSU is named in this second story of the same printed block (auto-split by verify).",
+      "complete_article_checked": true,
+      "crop_binding": "5fd83d422048f4ab01515a1058cd80ecc5cb744ebfd51b79f181444bfba1a1dd"
+    }
   },
   "amarujala-my-city-p06-bed28886aab0": {
     "decision": "accept",
     "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:26:05.648912+05:30",
+    "reviewed_at": "2026-12-04T19:08:01.884141+05:30",
     "bbox_points": [
       332.0,
       558.2,
@@ -135,7 +123,7 @@
     "decision": "accept",
     "source_sha256": "65aa0a4fe6c7da98315d376444d39ebcb8272da4d504d8f5a8486732a03fbeac",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:22:11.235560+05:30",
+    "reviewed_at": "2026-12-04T19:07:05.574955+05:30",
     "bbox_points": [
       329.0,
       390.4,
@@ -158,7 +146,7 @@
     "decision": "reject",
     "source_sha256": "65aa0a4fe6c7da98315d376444d39ebcb8272da4d504d8f5a8486732a03fbeac",
     "note": "This is about the Super TET (Teacher Eligibility Test) conducted by the UP Education Service Selection Commission, not a CCSU-specific event or administration.",
-    "reviewed_at": "2026-12-04T14:21:51.010825+05:30",
+    "reviewed_at": "2026-12-04T19:06:45.843810+05:30",
     "bbox_points": [
       146.8000030517578,
       54.0,
@@ -169,8 +157,8 @@
   "hindustan-main-p08-83e25ce5e356": {
     "decision": "reject",
     "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
-    "note": "General political news regarding women's reservation bill; no direct connection to CCSU administration or activities.",
-    "reviewed_at": "2026-12-04T14:21:51.010869+05:30",
+    "note": "This is general political news regarding women's reservation in parliament and does not mention CCSU.",
+    "reviewed_at": "2026-12-04T19:06:45.843855+05:30",
     "bbox_points": [
       31.200000762939453,
       64.19999694824219,
@@ -182,7 +170,7 @@
     "decision": "accept",
     "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:22:11.235668+05:30",
+    "reviewed_at": "2026-12-04T19:07:05.575065+05:30",
     "bbox_points": [
       259.2,
       931.8,
@@ -212,79 +200,67 @@
       "relevance": "direct_ccsu",
       "category": "achievement",
       "adverse_context": "none",
-      "evidence": "दक्षिण अफ्रीका में दिसंबर से होने वाली राष्ट्रमंडल कुश्ती प्रतियोगिता में चौधरी चरण सिंह विश्वविद्यालय के दो खिलाड़ी भारत का प्रतिनिधित्व करेंगे।",
+      "evidence": "दक्षिण अफ्रीका में दिसंबर से होने वाली राष्ट्रमंडल पुरुष एवं महिला कुश्ती प्रतियोगिता में चौधरी चरण सिंह विश्वविद्यालय के दो खिलाड़ी भारत का प्रतिनिधित्व करेंगे।",
       "complete_article_checked": true,
       "crop_binding": "d9ce356fcd2283bef63ed682d2d2a48ccde176d9f677a65ea7ef2d8aef7fe1db"
     }
   },
   "jagran-main-p21-0f652b9a3edf": {
-    "decision": "reject",
+    "decision": "accept",
     "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
-    "note": "Final visual gate (duplicate): Both articles are from Jagran Main P21 covering the exact same story regarding attendance objection ",
-    "reviewed_at": "2026-12-04T14:26:45.957803+05:30",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-04T19:07:55.336436+05:30",
     "bbox_points": [
-      348.1000061035156,
-      774.7999877929688,
+      348.1,
+      774.8,
       460.0,
       1030.0
     ],
-    "headline": "परीक्षा में उपस्थिति पर आपत्ति के लिए समय तय"
-  },
-  "jagran-main-p21-70dc40bbf7eb": {
-    "decision": "accept",
-    "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
-    "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:21:51.632359+05:30",
-    "bbox_points": [
-      460.0,
-      778.0,
-      575.6,
-      1040.0
-    ],
-    "headline": "उपस्थिति पर आपत्ति को निर्धारित होगी समय सीमा",
-    "selection_review": {
-      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
-      "sentiment": "neutral",
-      "relevance": "direct_ccsu",
-      "category": "routine_notice",
-      "adverse_context": "none",
-      "evidence": "सीसीएसयू के उत्तरपुस्तिका अनुभाग की ओर से गत दो दिसंबर को आख्या जारी कर दी गई है। इस बारे में जानकारी दी गई है कि इस मामले को परीक्षा समिति के समक्ष विचार के लिए प्रस्तुत किया गया।",
-      "complete_article_checked": true,
-      "crop_binding": "74d65df3b477fc3a4936a4b323551dfd68d8be334f69b5432d401cf3d23baeb5"
-    }
-  },
-  "jagran-main-p21-df5edba76585": {
-    "decision": "accept",
-    "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
-    "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:22:03.332823+05:30",
-    "bbox_points": [
-      772.0,
-      107.2,
-      919.2,
-      740.0
-    ],
-    "headline": "समाज और उद्योगों की समस्याओं के समाधान में हो शोध का उपयोग",
+    "headline": "परीक्षा में उपस्थिति पर आपत्ति के लिए अब समय-सीमा",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
       "sentiment": "positive",
       "relevance": "direct_ccsu",
-      "category": "research",
+      "category": "student_benefit",
       "adverse_context": "none",
-      "evidence": "चौधरी चरण सिंह विश्वविद्यालय के भौतिकी विभाग की ओर से गुरुवार को होमी भाभा व्याख्यान श्रृंखला के तहत अंतरराष्ट्रीय संगोष्ठी का आयोजन किया गया।",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने परीक्षाओं के दौरान उपस्थिति को लेकर होने वाले विवाद के समाधान के लिए पहल की है।",
       "complete_article_checked": true,
-      "crop_binding": "fb77137a37c6c7f7324ad2f6dc581b23041fb9ce5b766cba269ef26e5cfad2d9"
+      "crop_binding": "a8066eb2d9def3103f5c4e44126459c75bda6a13fdab295013bfb7592d944d62"
     }
+  },
+  "jagran-main-p21-70dc40bbf7eb": {
+    "decision": "reject",
+    "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
+    "note": "Text discusses objection time limits and answer book sections, likely UFM/exam penalty context; reject per rule 1.",
+    "reviewed_at": "2026-12-04T19:06:45.844114+05:30",
+    "bbox_points": [
+      461.20001220703125,
+      758.0,
+      574.0,
+      1044.0
+    ]
+  },
+  "jagran-main-p21-df5edba76585": {
+    "decision": "reject",
+    "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
+    "note": "Story is about MLA Amit Saini interacting with women at Janaypal; no direct CCSU link.",
+    "reviewed_at": "2026-12-04T19:06:45.844148+05:30",
+    "bbox_points": [
+      780.0,
+      93.19999694824219,
+      919.8200073242188,
+      744.0
+    ]
   },
   "jagran-main-p21-e5844b4888ee": {
     "decision": "accept",
     "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:21:51.632459+05:30",
+    "reviewed_at": "2026-12-04T19:07:45.619414+05:30",
     "bbox_points": [
       577.4,
       777.2,
-      685.6,
+      687.2,
       906.4
     ],
     "headline": "परिसर की परीक्षाएं स्थगित",
@@ -294,39 +270,39 @@
       "relevance": "direct_ccsu",
       "category": "routine_notice",
       "adverse_context": "none",
-      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने परिसर में गुरुवार को आयोजित होने वाली समस्त परीक्षाएं अग्रिम आदेशों तक स्थगित कर दी हैं।",
+      "evidence": "चौधरी सिंह विश्वविद्यालय ने चरण परिसर में को आयोजित होने गुरुवार वाली परीक्षाएं अग्रिम आदेशों समस्त स्थगित दी हैं।",
       "complete_article_checked": true,
-      "crop_binding": "b242abdaa82b4aa95d7cfc6a995b5f0b19fa3261c5bf783ff43090b38b6c5853"
+      "crop_binding": "cdc66dd5c7a48cc27f97b7f158953fac93fee9389a4f4edcea8d3b8e9e242ef1"
     }
   },
   "jagran-main-p22-d036694b9079": {
     "decision": "accept",
     "source_sha256": "e7d86ad7bfdd95bf35973f6ec03291345292a80e920a706ca676417d03d90af0",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:22:03.332917+05:30",
+    "reviewed_at": "2026-12-04T19:10:24.651575+05:30",
     "bbox_points": [
-      226.0,
-      25.2,
-      800.8,
-      763.6
+      234.0,
+      587.7,
+      916.8,
+      765.0
     ],
-    "headline": "एथलेटिक्स में 32 पदकों के साथ मेरठ कालेज शीर्ष पर",
+    "headline": "एथलेटिक्स में 32 पदकों के साथ मेरठ कॉलेज शीर्ष पर",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
       "sentiment": "positive",
       "relevance": "direct_ccsu",
       "category": "achievement",
       "adverse_context": "none",
-      "evidence": "सीसीएसयू की अंतर महाविद्यालयीय प्रतियोगिता: दूसरे दिन भी दबदबा कायम, 9 स्वर्ण समेत 14 पदक जीते",
+      "evidence": "सीसीएसयू की अंतर महाविद्यालयीय प्रतियोगिता: दूसरे दिन भी दबदबा कायम, 9 स्वर्ण समेत 4 पदक जीते",
       "complete_article_checked": true,
-      "crop_binding": "7b6ae123abc2f42cea8216945f1d816aaa7da46a5f24b039e19f0a34590ca28e"
+      "crop_binding": "c8bc35dc1e79b3989e52dc0087fddb08c91136022afb0dc8766628090591e493"
     }
   },
   "jagran-main-p22-dd730d80e950": {
     "decision": "reject",
     "source_sha256": "e7d86ad7bfdd95bf35973f6ec03291345292a80e920a706ca676417d03d90af0",
-    "note": "Duplicate of jagran-main-p22-d036694b9079 on the same page; the other candidate captures the full story including the photo and headline.",
-    "reviewed_at": "2026-12-04T14:21:51.011528+05:30",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p22-d036694b9079",
+    "reviewed_at": "2026-12-04T19:07:10.563875+05:30",
     "bbox_points": [
       232.0,
       103.5999984741211,
@@ -338,7 +314,7 @@
     "decision": "reject",
     "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
     "note": "Contained inside multi-column CCSU clip janwani-main-p07-b795301778e2",
-    "reviewed_at": "2026-12-04T14:22:16.439865+05:30",
+    "reviewed_at": "2026-12-04T19:07:10.563913+05:30",
     "bbox_points": [
       271.20001220703125,
       955.2000122070312,
@@ -350,18 +326,18 @@
     "decision": "accept",
     "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:22:11.235776+05:30",
+    "reviewed_at": "2026-12-04T19:07:05.575178+05:30",
     "bbox_points": [
       676.1,
-      986.2,
-      937.4,
+      994.6,
+      933.8,
       1203.0
     ],
     "parts_points": [
       [
         676.1,
-        986.2,
-        937.4,
+        994.6,
+        933.8,
         1066.4
       ],
       [
@@ -373,7 +349,7 @@
     ],
     "parts_layout": "reading_order",
     "parts_width_points": 132.7,
-    "headline": "होमी भाभा व्याख्यान श्रृंखला में विशेषज्ञों ने दिए टिप्स",
+    "headline": "होमी भाभा व्याख्यान में विशेषज्ञों ने दिया व्याख्यान",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
       "sentiment": "positive",
@@ -382,14 +358,14 @@
       "adverse_context": "none",
       "evidence": "चौधरी चरण सिंह विश्वविद्यालय के भौतिकी विभाग की ओर से गुरुवार को होमी भाभा व्याख्यान श्रृंखला के अंतर्गत अंतरराष्ट्रीय संगोष्ठी सर सीवी रमन सेमिनार हॉल में आयोजित हुई",
       "complete_article_checked": true,
-      "crop_binding": "f08e1b47be4c27640b68386b3fdb0367388180982428e278f0ef0015b173db9c"
+      "crop_binding": "c234349acb4e1f93fa4d766442a697f7d2940c4f34364c95661f3bffb8c1e4c6"
     }
   },
   "janwani-main-p07-b795301778e2": {
     "decision": "accept",
     "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T14:22:11.235888+05:30",
+    "reviewed_at": "2026-12-04T19:07:05.575314+05:30",
     "bbox_points": [
       13.6,
       791.0,
@@ -412,16 +388,29 @@
     ],
     "parts_layout": "reading_order",
     "parts_width_points": 129.6,
-    "headline": "पूर्व गणतंत्र दिवस परेड शिविर",
+    "headline": "पूर्व गणतंत्र दिवस परेड शिविर में सीसीएस यूनिवर्सिटी की डॉ. अंजलि शर्मा ने निभाई भूमिका",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
       "sentiment": "positive",
       "relevance": "direct_ccsu",
       "category": "meaningful_event",
       "adverse_context": "none",
-      "evidence": "इस शिविर में सीसीएस यूनिवर्सिटी से डॉ. अंजलि शर्मा, कार्यक्रम अधिकारी, राष्ट्रीय सेवा योजना, राजकीय ला महाविद्यालय, खरखौदा (मेरठ) ने उत्तर प्रदेश टीम की टीम इंचार्ज के रूप महत्वपूर्ण भूमिका निभाई।",
+      "evidence": "इस शिविर में सीसीएस यूनिवर्सिटी की डॉ. अंजलि शर्मा, राष्ट्रीय सेवा योजना, राजकीय महिला महाविद्यालय, खरखौदा (मेरठ) ने उत्तर प्रदेश टीम की टीम इंचार्ज के रूप में पूर्ण भूमिका निभाई।",
       "complete_article_checked": true,
       "crop_binding": "8b93bb4b2893212534691c4e248189c7296474cf53af761fdbb40ccf841b9b47"
     }
+  },
+  "hindustan-main-p08-fa2066fa3f09": {
+    "decision": "reject",
+    "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
+    "note": "Final visual gate (duplicate): This is an exact duplicate of the article already listed for the same newspaper.",
+    "reviewed_at": "2026-12-04T19:10:59.076101+05:30",
+    "bbox_points": [
+      256.8999938964844,
+      856.5999755859375,
+      713.2000122070312,
+      1137.5999755859375
+    ],
+    "headline": "कुश्ती में देश का प्रतिनिधित्व करेंगे प्रियंका और मुकुल"
   }
 }

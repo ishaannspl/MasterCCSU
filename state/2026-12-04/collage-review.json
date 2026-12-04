@@ -9,10 +9,10 @@
  "articles": {
   "amarujala-my-city-p05-4b36669668ee": {
    "source_sha256": "79511b5ada95fbd7369ad19583ef392802ef6b09124e266392b6f6e880018c35",
-   "image_sha256": "846e80ddbfdcf7357f84f6f6f0f54ea72b1b8701f96e8eb8a9bd562782212871",
+   "image_sha256": "1385a59c1bd9680f95b238fdeb88027f7b39dabcd71d624a158cb24b6285bcb9",
    "image_size": [
-    867,
-    1950
+    1581,
+    2504
    ],
    "scores": {
     "importance": 4,
@@ -49,9 +49,9 @@
   },
   "amarujala-my-city-p06-72b0d35f0bb8": {
    "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
-   "image_sha256": "18f00415290ea1694a28f02ba1005ff95b42acb0f8d6e3874f7d4d9386b77d7d",
+   "image_sha256": "07507fdafecc80f0e7c3f9aaaf950de3ec9d309dfb6dc0c8f51702329914105a",
    "image_size": [
-    472,
+    460,
     598
    ],
    "scores": {
@@ -107,6 +107,46 @@
    "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की दिसंबर में होने वाली विषम सेमेस्टर की परीक्षाओं के लिए जि Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
+  "hindustan-main-p08-b0af4f717704": {
+   "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
+   "image_sha256": "f8c726988feed6a07cd262e1501a116d9528d65f12530ee0958b382fdb825abd",
+   "image_size": [
+    488,
+    199
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "दक्षिण अफ्रीका में दिसंबर से होने वाली राष्ट्रमंडल पुरुष एवं महिला कुश्ती प्रतियोगिता में चौधरी चरण  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p08-fa2066fa3f09": {
+   "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
+   "image_sha256": "dc05b5b826ca23ba768001dbf8ffe50d48ce7419c4b0e06df5241add02d90cd4",
+   "image_size": [
+    1902,
+    1171
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के दो खिलाड़ी भारत का प्रतिनिधित्व करेंगे। Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
   "jagran-main-p21-0f652b9a3edf": {
    "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
    "image_sha256": "2b59fba5a6c4b6a02b5e589692db89d0b67530979a5e3a5fc0699406254f2c4c",
@@ -151,51 +191,11 @@
     "spacing_pixels": 12
    }
   },
-  "jagran-main-p21-70dc40bbf7eb": {
-   "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
-   "image_sha256": "b7879f6fd0351eabc7b9f99e9bc186e4906a4b003790949bb5a8dd1988930dc1",
-   "image_size": [
-    483,
-    1093
-   ],
-   "scores": {
-    "importance": 4,
-    "positivity": 0,
-    "urgency": 4,
-    "prominence": 2
-   },
-   "body_text_pixels": 32,
-   "branding_present": false,
-   "masthead_present": false,
-   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "सीसीएसयू के उत्तरपुस्तिका अनुभाग की ओर से गत दो दिसंबर को आख्या जारी कर दी गई है। इस बारे में जानकार Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  },
-  "jagran-main-p21-df5edba76585": {
-   "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
-   "image_sha256": "1407b344066e4b84a57dd5069c5dce0924ca21ef0bb4ebc064f328d66e7e7b6e",
-   "image_size": [
-    614,
-    2638
-   ],
-   "scores": {
-    "importance": 4,
-    "positivity": 3,
-    "urgency": 2,
-    "prominence": 4
-   },
-   "body_text_pixels": 32,
-   "branding_present": false,
-   "masthead_present": false,
-   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय के भौतिकी विभाग की ओर से गुरुवार को होमी भाभा व्याख्यान श्रृंखला के तहत Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  },
   "jagran-main-p21-e5844b4888ee": {
    "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
-   "image_sha256": "d4ba0de16b8e116ecf86b4a6d789b9aff00fc2b0b5a3a2f81351a3a9d212a559",
+   "image_sha256": "30de38c682675ce9b2d1dd6803c6370678dd7cc51aa3e4fc762b9aa83853f419",
    "image_size": [
-    452,
+    459,
     539
    ],
    "scores": {
@@ -208,15 +208,15 @@
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने परिसर में गुरुवार को आयोजित होने वाली समस्त परीक्षाएं अग्रिम आदेशों  Evaluated and ranked for university impact.",
+   "reason": "चौधरी सिंह विश्वविद्यालय ने चरण परिसर में को आयोजित होने गुरुवार वाली परीक्षाएं अग्रिम आदेशों समस्त  Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "jagran-main-p22-d036694b9079": {
    "source_sha256": "e7d86ad7bfdd95bf35973f6ec03291345292a80e920a706ca676417d03d90af0",
-   "image_sha256": "8c0e4434a1d8341631c5a117b1a5aaf39b91f390d273a09da535ab829dcb0b02",
+   "image_sha256": "0690a064e7f383ef1f8925be25b575648918f6ebfbe2c2e4e5bbb9d9e45625a5",
    "image_size": [
-    2396,
-    3077
+    2845,
+    740
    ],
    "scores": {
     "importance": 5,
@@ -228,127 +228,8 @@
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "सीसीएसयू की अंतर महाविद्यालयीय प्रतियोगिता: दूसरे दिन भी दबदबा कायम, 9 स्वर्ण समेत 14 पदक जीते Evaluated and ranked for university impact.",
+   "reason": "सीसीएसयू की अंतर महाविद्यालयीय प्रतियोगिता: दूसरे दिन भी दबदबा कायम, 9 स्वर्ण समेत 4 पदक जीते Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  },
-  "janwani-main-p07-75368af7f515": {
-   "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
-   "image_sha256": "6d11ba2f7fa0ce6581fe422829ed046400a736915030703c2a2453dced6f4614",
-   "image_size": [
-    553,
-    740
-   ],
-   "scores": {
-    "importance": 4,
-    "positivity": 3,
-    "urgency": 2,
-    "prominence": 3
-   },
-   "body_text_pixels": 32,
-   "branding_present": true,
-   "masthead_present": false,
-   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय के भौतिकी विभाग की ओर से गुरुवार को होमी भाभा व्याख्यान श्रृंखला के अंत Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  },
-  "janwani-main-p07-b795301778e2": {
-   "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
-   "image_sha256": "f6c00f7383614d12596733d062c0187341dc2ed5a5d8b7fc93ac8a79e0544dc6",
-   "image_size": [
-    540,
-    1270
-   ],
-   "scores": {
-    "importance": 4,
-    "positivity": 3,
-    "urgency": 2,
-    "prominence": 3
-   },
-   "body_text_pixels": 32,
-   "branding_present": true,
-   "masthead_present": false,
-   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "इस शिविर में सीसीएस यूनिवर्सिटी से डॉ. अंजलि शर्मा, कार्यक्रम अधिकारी, राष्ट्रीय सेवा योजना, राजकीय  Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  }
- },
- "layout_presentation": {
-  "reviewed": true,
-  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (one row).",
-  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
-  "article_cards": {
-   "amarujala-my-city-p05-4b36669668ee": "846e80ddbfdcf7357f84f6f6f0f54ea72b1b8701f96e8eb8a9bd562782212871",
-   "amarujala-my-city-p06-40e2735fe29b": "c6ec576e64f155df60fccbc744db8ad5e2d114e669e4a8f4b4503a9843f3f4bf",
-   "amarujala-my-city-p06-bed28886aab0": "6166c044ca3a87be1b3b5f2a2360ff891559265c852beef921a17c5bb3af67f5",
-   "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": "f068f2ad09a697b2531a2c5c0644311759be1c8fa1c7933b98c3f040cab2764d",
-   "jagran-main-p21-70dc40bbf7eb": "b7879f6fd0351eabc7b9f99e9bc186e4906a4b003790949bb5a8dd1988930dc1",
-   "jagran-main-p21-df5edba76585": "1407b344066e4b84a57dd5069c5dce0924ca21ef0bb4ebc064f328d66e7e7b6e",
-   "jagran-main-p21-e5844b4888ee": "d4ba0de16b8e116ecf86b4a6d789b9aff00fc2b0b5a3a2f81351a3a9d212a559",
-   "jagran-main-p22-d036694b9079": "8c0e4434a1d8341631c5a117b1a5aaf39b91f390d273a09da535ab829dcb0b02",
-   "janwani-main-p07-75368af7f515": "6d11ba2f7fa0ce6581fe422829ed046400a736915030703c2a2453dced6f4614",
-   "janwani-main-p07-b795301778e2": "f6c00f7383614d12596733d062c0187341dc2ed5a5d8b7fc93ac8a79e0544dc6"
-  },
-  "frames": {
-   "jagran-main-p22-d036694b9079": [
-    60,
-    980,
-    751,
-    1938
-   ],
-   "amarujala-my-city-p05-4b36669668ee": [
-    756,
-    980,
-    1152,
-    1938
-   ],
-   "jagran-main-p21-df5edba76585": [
-    1157,
-    980,
-    1366,
-    1938
-   ],
-   "amarujala-my-city-p06-bed28886aab0": [
-    1371,
-    980,
-    2489,
-    1938
-   ],
-   "janwani-main-p07-b795301778e2": [
-    2494,
-    980,
-    2873,
-    1938
-   ],
-   "jagran-main-p21-70dc40bbf7eb": [
-    2878,
-    980,
-    3272,
-    1938
-   ],
-   "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": [
-    60,
-    1943,
-    2979,
-    3390
-   ],
-   "janwani-main-p07-75368af7f515": [
-    2984,
-    1943,
-    3272,
-    2401
-   ],
-   "jagran-main-p21-e5844b4888ee": [
-    2984,
-    2406,
-    3272,
-    2823
-   ],
-   "amarujala-my-city-p06-40e2735fe29b": [
-    2984,
-    2828,
-    3272,
-    3390
-   ]
   }
  }
 }

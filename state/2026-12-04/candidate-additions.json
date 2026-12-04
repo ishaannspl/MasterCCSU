@@ -3,20 +3,37 @@
   "date": "2026-12-04",
   "articles": [
     {
-      "key": "hindustan-p08-pg-sports",
+      "key": "hindustan-p08-cov-kushti-representation",
       "publication": "hindustan",
       "section": "main",
       "page": 8,
       "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
       "complete_source_page_reviewed": true,
-      "note": "Visually discovered in page-scan outside existing accepted boxes.",
-      "headline": "पोस्ट हार्वेस्ट टेक्नोलॉजी कॉलेज बना चैंपियन",
-      "verified_source_text": "सरदार वल्लभ भाई पटेल कृषि एवं प्रौद्योगिकी विश्वविद्यालय",
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "कुश्ती में देश का प्रतिनिधित्व करेंगे प्रियंका और मुकुल",
+      "verified_source_text": "चौधरी चरण सिंह विश्वविद्यालय के दो खिलाड़ी भारत का प्रतिनिधित्व करेंगे",
       "bbox_points": [
-        781.7,
-        1130.9,
-        957.6,
-        1497.6
+        264.4,
+        945.3,
+        483.1,
+        1156.4
+      ]
+    },
+    {
+      "key": "janwani-p07-cov-inter-college-athletics",
+      "publication": "janwani",
+      "section": "main",
+      "page": 7,
+      "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "चरण सिंह विवि की सत्र 2026-27 की अंतर महाविद्यालय महिला",
+      "verified_source_text": "चरण सिंह विवि की सत्र 2026-27 की अंतर महाविद्यालय महिला",
+      "bbox_points": [
+        762.9,
+        493.6,
+        940.5,
+        697.8
       ]
     }
   ]
