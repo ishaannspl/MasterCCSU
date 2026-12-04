@@ -8,6 +8,7 @@ __pycache__/
 collage-*/
 ccsu-pipeline/.auth/
 ccsu-pipeline/.env
+vps_agent/.env
 ccsu-pipeline/.venv/
 ccsu-pipeline/.venv-layout/
 ccsu-pipeline/.cache/*
