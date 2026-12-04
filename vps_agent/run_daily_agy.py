@@ -167,8 +167,19 @@ def main() -> int:
         except Exception:
             pass
 
-    # On Free Tier AI Studio keys, gemini-3.1-pro has near-zero quota; try Flash models cleanly
-    model_candidates = [explicit_model] if explicit_model else ["gemini-3-flash-preview", "gemini-2.5-flash", "gemini-3-flash", ""]
+    # On Free Tier AI Studio keys, default gemini-3.1-pro hits 429; try agy's Hydrogen/Flash model IDs cleanly
+    model_candidates = (
+        [explicit_model]
+        if explicit_model
+        else [
+            "gemini-4-hydrogen-medium",
+            "gemini-3.8-flash-medium",
+            "gemini-3.7-flash-medium",
+            "gemini-3.6-flash-medium",
+            "gemini-4-neon-medium",
+            "",
+        ]
+    )
 
     # Try GEMINI_API_KEY (and GEMINI_API_KEY_2 if present) or cached OAuth session
     k1 = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -200,7 +211,7 @@ def main() -> int:
                 break
             err_snip = (proc.stderr or proc.stdout or f"exit {proc.returncode}")[-800:]
             print(f"agy attempt (model={m_name or 'default'}, key {idx}) failed: {err_snip}", file=sys.stderr, flush=True)
-            if re.search(r"unknown model|not found|invalid model|unsupported model", err_snip, re.I):
+            if re.search(r"not recognized|unknown model|not found|invalid model|unsupported model", err_snip, re.I):
                 break  # Skip remaining keys for an unrecognized model ID
 
     assert proc is not None
