@@ -51,7 +51,7 @@ export default {
     } else if (!photoFileId && /^\/text\b/i.test(text)) {
       action = 'photo_off';
       items = text.replace(/^\/text\s*/i, '').trim();
-    } else if (!photoFileId && /^\/help\b/i.test(text)) {
+    } else if (!photoFileId && /^\/(help|start)\b/i.test(text)) {
       await reply(env, chatId, 'Aap 3 tareeke se change kar sakte ho:\n1) /drop 5 8 (ya /restore 5, /photo 4, /list, /run)\n2) Seedha Hinglish mein likho: "amar ujala ki 10 dec wali hata do"\n3) Collage par circle karke ya screenshot bhejo + caption "ye hata do"');
       return new Response('ok');
     } else {
@@ -65,20 +65,7 @@ export default {
       return new Response('ok');
     }
 
-    const wf = env.GH_WORKFLOW || 'daily-collage.yml';
-    const ghRes = await fetch(`https://api.github.com/repos/${env.GH_REPO}/actions/workflows/${wf}/dispatches`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${env.GH_TOKEN}`,
-        'Accept': 'application/vnd.github+json',
-        'User-Agent': 'ccsu-telegram-worker',
-      },
-      body: JSON.stringify({
-        ref: 'main',
-        inputs: { action, date, items, photo_file_id: photoFileId },
-      }),
-    });
-
+    const ghRes = await dispatchWorkflow(env, { action, date, items, photoFileId });
     if (!ghRes.ok) {
       const err = await ghRes.text();
       await reply(env, chatId, `GitHub dispatch failed (${ghRes.status}): ${err.slice(0, 200)}`);
@@ -88,7 +75,38 @@ export default {
     await reply(env, chatId, `Samajh gaya! "${action}"${items ? ` (${items})` : ''} start kar diya hai — 20-45 sec mein updated collage bhej raha hoon...`);
     return new Response('ok');
   },
+
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil((async () => {
+      const ghRes = await dispatchWorkflow(env, {
+        action: 'run',
+        date: '',
+        items: '',
+        photoFileId: '',
+      });
+      if (!ghRes.ok && env.ALLOWED_CHAT_ID) {
+        const err = await ghRes.text();
+        await reply(env, String(env.ALLOWED_CHAT_ID), `Auto 06:45 AM trigger failed (${ghRes.status}): ${err.slice(0, 200)}`);
+      }
+    })());
+  },
 };
+
+async function dispatchWorkflow(env, { action, date = '', items = '', photoFileId = '' }) {
+  const wf = env.GH_WORKFLOW || 'daily-collage.yml';
+  return fetch(`https://api.github.com/repos/${env.GH_REPO}/actions/workflows/${wf}/dispatches`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${env.GH_TOKEN}`,
+      'Accept': 'application/vnd.github+json',
+      'User-Agent': 'ccsu-telegram-worker',
+    },
+    body: JSON.stringify({
+      ref: 'main',
+      inputs: { action, date, items, photo_file_id: photoFileId },
+    }),
+  });
+}
 
 async function reply(env, chatId, text) {
   await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {

@@ -730,7 +730,7 @@ MUST REJECT:
 5. Same-page/same-paper duplicates ONLY (amarujala & amarujala-ghaziabad are the SAME newspaper; keep the single best one). CRITICAL: NEVER reject a story from Jagran, Hindustan, Janwani, or Inext because another newspaper covered the same event — cross-newspaper coverage MUST be kept! ALSO NEVER reject a full headline+photo story (e.g. Janwani Inter-Collegiate Athletics or Janwani Road Safety Rally) as a "duplicate" of a small column fragment — accept full stories!
 
 BOUNDING BOX RULES:
-- For `bbox_points`: tighten ONLY around THIS single CCSU story (headline + all belonging columns + photo). NEVER include unrelated neighbour stories or boxes. If wrapping around an unrelated box (L/U shape), return `parts_points`.
+- For `bbox_points`: tighten ONLY around THIS single CCSU story (headline + all belonging columns + photo). NEVER include unrelated neighbour stories/boxes, colored newspaper section masthead bars above the story (like yellow/orange "city sports", "my city", "सिटी लाइव" banners), separated bottom stubs/teasers ("खेल डायरी", "प्रदेश स्तरीय जूडो..."), or bottom printer CMYK color circle bars. If wrapping around an unrelated box (L/U shape), return `parts_points`.
 
 CANDIDATES:
 {chr(10).join(cand_lines)}
@@ -1080,7 +1080,7 @@ CLIPS:
 
 For EACH clip, inspect its FOUR EDGES CAREFULLY:
 1. "drop": Drop id ONLY if the ENTIRE clip has NO valid CCSU story (e.g. purely school award, purely general High Court ruling across UP universities "लॉ पाठ्यक्रम", purely ad/protest/UFM). CRITICAL: NEVER drop a valid CCSU story just because an unrelated neighbour story/column is beside it — USE "trim_pct" instead! NEVER drop for cross-newspaper similarity!
-2. "trim_pct": DO NOT trim if the top edge already starts cleanly with this story's own bold Hindi headline or white margin! Return tight [L_pct, T_pct, R_pct, B_pct] ONLY when you clearly see a DIFFERENT unrelated story/fragment on an edge — e.g. cut-off top/bottom text from ANOTHER story BEFORE this story's headline (separated by a thin horizontal line or smaller body font), a newspaper masthead/date header ("दैनिक जनवाणी..."), or a side neighbour column ("बास्केटबॉल समीर...", "शहर 30s"). NEVER chop off this story's own headline!
+2. "trim_pct": DO NOT trim if the top edge already starts cleanly with this story's own bold Hindi headline or white margin! Return tight [L_pct, T_pct, R_pct, B_pct] ONLY when you clearly see a DIFFERENT unrelated fragment or banner on an edge — e.g. a colored section banner ("city sports", "my city") above the headline, cut-off top/bottom text or stub from ANOTHER story ("खेल डायरी", separated by a thin horizontal rule or smaller body font), a newspaper masthead/date header ("दैनिक जनवाणी..."), printer CMYK color bars at bottom, or a side neighbour column ("बास्केटबॉल समीर...", "शहर 30s"). NEVER chop off this story's own headline!
 3. "missing_headline": ONLY list an id if its ORIGINAL clip already lacked a bold headline above its body text (starts directly with dateline "मेरठ।", "• जनवाणी संवाददाता", or body sentences with NO bold title)!
 
 Return JSON:
@@ -1419,7 +1419,7 @@ def _refine_accepted_crops_with_ocr(work_dir: Path, date_str: str, rebuild: bool
             for w in words
             if b[0] <= w["bbox"][0] <= b[2]
             and b[1] + 0.65 * box_h <= w["bbox"][1] <= b[3]
-            and re.search(r"असफलता|सीखना\s*जरूरी|टेंडर|निविदा|MANOHAR|RMLIMS|LOHIA", str(w.get("text") or ""), re.I)
+            and re.search(r"असफलता|सीखना\s*जरूरी|टेंडर|निविदा|खेल\s*डायरी|MANOHAR|RMLIMS|LOHIA", str(w.get("text") or ""), re.I)
         ]
         if neigh_b:
             cut_y = round(min(neigh_b) - 5.0, 1)
@@ -1427,6 +1427,53 @@ def _refine_accepted_crops_with_ocr(work_dir: Path, date_str: str, rebuild: bool
                 b[3] = cut_y
                 changed = True
                 print(f"[ocr_refine] clamped bottom neighbour {cid} B -> {cut_y}", flush=True)
+
+        # 2d. Deterministically trim saturated yellow/orange section banner bars ("city sports" / "my city") at top
+        #     and CMYK registration circle footers at bottom of rendered clip
+        sel_png = run_dir / "selected" / f"{cid}.png"
+        if not new_parts and sel_png.exists() and (b[3] - b[1]) >= 140.0:
+            try:
+                with Image.open(sel_png) as sim:
+                    sarr = np.asarray(sim.convert("RGB"))
+                sh_px, sw_px = sarr.shape[:2]
+                pt_per_px_y = (orig_b[3] - orig_b[1]) / max(1, sh_px)
+                # Top banner check: bright orange/yellow band (R>170, G>90, B<90) in upper 22% with clean white gap below
+                top_lim = min(sh_px, int(sh_px * 0.24))
+                if top_lim > 25:
+                    oy = (sarr[:top_lim, :, 0] > 165) & (sarr[:top_lim, :, 1] > 85) & (sarr[:top_lim, :, 2] < 95)
+                    oy_frac = oy.mean(axis=1)
+                    band_rows = np.where(oy_frac > 0.35)[0]
+                    if len(band_rows) >= 12:
+                        band_bot = int(band_rows.max())
+                        wgap = [y for y in range(band_bot + 1, min(sh_px - 40, band_bot + 26)) if sarr[y].min() >= 230]
+                        if wgap:
+                            top_ocr = " ".join(
+                                str(w.get("text") or "")
+                                for w in words
+                                if orig_b[0] <= w["bbox"][0] <= orig_b[2]
+                                and orig_b[1] <= w["bbox"][1] <= orig_b[1] + (wgap[-1] * pt_per_px_y)
+                            )
+                            if re.search(r"sports|city|सिटी|लाइव|डायरी", top_ocr, re.I) or oy_frac[band_rows].mean() > 0.50:
+                                cand_t = round(orig_b[1] + wgap[-1] * pt_per_px_y, 1)
+                                if orig_b[3] - cand_t >= 110.0 and cand_t > b[1]:
+                                    b[1] = cand_t
+                                    changed = True
+                                    print(f"[ocr_refine] stripped top colored banner {cid} T -> {cand_t}", flush=True)
+                # Bottom CMYK rainbow circle strip check (last 10% of clip after pure white row)
+                bot_start = max(int(sh_px * 0.86), 0)
+                chroma = sarr[bot_start:].max(axis=2).astype(int) - sarr[bot_start:].min(axis=2).astype(int)
+                c_rows = np.where((chroma > 70).mean(axis=1) > 0.08)[0]
+                if len(c_rows) >= 6:
+                    c_top = bot_start + int(c_rows.min())
+                    wgap_b = [y for y in range(max(bot_start - 30, c_top - 30), c_top) if sarr[y].min() >= 230]
+                    if wgap_b:
+                        cand_b = round(orig_b[1] + wgap_b[0] * pt_per_px_y, 1)
+                        if cand_b - b[1] >= 120.0 and cand_b < b[3]:
+                            b[3] = cand_b
+                            changed = True
+                            print(f"[ocr_refine] stripped bottom CMYK bar {cid} B -> {cand_b}", flush=True)
+            except Exception:
+                pass
 
         # 2c. Lock width of 2-col embedded-photo VC/RajBhavan stories so edgeguard/VERIFY never bleeds right into Col 3 ads
         if not new_parts and re.search(r"जन\s*भवन|जनभवन|राजभवन|योगाभ्यास", f"{hl} {d.get('note', '')}"):
@@ -1601,17 +1648,28 @@ def auto_reflow_tall_reading_order(work_dir: Path, date_str: str) -> None:
     rev_path = run_dir / "collage-review.json"
     rev = json.loads(rev_path.read_text(encoding="utf-8"))
     decs = json.loads((run_dir / "decisions.json").read_text(encoding="utf-8"))
+    pf_path = work_dir / "photo-force.json"
+    photo_ids = {
+        x for x in (json.loads(pf_path.read_text(encoding="utf-8")) if pf_path.exists() else [])
+        if not str(x).startswith("-") and not str(x).startswith("vc:")
+    }
     changed = False
 
     for cid, art in rev.get("articles", {}).items():
-        if decs.get(cid, {}).get("parts_layout") != "reading_order":
+        if art.get("headline_presentation"):
+            continue
+        is_ro = decs.get(cid, {}).get("parts_layout") == "reading_order"
+        is_tall_text = (cid not in photo_ids) and not decs.get(cid, {}).get("parts_points")
+        if not is_ro and not is_tall_text:
             continue
         sel_png = run_dir / "selected" / f"{cid}.png"
         if not sel_png.exists():
             continue
         im = Image.open(sel_png).convert("RGB")
         w, h = im.size
-        if h <= max(2400, w * 2.2):
+        if is_ro and h <= max(2200, w * 2.0):
+            continue
+        if (not is_ro) and h <= w * 1.45:
             continue
         arr = np.asarray(im.convert("L"))
         white = arr.min(axis=1) >= 220
@@ -1620,18 +1678,33 @@ def auto_reflow_tall_reading_order(work_dir: Path, date_str: str) -> None:
             if is_w and s is None:
                 s = y
             elif not is_w and s is not None:
-                if y - s >= 12:
+                if y - s >= (10 if is_ro else 6):
                     bands.append((s, y - 1, (s + y - 1) // 2))
                 s = None
-        top_gaps = [b for b in bands if 40 < b[2] < min(500, h // 4)]
+        top_gaps = [b for b in bands if 35 < b[2] < min(420, int(h * 0.24))]
         if not top_gaps:
             continue
         body_start_y = max(top_gaps, key=lambda b: b[1] - b[0])[2]
-        ncols = 2 if h < 4500 else (2 if w >= 900 else 3)
+        # Collect distinct headline line rectangles inside 0..body_start_y (so headline_card straightens them by shirorekha)
+        hl_lines = []
+        ls = None
+        for y in range(0, body_start_y - 2):
+            has_ink = bool(arr[y].min() < 205)
+            if has_ink and ls is None:
+                ls = y
+            elif not has_ink and ls is not None:
+                if y - ls >= 10:
+                    hl_lines.append([0, ls, w, y])
+                ls = None
+        if ls is not None and (body_start_y - 2 - ls) >= 10:
+            hl_lines.append([0, ls, w, body_start_y - 2])
+        if not hl_lines or (not is_ro and len(hl_lines) > 4):
+            continue
+        ncols = 2 if h < w * 2.8 else 3
         targets = [body_start_y + (h - body_start_y) * i / ncols for i in range(1, ncols)]
         splits = []
         for t in targets:
-            cand = min((b[2] for b in bands if body_start_y + 60 < b[2] < h - 60), key=lambda y: abs(y - t), default=None)
+            cand = min((b[2] for b in bands if body_start_y + 50 < b[2] < h - 50), key=lambda y: abs(y - t), default=None)
             if cand and cand not in splits:
                 splits.append(cand)
         splits.sort()
@@ -1639,12 +1712,12 @@ def auto_reflow_tall_reading_order(work_dir: Path, date_str: str) -> None:
             continue
         hp = {
             "reviewed": True,
-            "note": "Auto-reflowed reading_order stack into balanced columns.",
-            "lines_pixels": [[0, 0, w, body_start_y - 4]],
+            "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+            "lines_pixels": hl_lines,
             "body_start_y": body_start_y,
-            "scale": min(2.4, max(1.3, ncols * 0.95)),
+            "scale": min(2.0, max(1.05, len(hl_lines) * 0.65)) if len(hl_lines) > 1 else min(2.2, max(1.15, ncols * 0.85)),
             "body_split_ys": splits,
-            "spacing_pixels": 16,
+            "spacing_pixels": 12,
         }
         try:
             headline_card(im, hp)
@@ -1669,7 +1742,16 @@ def pack_render_and_final_gate(work_dir: Path, date_str: str) -> Path:
         sp_cmd = [PY_EXE, "layout/simplepack.py", str(run_dir), str(LAYOUT_CFG)]
         if pf_path.exists():
             sp_cmd += [str(pf_path), "7"]
-        sp_res = subprocess.run(sp_cmd, cwd=PIPELINE, env=dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8"), capture_output=True, text=True, encoding="utf-8", errors="replace")
+        sp_env = dict(
+            os.environ,
+            PYTHONUTF8="1",
+            PYTHONIOENCODING="utf-8",
+            PHOTO_ROWS="1",
+            UNIFORM="1",
+            EVEN_FIRST="1",
+            PHOTO_AREA_FIRST="1",
+        )
+        sp_res = subprocess.run(sp_cmd, cwd=PIPELINE, env=sp_env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         print((sp_res.stdout or sp_res.stderr).strip(), flush=True)
         if sp_res.returncode != 0:
             print(f"simplepack exited {sp_res.returncode}; falling back to built-in collage layout.", flush=True)

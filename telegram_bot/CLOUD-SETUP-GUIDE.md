@@ -39,14 +39,15 @@ GitHub Repo -> **Settings -> Secrets and variables -> Actions -> New repository 
 
 ---
 
-## Step 4: Phone se `/drop 5 8` chalane ke liye Free Cloudflare Worker (3 min)
+## Step 4: Phone se `/drop 5 8` + Exact `06:45 AM IST` Cron ke liye Free Cloudflare Worker (3 min)
 1. [dash.cloudflare.com](https://dash.cloudflare.com) par free account banao -> **Workers & Pages -> Create -> Hello World Worker** -> `worker.js` ([cloudflare-worker/worker.js](cloudflare-worker/worker.js)) ka code paste karke **Deploy** karo.
 2. Worker **Settings -> Variables and Secrets** mein ye 4 secrets add karo:
    - `TELEGRAM_BOT_TOKEN`
    - `ALLOWED_CHAT_ID` (aapka Telegram chat ID)
-   - `GH_REPO` (`<YOUR_USER>/ccsu-collage-cloud`)
+   - `GH_REPO` (`ishaannspl/MasterCCSU`)
    - `GH_TOKEN` (GitHub Fine-grained PAT: sirf is repo par `Actions: Read and write` permission)
-3. Browser mein ek baar ye URL open karke Telegram webhook set karo:
+3. Worker **Settings -> Trigger Events -> Cron Triggers** mein `15 1 * * *` add karo (`06:45 AM IST` = `01:15 UTC` — `wrangler.toml` mein bhi configured hai; GitHub Actions cron skip hone par bhi ye exact time par trigger bhejega).
+4. Browser mein ek baar ye URL open karke Telegram webhook set karo:
    ```text
    https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/setWebhook?url=https://<YOUR_WORKER>.workers.dev
    ```

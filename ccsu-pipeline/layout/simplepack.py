@@ -178,6 +178,29 @@ if not vcs and others and len(others) <= 3:
         for sub in combinations(cand_, n_):
             nm = 'photo row + ' + '+'.join(c['id'].split('-p')[0][:6] for c in sub) + '#' + str(len(MIXSUB))
             MIXSUB[nm] = list(sub); shapes.append((nm, row_frames(list(others) + list(sub), L, T, W)))
+if not vcs and len(others) >= 4:                        # owner 4 Dec: put 4+ photos across TOP 2 ROWS (optionally filling Row 2 with 0..2 wide text stories so photos stay big and readable!)
+    cand_f = [c for c in texts if c['aspect'] >= 0.85]
+    p2_max = float(os.environ.get('PHOTO2_BAND_MAX', '0.78'))
+    p2_list = []
+    for n1 in (2, 3):
+        if n1 >= len(others): continue
+        for r1p in combinations(others, n1):
+            r2p = [c for c in others if c not in r1p]
+            f1, h1 = row_frames(list(r1p), L, T, W)
+            if h1 < 0.24 * H or any(f[2] - f[0] - 2 * pad < 200 for _, f in f1): continue
+            for nf in (0, 1, 2):
+                if nf > len(cand_f): continue
+                for sub in combinations(cand_f, nf):
+                    f2, h2 = row_frames(r2p + list(sub), L, T + h1 + gap, W)
+                    bh = h1 + gap + h2
+                    if bh > p2_max * H or h2 < 0.20 * H: continue
+                    if any(f[2] - f[0] - 2 * pad < 200 for _, f in f2): continue
+                    p_area = sum((f[2] - f[0]) * (f[3] - f[1]) for c, f in f1 + f2 if c in others)
+                    p2_list.append((p_area, f1 + f2, bh, list(sub)))
+    p2_list.sort(key=lambda t: -t[0])
+    for i_, (_, fr_, bh, sub) in enumerate(p2_list[:16]):
+        nm = 'photo 2-row band #%d' % i_
+        MIXSUB[nm] = sub; shapes.append((nm, (fr_, bh)))
 if os.environ.get('TWO_GROUPS') == '1' and vcband and others:      # owner 28 Nov: startup stories in row 1, chess photos in row 2, each row filled with wide text stories
     cand2 = [c for c in texts if c['aspect'] >= 0.9]
     tg = []
@@ -198,22 +221,25 @@ if os.environ.get('TWO_GROUPS') == '1' and vcband and others:      # owner 28 No
     for i_, (area, fr_, bh, sub) in enumerate(tg[:int(os.environ.get('TG_KEEP', '10'))]):
         nm = 'two groups #%d' % i_
         MIXSUB[nm] = sub; shapes.append((nm, (fr_, bh)))
-def band_ok(sh):
+def band_ok(sh, nm=''):
     if not sh: return False
     bf, bh = sh
-    if bh > float(os.environ.get('BAND_MAX', '0.62')) * H: return False
+    bmax = float(os.environ.get('PHOTO2_BAND_MAX', '0.78')) if nm.startswith('photo 2-row') else float(os.environ.get('BAND_MAX', '0.62'))
+    if bh > bmax * H: return False
     if any(f[2] - f[0] - 2 * pad < 200 for c, f in bf): return False
     if vcs:                                              # VC photos must be clearly bigger than every other photo
         va = min((f[2] - f[0]) * (f[3] - f[1]) for c, f in bf if c in vcs)
         oa = max([(f[2] - f[0]) * (f[3] - f[1]) for c, f in bf if c in others] or [0])
         if va < VC_BIGGER * oa: return False
     return True
-shapes = [(n, s_) for n, s_ in shapes if band_ok(s_)]
+shapes = [(n, s_) for n, s_ in shapes if band_ok(s_, n)]
 PHOTO_IDS = {c['id'] for c in items if is_photo(c)}
 MAIN_ID = os.environ.get('MAIN_ID', '')                 # owner 30 Nov: ALL photo stories left-to-right in the top 2-3 rows, this one slightly the biggest, text stories below
 if os.environ.get('PHOTO_ROWS') == '1':
     ph_ = [c for c in items if is_photo(c)]
     main_ = [c for c in ph_ if MAIN_ID and MAIN_ID in c['id']]
+    if not main_ and ph_:
+        main_ = [max(ph_, key=lambda c: c['size'][0] * c['size'][1])]
     if main_ and len(ph_) >= 3:
         main_ = main_[0]; rest_ = [c for c in ph_ if c is not main_]; PR = 0
         for part in partitions(list(ph_)):
@@ -224,11 +250,11 @@ if os.environ.get('PHOTO_ROWS') == '1':
             for g in rows_:
                 ff, hh = row_frames(g, L, y_, W); fr_ += ff; y_ += hh + gap
             bh_ = y_ - gap - T
-            if bh_ > float(os.environ.get('BAND_MAX', '0.6')) * H or bh_ < 0.28 * H: continue
+            if bh_ > float(os.environ.get('BAND_MAX', '0.72')) * H or bh_ < 0.28 * H: continue
             if any(f[2] - f[0] - 2 * pad < 200 for c, f in fr_): continue
             ma = [(f[2] - f[0]) * (f[3] - f[1]) for c, f in fr_ if c is main_][0]
             oa = max((f[2] - f[0]) * (f[3] - f[1]) for c, f in fr_ if c is not main_)
-            if ma < float(os.environ.get('MAIN_FACTOR', '1.0')) * oa: continue
+            if ma < float(os.environ.get('MAIN_FACTOR', '0.95')) * oa: continue
             shapes.append(('photo rows #%d' % PR, (fr_, bh_))); PR += 1
         print('photo-row shapes:', PR)
 if not vcs and 1 <= len(others) <= 3:                    # few photos, no VC photo: each photo at the top of a column
@@ -308,7 +334,12 @@ def evaluate(frames):
     plan['vc_min_text'] = vcpx; plan['text_min'] = txpx; plan['min_body_text_pixels'] = round(allpx, 2)
     # fixed priority: pipeline-valid > VC readable > every text story readable > no gaps > most fill > biggest text
     vcarea = sum((f[2] - f[0]) * (f[3] - f[1]) for c, f in frames if (c in vcs or is_photo(c))) if VCFIRST else 0   # no VC photo today: the photo stories are the ones to make big
-    return plan, (bool(plan['valid']), vcpx >= VCMIN, txpx >= TEXTMIN, gap_lite, -round(plan['tx_spread'] * 4) / 4 if UNIFORM else 0, gap_ok, round(vcarea / 1e5), plan['min_body_text_pixels'] >= MINTEXT,
+    p_first = os.environ.get('PHOTO_AREA_FIRST', '0') == '1'
+    spread_pen = -round(plan['tx_spread'] * 4) / 4 if UNIFORM else 0
+    area_score = round(vcarea / 1e5)
+    tie_pair = (area_score, spread_pen) if p_first else (spread_pen, area_score)
+    return plan, (bool(plan['valid']), vcpx >= VCMIN, txpx >= TEXTMIN, gap_lite, gap_ok if p_first else spread_pen,
+                  tie_pair[0], tie_pair[1] if p_first else gap_ok, plan['min_body_text_pixels'] >= MINTEXT,
                   round(plan['image_fill_of_available_space'], 2), round(plan['min_body_text_pixels'], 1), round(vcpx, 1))
 
 

@@ -1,3 +1,7 @@
 name = "ccsu-collage-telegram-webhook"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+
+[triggers]
+# Exact 06:45 AM IST (01:15 UTC) daily trigger -> dispatches GitHub Actions reliably
+crons = ["15 1 * * *"]

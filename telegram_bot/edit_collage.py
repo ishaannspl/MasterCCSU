@@ -134,7 +134,16 @@ def rebuild_and_approve(work_dir: Path, date_str: str, preserved_hp: dict) -> No
     sp_args = [PY_EXE, "layout/simplepack.py", str(run_dir), str(LAYOUT_CFG)]
     if photo_force.exists():
         sp_args += [str(photo_force), "7"]
-    sp_res = subprocess.run(sp_args, cwd=PIPELINE, env=dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8"), capture_output=True, text=True, encoding="utf-8", errors="replace")
+    sp_env = dict(
+        os.environ,
+        PYTHONUTF8="1",
+        PYTHONIOENCODING="utf-8",
+        PHOTO_ROWS="1",
+        UNIFORM="1",
+        EVEN_FIRST="1",
+        PHOTO_AREA_FIRST="1",
+    )
+    sp_res = subprocess.run(sp_args, cwd=PIPELINE, env=sp_env, capture_output=True, text=True, encoding="utf-8", errors="replace")
     print((sp_res.stdout or sp_res.stderr).strip())
     if sp_res.returncode != 0:
         rev_path = run_dir / "collage-review.json"
