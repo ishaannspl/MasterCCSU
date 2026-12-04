@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "date": "2026-12-04",
+  "articles": [
+    {
+      "key": "janwani-p07-cov-ccsu-inter-college-athletics",
+      "publication": "janwani",
+      "section": "main",
+      "page": 7,
+      "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "मेरठ कॉलेज के एथलेटिक्स अखिल",
+      "verified_source_text": "चरण सिंह विवि की सत्र 2026-27 की अंतर महाविद्यालय महिला",
+      "bbox_points": [
+        761.0,
+        393.2,
+        946.0,
+        751.6
+      ]
+    }
+  ]
+}
