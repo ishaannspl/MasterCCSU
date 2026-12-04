@@ -3,29 +3,35 @@
     "decision": "accept",
     "source_sha256": "79511b5ada95fbd7369ad19583ef392802ef6b09124e266392b6f6e880018c35",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:32:24.720721+05:30",
+    "reviewed_at": "2026-12-04T14:25:51.661640+05:30",
     "bbox_points": [
-      0.9,
-      60.2,
-      543.4,
-      899.2
+      0.0,
+      54.9,
+      368.0,
+      302.0
     ],
     "parts_points": [
       [
-        0.9,
-        60.2,
-        543.4,
-        141.0
+        0.0,
+        54.9,
+        368.0,
+        109.8
       ],
       [
-        0.9,
-        143.0,
-        380.0,
-        899.2
+        0.0,
+        109.8,
+        160.0,
+        302.0
+      ],
+      [
+        160.0,
+        109.8,
+        368.0,
+        292.8
       ]
     ],
     "parts_layout": "reading_order",
-    "parts_width_points": 379.1,
+    "parts_width_points": 208.0,
     "headline": "पैदल चाल में अंकित कुमार रहे अव्वल",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
@@ -35,14 +41,14 @@
       "adverse_context": "none",
       "evidence": "चौधरी चरण सिंह विश्वविद्यालय की सत्र 2026-27 की अंतर महाविद्यालय महिला एवं पुरुष एथलेटिक्स प्रतियोगिता का आयोजन एनसीपीई नोएडा में किया जा रहा है।",
       "complete_article_checked": true,
-      "crop_binding": "d138960fb686683cc26cc7e9d446a40b77fb59373c66d4bafd9cf43cf5920d39"
+      "crop_binding": "a01ba0ccf72f8919ea00859df4edfab1c8f971060af6f095f64f9de15e08b9f0"
     }
   },
   "amarujala-my-city-p05-81af12fbf623": {
     "decision": "reject",
     "source_sha256": "79511b5ada95fbd7369ad19583ef392802ef6b09124e266392b6f6e880018c35",
-    "note": "Contained inside multi-column CCSU clip amarujala-my-city-p05-4b36669668ee",
-    "reviewed_at": "2026-12-04T13:30:33.280602+05:30",
+    "note": "This is a duplicate fragment of the story already accepted in amarujala-my-city-p05-4b36669668ee on the same page.",
+    "reviewed_at": "2026-12-04T14:21:51.010371+05:30",
     "bbox_points": [
       0.4000000059604645,
       104.4000015258789,
@@ -54,7 +60,7 @@
     "decision": "accept",
     "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:30.891230+05:30",
+    "reviewed_at": "2026-12-04T14:22:11.235251+05:30",
     "bbox_points": [
       2.4,
       52.6,
@@ -90,40 +96,30 @@
     }
   },
   "amarujala-my-city-p06-72b0d35f0bb8": {
-    "decision": "accept",
+    "decision": "reject",
     "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
-    "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:25.346341+05:30",
+    "note": "Final visual gate (duplicate): This is a duplicate snippet/fragment of the same story from the same newspaper edition.",
+    "reviewed_at": "2026-12-04T14:26:45.957754+05:30",
     "bbox_points": [
       332.0,
-      754.2,
-      445.1,
-      897.6
+      754.2000122070312,
+      445.1000061035156,
+      897.5999755859375
     ],
-    "headline": "उपस्थिति आपत्ति के लिए पर",
-    "selection_review": {
-      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
-      "sentiment": "positive",
-      "relevance": "direct_ccsu",
-      "category": "meaningful_event",
-      "adverse_context": "none",
-      "evidence": "CCSU is named in this second story of the same printed block (auto-split by verify).",
-      "complete_article_checked": true,
-      "crop_binding": "51ebb1664cafe857834946f3ca2b4fed4fd5820b36dfb982c0d0b4921d554492"
-    }
+    "headline": "उपस्थिति आपत्ति के लिए पर"
   },
   "amarujala-my-city-p06-bed28886aab0": {
     "decision": "accept",
     "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:32:16.271766+05:30",
+    "reviewed_at": "2026-12-04T14:26:05.648912+05:30",
     "bbox_points": [
-      317.0,
-      498.4,
-      576.0,
-      768.7
+      332.0,
+      558.2,
+      572.8,
+      748.7
     ],
-    "headline": "amarujala-my-city-p06-bed28886aab0",
+    "headline": "सुभारती में हुए कार्यक्रम में अतिथि। ae थिथि",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
       "sentiment": "positive",
@@ -132,18 +128,18 @@
       "adverse_context": "none",
       "evidence": "Direct CCSU coverage preserved ( सुभारती में हुए कार्यक्रम में अतिथि। ae थिथि जगाने के लिए सुभारती विश्वविद्यालय में शहीद स्मारक, का)",
       "complete_article_checked": true,
-      "crop_binding": "01048dc8332e637b39653a5cc362de69fd568bd2e3a1596faa04878b4b5f50d6"
+      "crop_binding": "4f14e34151eb00269c5b1deed189065b2f9f5874eb194e52d50eef865be21997"
     }
   },
   "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": {
     "decision": "accept",
     "source_sha256": "65aa0a4fe6c7da98315d376444d39ebcb8272da4d504d8f5a8486732a03fbeac",
-    "note": "Edge guard: right edge 416 sliced through 10 printed words -> 490",
-    "reviewed_at": "2026-12-04T13:30:29.926837+05:30",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-04T14:22:11.235560+05:30",
     "bbox_points": [
       329.0,
       390.4,
-      418.0,
+      490.0,
       465.6
     ],
     "headline": "सेमेस्टर परीक्षाओं के लिए बनाए 29 केंद्र",
@@ -155,14 +151,14 @@
       "adverse_context": "none",
       "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की दिसंबर में होने वाली विषम सेमेस्टर की परीक्षाओं के लिए जिले में 29 परीक्षा केंद्र बनाए गए हैं।",
       "complete_article_checked": true,
-      "crop_binding": "2e345aa6076a081dec17d4143dd141b561f34fceb369814acc5f609fd000332d"
+      "crop_binding": "118f37731b2fb181c1f137ee218fd27052bce7eb8562f04e808e12dcff146605"
     }
   },
   "amarujala-ghaziabad-my-city-p05-ddb6bb891076": {
     "decision": "reject",
     "source_sha256": "65aa0a4fe6c7da98315d376444d39ebcb8272da4d504d8f5a8486732a03fbeac",
     "note": "This is about the Super TET (Teacher Eligibility Test) conducted by the UP Education Service Selection Commission, not a CCSU-specific event or administration.",
-    "reviewed_at": "2026-12-04T13:30:17.049490+05:30",
+    "reviewed_at": "2026-12-04T14:21:51.010825+05:30",
     "bbox_points": [
       146.8000030517578,
       54.0,
@@ -174,7 +170,7 @@
     "decision": "reject",
     "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
     "note": "General political news regarding women's reservation bill; no direct connection to CCSU administration or activities.",
-    "reviewed_at": "2026-12-04T13:30:17.049516+05:30",
+    "reviewed_at": "2026-12-04T14:21:51.010869+05:30",
     "bbox_points": [
       31.200000762939453,
       64.19999694824219,
@@ -186,7 +182,7 @@
     "decision": "accept",
     "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:30.891390+05:30",
+    "reviewed_at": "2026-12-04T14:22:11.235668+05:30",
     "bbox_points": [
       259.2,
       931.8,
@@ -222,33 +218,23 @@
     }
   },
   "jagran-main-p21-0f652b9a3edf": {
-    "decision": "accept",
+    "decision": "reject",
     "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
-    "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:25.346496+05:30",
+    "note": "Final visual gate (duplicate): Both articles are from Jagran Main P21 covering the exact same story regarding attendance objection ",
+    "reviewed_at": "2026-12-04T14:26:45.957803+05:30",
     "bbox_points": [
-      348.1,
-      774.8,
+      348.1000061035156,
+      774.7999877929688,
       460.0,
       1030.0
     ],
-    "headline": "परीक्षा में उपस्थिति पर आपत्ति के लिए समय तय",
-    "selection_review": {
-      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
-      "sentiment": "positive",
-      "relevance": "direct_ccsu",
-      "category": "student_benefit",
-      "adverse_context": "none",
-      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने परीक्षाओं के दौरान उपस्थिति को लेकर होने वाले विवाद के समाधान के लिए नई पहल की है।",
-      "complete_article_checked": true,
-      "crop_binding": "a8066eb2d9def3103f5c4e44126459c75bda6a13fdab295013bfb7592d944d62"
-    }
+    "headline": "परीक्षा में उपस्थिति पर आपत्ति के लिए समय तय"
   },
   "jagran-main-p21-70dc40bbf7eb": {
     "decision": "accept",
     "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:17.475179+05:30",
+    "reviewed_at": "2026-12-04T14:21:51.632359+05:30",
     "bbox_points": [
       460.0,
       778.0,
@@ -271,7 +257,7 @@
     "decision": "accept",
     "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:25.346543+05:30",
+    "reviewed_at": "2026-12-04T14:22:03.332823+05:30",
     "bbox_points": [
       772.0,
       107.2,
@@ -294,7 +280,7 @@
     "decision": "accept",
     "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:17.475228+05:30",
+    "reviewed_at": "2026-12-04T14:21:51.632459+05:30",
     "bbox_points": [
       577.4,
       777.2,
@@ -314,61 +300,45 @@
     }
   },
   "jagran-main-p22-d036694b9079": {
-    "decision": "reject",
-    "source_sha256": "e7d86ad7bfdd95bf35973f6ec03291345292a80e920a706ca676417d03d90af0",
-    "note": "Contained inside multi-column CCSU clip jagran-main-p22-dd730d80e950",
-    "reviewed_at": "2026-12-04T13:30:33.280637+05:30",
-    "bbox_points": [
-      232.0,
-      11.199999809265137,
-      802.7999877929688,
-      767.5999755859375
-    ]
-  },
-  "jagran-main-p22-dd730d80e950": {
     "decision": "accept",
     "source_sha256": "e7d86ad7bfdd95bf35973f6ec03291345292a80e920a706ca676417d03d90af0",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:30.891517+05:30",
+    "reviewed_at": "2026-12-04T14:22:03.332917+05:30",
     "bbox_points": [
       226.0,
-      47.8,
-      915.4,
-      462.0
+      25.2,
+      800.8,
+      763.6
     ],
-    "parts_points": [
-      [
-        226.0,
-        47.8,
-        915.4,
-        115.6
-      ],
-      [
-        226.0,
-        117.6,
-        343.4,
-        462.0
-      ]
-    ],
-    "parts_layout": "reading_order",
-    "parts_width_points": 117.4,
-    "headline": "मेरठ कालेज के खिलाड़ियों का दबदबा कायम",
+    "headline": "एथलेटिक्स में 32 पदकों के साथ मेरठ कालेज शीर्ष पर",
     "selection_review": {
       "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
       "sentiment": "positive",
       "relevance": "direct_ccsu",
-      "category": "meaningful_event",
+      "category": "achievement",
       "adverse_context": "none",
-      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की एनसीपीई कालेज दादरी गौतमबुद्धनगर में चल रही अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता",
+      "evidence": "सीसीएसयू की अंतर महाविद्यालयीय प्रतियोगिता: दूसरे दिन भी दबदबा कायम, 9 स्वर्ण समेत 14 पदक जीते",
       "complete_article_checked": true,
-      "crop_binding": "fce428e02e24d3573ad9a54019fe141fd9a593c0dddf5952285f6f421932a619"
+      "crop_binding": "7b6ae123abc2f42cea8216945f1d816aaa7da46a5f24b039e19f0a34590ca28e"
     }
+  },
+  "jagran-main-p22-dd730d80e950": {
+    "decision": "reject",
+    "source_sha256": "e7d86ad7bfdd95bf35973f6ec03291345292a80e920a706ca676417d03d90af0",
+    "note": "Duplicate of jagran-main-p22-d036694b9079 on the same page; the other candidate captures the full story including the photo and headline.",
+    "reviewed_at": "2026-12-04T14:21:51.011528+05:30",
+    "bbox_points": [
+      232.0,
+      103.5999984741211,
+      340.79998779296875,
+      466.0
+    ]
   },
   "janwani-main-p07-48844696042b": {
     "decision": "reject",
     "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
     "note": "Contained inside multi-column CCSU clip janwani-main-p07-b795301778e2",
-    "reviewed_at": "2026-12-04T13:30:33.280657+05:30",
+    "reviewed_at": "2026-12-04T14:22:16.439865+05:30",
     "bbox_points": [
       271.20001220703125,
       955.2000122070312,
@@ -380,7 +350,7 @@
     "decision": "accept",
     "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:30.891572+05:30",
+    "reviewed_at": "2026-12-04T14:22:11.235776+05:30",
     "bbox_points": [
       676.1,
       986.2,
@@ -419,7 +389,7 @@
     "decision": "accept",
     "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
     "note": "Reviewed via batch review",
-    "reviewed_at": "2026-12-04T13:30:30.891625+05:30",
+    "reviewed_at": "2026-12-04T14:22:11.235888+05:30",
     "bbox_points": [
       13.6,
       791.0,

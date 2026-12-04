@@ -9,13 +9,13 @@
  "articles": {
   "amarujala-my-city-p05-4b36669668ee": {
    "source_sha256": "79511b5ada95fbd7369ad19583ef392802ef6b09124e266392b6f6e880018c35",
-   "image_sha256": "69d28ff55b0bbbbc7d84306ccfd384189b29678384f208a11982948ffa1782d2",
+   "image_sha256": "846e80ddbfdcf7357f84f6f6f0f54ea72b1b8701f96e8eb8a9bd562782212871",
    "image_size": [
-    1580,
-    3394
+    867,
+    1950
    ],
    "scores": {
-    "importance": 5,
+    "importance": 4,
     "positivity": 3,
     "urgency": 2,
     "prominence": 4
@@ -69,10 +69,10 @@
   },
   "amarujala-my-city-p06-bed28886aab0": {
    "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
-   "image_sha256": "35e4c54abc7c84bd23dd2e41078f742da1381618e5fae840e31c4a0af72ce1e2",
+   "image_sha256": "6166c044ca3a87be1b3b5f2a2360ff891559265c852beef921a17c5bb3af67f5",
    "image_size": [
-    1080,
-    1127
+    1004,
+    795
    ],
    "scores": {
     "importance": 4,
@@ -89,9 +89,9 @@
   },
   "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": {
    "source_sha256": "65aa0a4fe6c7da98315d376444d39ebcb8272da4d504d8f5a8486732a03fbeac",
-   "image_sha256": "1e14fd01e78f4a682c9addb9a8b19345745db93dbe02a557e20337b6463ff1e0",
+   "image_sha256": "f068f2ad09a697b2531a2c5c0644311759be1c8fa1c7933b98c3f040cab2764d",
    "image_size": [
-    372,
+    672,
     314
    ],
    "scores": {
@@ -105,26 +105,6 @@
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
    "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की दिसंबर में होने वाली विषम सेमेस्टर की परीक्षाओं के लिए जि Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  },
-  "hindustan-main-p08-b0af4f717704": {
-   "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
-   "image_sha256": "f8c726988feed6a07cd262e1501a116d9528d65f12530ee0958b382fdb825abd",
-   "image_size": [
-    488,
-    199
-   ],
-   "scores": {
-    "importance": 4,
-    "positivity": 3,
-    "urgency": 2,
-    "prominence": 3
-   },
-   "body_text_pixels": 32,
-   "branding_present": false,
-   "masthead_present": false,
-   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "दक्षिण अफ्रीका में दिसंबर से होने वाली राष्ट्रमंडल कुश्ती प्रतियोगिता में चौधरी चरण सिंह विश्वविद्या Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "jagran-main-p21-0f652b9a3edf": {
@@ -231,12 +211,32 @@
    "reason": "चौधरी चरण सिंह विश्वविद्यालय ने परिसर में गुरुवार को आयोजित होने वाली समस्त परीक्षाएं अग्रिम आदेशों  Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
-  "jagran-main-p22-dd730d80e950": {
+  "jagran-main-p22-d036694b9079": {
    "source_sha256": "e7d86ad7bfdd95bf35973f6ec03291345292a80e920a706ca676417d03d90af0",
-   "image_sha256": "28fad71a70746cb17dba4a7c56a5be552da57bb7819ed2fd5f491d5976c8fbb4",
+   "image_sha256": "8c0e4434a1d8341631c5a117b1a5aaf39b91f390d273a09da535ab829dcb0b02",
    "image_size": [
-    489,
-    1488
+    2396,
+    3077
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 4,
+    "urgency": 2,
+    "prominence": 5
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू की अंतर महाविद्यालयीय प्रतियोगिता: दूसरे दिन भी दबदबा कायम, 9 स्वर्ण समेत 14 पदक जीते Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p07-75368af7f515": {
+   "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
+   "image_sha256": "6d11ba2f7fa0ce6581fe422829ed046400a736915030703c2a2453dced6f4614",
+   "image_size": [
+    553,
+    740
    ],
    "scores": {
     "importance": 4,
@@ -245,10 +245,30 @@
     "prominence": 3
    },
    "body_text_pixels": 32,
-   "branding_present": false,
+   "branding_present": true,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय की एनसीपीई कालेज दादरी गौतमबुद्धनगर में चल रही अंतरमहाविद्यालयीय एथलेटि Evaluated and ranked for university impact.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के भौतिकी विभाग की ओर से गुरुवार को होमी भाभा व्याख्यान श्रृंखला के अंत Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p07-b795301778e2": {
+   "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
+   "image_sha256": "f6c00f7383614d12596733d062c0187341dc2ed5a5d8b7fc93ac8a79e0544dc6",
+   "image_size": [
+    540,
+    1270
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "इस शिविर में सीसीएस यूनिवर्सिटी से डॉ. अंजलि शर्मा, कार्यक्रम अधिकारी, राष्ट्रीय सेवा योजना, राजकीय  Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   }
  },
@@ -257,82 +277,75 @@
   "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (one row).",
   "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
   "article_cards": {
-   "amarujala-my-city-p05-4b36669668ee": "69d28ff55b0bbbbc7d84306ccfd384189b29678384f208a11982948ffa1782d2",
+   "amarujala-my-city-p05-4b36669668ee": "846e80ddbfdcf7357f84f6f6f0f54ea72b1b8701f96e8eb8a9bd562782212871",
    "amarujala-my-city-p06-40e2735fe29b": "c6ec576e64f155df60fccbc744db8ad5e2d114e669e4a8f4b4503a9843f3f4bf",
-   "amarujala-my-city-p06-72b0d35f0bb8": "18f00415290ea1694a28f02ba1005ff95b42acb0f8d6e3874f7d4d9386b77d7d",
-   "amarujala-my-city-p06-bed28886aab0": "35e4c54abc7c84bd23dd2e41078f742da1381618e5fae840e31c4a0af72ce1e2",
-   "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": "1e14fd01e78f4a682c9addb9a8b19345745db93dbe02a557e20337b6463ff1e0",
-   "hindustan-main-p08-b0af4f717704": "f8c726988feed6a07cd262e1501a116d9528d65f12530ee0958b382fdb825abd",
-   "jagran-main-p21-0f652b9a3edf": "69291e1811feb8bf09f1c4f89a9e5ed6ea64445bdd9424cf9500770696bea6f4",
+   "amarujala-my-city-p06-bed28886aab0": "6166c044ca3a87be1b3b5f2a2360ff891559265c852beef921a17c5bb3af67f5",
+   "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": "f068f2ad09a697b2531a2c5c0644311759be1c8fa1c7933b98c3f040cab2764d",
    "jagran-main-p21-70dc40bbf7eb": "b7879f6fd0351eabc7b9f99e9bc186e4906a4b003790949bb5a8dd1988930dc1",
    "jagran-main-p21-df5edba76585": "1407b344066e4b84a57dd5069c5dce0924ca21ef0bb4ebc064f328d66e7e7b6e",
    "jagran-main-p21-e5844b4888ee": "d4ba0de16b8e116ecf86b4a6d789b9aff00fc2b0b5a3a2f81351a3a9d212a559",
-   "jagran-main-p22-dd730d80e950": "28fad71a70746cb17dba4a7c56a5be552da57bb7819ed2fd5f491d5976c8fbb4"
+   "jagran-main-p22-d036694b9079": "8c0e4434a1d8341631c5a117b1a5aaf39b91f390d273a09da535ab829dcb0b02",
+   "janwani-main-p07-75368af7f515": "6d11ba2f7fa0ce6581fe422829ed046400a736915030703c2a2453dced6f4614",
+   "janwani-main-p07-b795301778e2": "f6c00f7383614d12596733d062c0187341dc2ed5a5d8b7fc93ac8a79e0544dc6"
   },
   "frames": {
-   "amarujala-my-city-p05-4b36669668ee": [
+   "jagran-main-p22-d036694b9079": [
     60,
     980,
-    672,
-    2377
+    751,
+    1938
+   ],
+   "amarujala-my-city-p05-4b36669668ee": [
+    756,
+    980,
+    1152,
+    1938
    ],
    "jagran-main-p21-df5edba76585": [
-    677,
+    1157,
     980,
-    986,
-    2377
+    1366,
+    1938
    ],
    "amarujala-my-city-p06-bed28886aab0": [
-    991,
+    1371,
     980,
-    2247,
-    2377
+    2489,
+    1938
    ],
-   "jagran-main-p22-dd730d80e950": [
-    2252,
+   "janwani-main-p07-b795301778e2": [
+    2494,
     980,
-    2685,
-    2377
+    2873,
+    1938
    ],
    "jagran-main-p21-70dc40bbf7eb": [
-    2690,
+    2878,
     980,
     3272,
-    2377
-   ],
-   "jagran-main-p21-0f652b9a3edf": [
-    60,
-    2382,
-    1511,
-    3390
-   ],
-   "amarujala-my-city-p06-72b0d35f0bb8": [
-    1516,
-    2382,
-    2266,
-    3390
+    1938
    ],
    "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": [
-    2271,
-    2382,
-    2965,
-    3032
-   ],
-   "hindustan-main-p08-b0af4f717704": [
-    2271,
-    3037,
-    2965,
+    60,
+    1943,
+    2979,
     3390
    ],
-   "jagran-main-p21-e5844b4888ee": [
-    2970,
-    2382,
+   "janwani-main-p07-75368af7f515": [
+    2984,
+    1943,
     3272,
-    2808
+    2401
+   ],
+   "jagran-main-p21-e5844b4888ee": [
+    2984,
+    2406,
+    3272,
+    2823
    ],
    "amarujala-my-city-p06-40e2735fe29b": [
-    2970,
-    2813,
+    2984,
+    2828,
     3272,
     3390
    ]
