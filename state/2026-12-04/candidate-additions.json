@@ -3,20 +3,37 @@
   "date": "2026-12-04",
   "articles": [
     {
-      "key": "janwani-p07-cov-ccsu-inter-college-athletics",
-      "publication": "janwani",
+      "key": "hindustan-p08-pg-campus",
+      "publication": "hindustan",
       "section": "main",
-      "page": 7,
-      "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
+      "page": 8,
+      "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
       "complete_source_page_reviewed": true,
-      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
-      "headline": "मेरठ कॉलेज के एथलेटिक्स अखिल",
-      "verified_source_text": "चरण सिंह विवि की सत्र 2026-27 की अंतर महाविद्यालय महिला",
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "शोभित विवि का दीक्षांत समारोह कल",
+      "verified_source_text": "शोभित विश्वविद्यालय का 18वां दीक्षांत समारोह",
       "bbox_points": [
-        761.0,
-        393.2,
-        946.0,
-        751.6
+        723.1,
+        91.7,
+        967.3,
+        366.8
+      ]
+    },
+    {
+      "key": "hindustan-p08-pg-sports",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 8,
+      "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "पोस्ट हार्वेस्ट टेक्नोलॉजी कॉलेज बना चैंपियन",
+      "verified_source_text": "सरदार वल्लभ भाई पटेल कृषि एवं प्रौद्योगिक विश्वविद्यालय",
+      "bbox_points": [
+        723.1,
+        1130.9,
+        967.3,
+        1497.6
       ]
     }
   ]

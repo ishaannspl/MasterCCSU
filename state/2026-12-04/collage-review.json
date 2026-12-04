@@ -9,10 +9,10 @@
  "articles": {
   "amarujala-my-city-p05-4b36669668ee": {
    "source_sha256": "79511b5ada95fbd7369ad19583ef392802ef6b09124e266392b6f6e880018c35",
-   "image_sha256": "065dac5a9b67e2966797d8f52e2151607ae0e76340ea8216109d34fc15fa9d0f",
+   "image_sha256": "4b5c7a0620149cf53d50f66e8115acec37f10619dbab47f6a3761ce7b73b3ab9",
    "image_size": [
-    1384,
-    1009
+    1334,
+    1085
    ],
    "scores": {
     "importance": 4,
@@ -49,30 +49,10 @@
   },
   "amarujala-my-city-p06-72b0d35f0bb8": {
    "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
-   "image_sha256": "cc14d158a6e620ef4e5ccfc21afdab9aa3923498f56ffd36bb211f272cb3f3c8",
+   "image_sha256": "18f00415290ea1694a28f02ba1005ff95b42acb0f8d6e3874f7d4d9386b77d7d",
    "image_size": [
-    1121,
-    1102
-   ],
-   "scores": {
-    "importance": 4,
-    "positivity": 0,
-    "urgency": 4,
-    "prominence": 2
-   },
-   "body_text_pixels": 32,
-   "branding_present": false,
-   "masthead_present": false,
-   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की परीक्षा समिति ने उपस्थिति नियम बनाने के लिए तीन सदस्यीय स Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  },
-  "amarujala-my-city-p06-bed28886aab0": {
-   "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
-   "image_sha256": "c467a2d237d60ba452ea6b63e3499cb780a70c2376f4c22a3f6301f0b7387133",
-   "image_size": [
-    489,
-    537
+    472,
+    598
    ],
    "scores": {
     "importance": 4,
@@ -85,6 +65,26 @@
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
    "reason": "CCSU is named in this second story of the same printed block (auto-split by verify). Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-my-city-p06-bed28886aab0": {
+   "source_sha256": "0744666c0e9aa627395df62835669769512bb42678000368d01f8a008ed89f19",
+   "image_sha256": "76d202f4c8f0e6349920595f4366de33dc8f5c21a9fdbda743723f2fcb92350f",
+   "image_size": [
+    472,
+    415
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "Direct CCSU coverage preserved ( सुभारती में हुए कार्यक्रम में अतिथि। ae थिथि जगाने के लिए सुभारती व Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": {
@@ -107,32 +107,12 @@
    "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की दिसंबर में होने वाली विषम सेमेस्टर की परीक्षाओं के लिए जि Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
-  "hindustan-main-p08-b0af4f717704": {
-   "source_sha256": "68e73d0082c21e8801f16301a575059907d7fe0f1c14a1e489ed4efce5745f0e",
-   "image_sha256": "f8c726988feed6a07cd262e1501a116d9528d65f12530ee0958b382fdb825abd",
-   "image_size": [
-    488,
-    199
-   ],
-   "scores": {
-    "importance": 4,
-    "positivity": 3,
-    "urgency": 2,
-    "prominence": 3
-   },
-   "body_text_pixels": 32,
-   "branding_present": false,
-   "masthead_present": false,
-   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "दक्षिण अफ्रीका में दिसंबर से होने वाली राष्ट्रमंडल पुरुष एवं महिला कुश्ती प्रतियोगिता में चौधरी चरण  Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  },
   "jagran-main-p21-0f652b9a3edf": {
    "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
-   "image_sha256": "37da1d8284b24b189e173b15340e47c704360ecf0e96c31bb28fe6cf3ed4a26f",
+   "image_sha256": "a63391e5e13c0ea4ddcfa8b5c1c324ffeefe83c5d829e5ec67551645b318a1c0",
    "image_size": [
-    613,
-    1238
+    467,
+    958
    ],
    "scores": {
     "importance": 4,
@@ -145,14 +125,50 @@
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
    "reason": "चौधरी चरण सिंह विश्वविद्यालय ने परीक्षाओं के दौरान उपस्थिति को लेकर होने वाले विवाद के समाधान के लिए Evaluated and ranked for university impact.",
-   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      467,
+      27
+     ],
+     [
+      0,
+      36,
+      467,
+      75
+     ],
+     [
+      0,
+      81,
+      467,
+      121
+     ],
+     [
+      0,
+      129,
+      467,
+      165
+     ]
+    ],
+    "body_start_y": 169,
+    "scale": 2.0,
+    "body_split_ys": [
+     543
+    ],
+    "spacing_pixels": 12
+   }
   },
-  "jagran-main-p21-e5844b4888ee": {
+  "jagran-main-p21-70dc40bbf7eb": {
    "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
-   "image_sha256": "3ec490ebd4d05e2bf17bfe05bd3b27b8f079d4e4fa34c68960159bf1729c4d60",
+   "image_sha256": "4b89dc8c5859faf01b5b5f1ebb9bd340e2be8e7a78dc1354e10ac1715e550094",
    "image_size": [
-    452,
-    485
+    483,
+    984
    ],
    "scores": {
     "importance": 4,
@@ -164,7 +180,47 @@
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी सिंह विश्वविद्यालय ने चरण परिसर में को आयोजित होने गुरुवार वाली परीक्षाएं अग्रिम आदेशों समस्त  Evaluated and ranked for university impact.",
+   "reason": "सीसीएसयू के उत्तरपुस्तिका अनुभाग की ओर से गत दो दिसंबर को आख्या जारी कर दी गई है। इस बारे में जानकार Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p21-df5edba76585": {
+   "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
+   "image_sha256": "42790f7eb8e3ee9bc93bbdf6c3d3894e7473d6e72de713b95232c658eb608d2f",
+   "image_size": [
+    614,
+    2374
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के भौतिकी विभाग की ओर से गुरुवार को होमी भाभा व्याख्यान श्रृंखला के तहत Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p21-e5844b4888ee": {
+   "source_sha256": "ee461a64c659e35922f83e315b66518480467c11e0ecbc7080097590f28badaf",
+   "image_sha256": "d4ba0de16b8e116ecf86b4a6d789b9aff00fc2b0b5a3a2f81351a3a9d212a559",
+   "image_size": [
+    452,
+    539
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने परिसर में गुरुवार को आयोजित होने वाली समस्त परीक्षाएं अग्रिम आदेशों  Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   },
   "jagran-main-p22-d036694b9079": {
@@ -184,73 +240,48 @@
    "branding_present": false,
    "masthead_present": false,
    "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
-   "reason": "चौधरी चरण सिंह विश्वविद्यालय की अंतर महाविद्यालयीय प्रतियोगिता... मेरठ कालेज शीर्ष Evaluated and ranked for university impact.",
+   "reason": "सीसीएसयू की अंतर महाविद्यालयीय प्रतियोगिता: दूसरे दिन भी दबदबा कायम, 9 स्वर्ण समेत 14 पदक जीते Evaluated and ranked for university impact.",
    "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
-  }
- },
- "layout_presentation": {
-  "reviewed": true,
-  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (one row).",
-  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
-  "article_cards": {
-   "amarujala-my-city-p05-4b36669668ee": "065dac5a9b67e2966797d8f52e2151607ae0e76340ea8216109d34fc15fa9d0f",
-   "amarujala-my-city-p06-40e2735fe29b": "c6ec576e64f155df60fccbc744db8ad5e2d114e669e4a8f4b4503a9843f3f4bf",
-   "amarujala-my-city-p06-72b0d35f0bb8": "cc14d158a6e620ef4e5ccfc21afdab9aa3923498f56ffd36bb211f272cb3f3c8",
-   "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": "1e14fd01e78f4a682c9addb9a8b19345745db93dbe02a557e20337b6463ff1e0",
-   "hindustan-main-p08-b0af4f717704": "f8c726988feed6a07cd262e1501a116d9528d65f12530ee0958b382fdb825abd",
-   "jagran-main-p21-0f652b9a3edf": "37da1d8284b24b189e173b15340e47c704360ecf0e96c31bb28fe6cf3ed4a26f",
-   "jagran-main-p21-e5844b4888ee": "3ec490ebd4d05e2bf17bfe05bd3b27b8f079d4e4fa34c68960159bf1729c4d60",
-   "jagran-main-p22-d036694b9079": "12ba6745150c5d82585a28fa23963c05c164f8a3ee81514f5a4e5833f5790d32"
   },
-  "frames": {
-   "amarujala-my-city-p05-4b36669668ee": [
-    60,
-    980,
-    1211,
-    1910
+  "janwani-main-p07-75368af7f515": {
+   "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
+   "image_sha256": "6d11ba2f7fa0ce6581fe422829ed046400a736915030703c2a2453dced6f4614",
+   "image_size": [
+    553,
+    740
    ],
-   "jagran-main-p22-d036694b9079": [
-    1216,
-    980,
-    1990,
-    1910
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के भौतिकी विभाग की ओर से गुरुवार को होमी भाभा व्याख्यान श्रृंखला के अंत Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p07-b795301778e2": {
+   "source_sha256": "2d694671a021528e978f020449bf55cdb7cacca0429536ac248617be48de7953",
+   "image_sha256": "f6c00f7383614d12596733d062c0187341dc2ed5a5d8b7fc93ac8a79e0544dc6",
+   "image_size": [
+    540,
+    1270
    ],
-   "amarujala-my-city-p06-72b0d35f0bb8": [
-    1995,
-    980,
-    2849,
-    1910
-   ],
-   "jagran-main-p21-0f652b9a3edf": [
-    2854,
-    980,
-    3272,
-    1910
-   ],
-   "jagran-main-p21-e5844b4888ee": [
-    60,
-    1915,
-    1372,
-    3390
-   ],
-   "amarujala-ghaziabad-my-city-p05-8cb7d82a89e7": [
-    1377,
-    1915,
-    2438,
-    2880
-   ],
-   "hindustan-main-p08-b0af4f717704": [
-    1377,
-    2885,
-    2438,
-    3390
-   ],
-   "amarujala-my-city-p06-40e2735fe29b": [
-    2443,
-    1915,
-    3272,
-    3390
-   ]
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "इस शिविर में सीसीएस यूनिवर्सिटी से डॉ. अंजलि शर्मा, कार्यक्रम अधिकारी, राष्ट्रीय सेवा योजना, राजकीय  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
   }
  }
 }
