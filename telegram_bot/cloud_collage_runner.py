@@ -175,34 +175,89 @@ def _extract_json_payload(raw_txt: str) -> dict | list:
         raise
 
 
-def _ordered_targets() -> list[tuple[str, str, str]]:
-    """Build ordered (provider_tag, model, secret_or_marker) chain:
-    1) Gemini 3 Flash across all configured Gemini API keys (minimal thinking)
-    2) OpenRouter strong :free Vision models (when OPENROUTER_API_KEY set)
-    3) Gemini Flash-Lite fallback across configured Gemini keys
+def _openai_compat_vision_json(
+    url: str,
+    api_key: str,
+    model: str,
+    prompt: str,
+    b64_imgs: list[str],
+    temperature: float,
+    timeout: int,
+    extra_headers: dict[str, str] | None = None,
+    use_json_format: bool = False,
+    reasoning_tokens: int | None = None,
+) -> dict | list:
+    content: list[dict] = [{"type": "text", "text": prompt}]
+    for b64 in b64_imgs:
+        content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
+    payload: dict = {
+        "model": model,
+        "messages": [{"role": "user", "content": content}],
+        "temperature": temperature,
+        "max_tokens": 3072,
+    }
+    if use_json_format:
+        payload["response_format"] = {"type": "json_object"}
+    if reasoning_tokens:
+        payload["reasoning"] = {"max_tokens": reasoning_tokens}
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}
+    if extra_headers:
+        headers.update(extra_headers)
+    req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    ch = (data.get("choices") or [{}])[0]
+    txt = (ch.get("message") or {}).get("content") or ""
+    if not txt.strip():
+        raise ValueError(f"Empty content (finish={ch.get('finish_reason')})")
+    return _extract_json_payload(txt)
+
+
+def _ordered_targets(n_imgs: int = 1) -> list[tuple[str, str, str]]:
+    """Build ordered (provider_tag, model, secret) chain:
+    1) Gemini 3 Flash + Gemini 2.5 Flash across all configured Gemini keys
+    2) Groq Llama 4 Maverick / Scout Vision (when GROQ_API_KEY set and <=5 images)
+    3) OpenRouter auto/free Vision models (when OPENROUTER_API_KEY set)
+    4) Gemini Flash-Lite fallback across configured Gemini keys
     """
     now = time.time()
     g_keys = gemini_api_keys()
+    gr_key = groq_api_key()
     or_key = openrouter_api_key()
 
     targets: list[tuple[str, str, str]] = []
     if g_keys:
         cfg = GA.load_config()
         raw_g = GA.candidate_models(g_keys[0], cfg)
-        for ki, k in enumerate(g_keys, 1):
-            targets.append((f"gemini-k{ki}", "gemini-3-flash-preview", k))
+        primary_flash = ["gemini-3-flash-preview", "gemini-2.5-flash"]
+        for m in raw_g:
+            if "flash" in m and "lite" not in m and not m.startswith("gemini-2.0") and m not in primary_flash:
+                primary_flash.append(m)
+        for m in primary_flash[:4]:
+            for ki, k in enumerate(g_keys, 1):
+                targets.append((f"gemini-k{ki}", m, k))
         lite_flash = [m for m in raw_g if "lite" in m and not m.startswith("gemini-2.0")]
-        if "gemini-3.1-flash-lite-preview" not in lite_flash:
-            lite_flash.insert(0, "gemini-3.1-flash-lite-preview")
+        for lm in ("gemini-2.5-flash-lite", "gemini-3.1-flash-lite-preview"):
+            if lm not in lite_flash:
+                lite_flash.append(lm)
     else:
         lite_flash = []
 
+    # Groq Llama 4 early-fusion Vision supports up to 5 images per request cleanly on free tier
+    if gr_key and n_imgs <= 5:
+        for gm in (
+            "meta-llama/llama-4-maverick-17b-128e-instruct",
+            "meta-llama/llama-4-scout-17b-16e-instruct",
+        ):
+            targets.append(("groq", gm, gr_key))
+
     if or_key:
         for m in (
-            "nvidia/nemotron-3.5-super-vl:free",
-            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+            "openrouter/free",
             "google/gemma-4-31b-it:free",
             "google/gemma-4-26b-a4b-it:free",
+            "nvidia/nemotron-3.5-super-vl:free",
+            "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
         ):
             targets.append(("openrouter", m, or_key))
 
@@ -224,7 +279,7 @@ def _ordered_targets() -> list[tuple[str, str, str]]:
 
 
 def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float = 0.0) -> dict | list:
-    """Call Vision LLM with Gemini 3 Multi-Key -> OpenRouter strong :free VL -> Flash-Lite fallback."""
+    """Call Vision LLM with Multi-Key Gemini Flash -> Groq Llama-4 Vision -> OpenRouter -> Flash-Lite."""
     global _GOOD_MODEL
     b64_imgs: list[str] = []
     for im in images:
@@ -236,7 +291,7 @@ def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float 
 
     last_err = None
     for round_i in range(2):
-        for provider, model, api_key in _ordered_targets():
+        for provider, model, api_key in _ordered_targets(len(b64_imgs)):
             key_tag = f"{provider}:{model}"
             is_gemini = provider.startswith("gemini")
             if is_gemini:
@@ -263,36 +318,34 @@ def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float 
                         data = json.loads(resp.read().decode("utf-8"))
                     cand = (data.get("candidates") or [{}])[0]
                     txt = "".join(p.get("text", "") for p in (cand.get("content") or {}).get("parts", []) if not p.get("thought"))
-                else:
-                    content: list[dict] = [{"type": "text", "text": prompt}]
-                    for b64 in b64_imgs:
-                        content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
-                    body = json.dumps({
-                        "model": model,
-                        "messages": [{"role": "user", "content": content}],
-                        "temperature": temperature,
-                        "max_tokens": 3072,
-                        "reasoning": {"max_tokens": 650},
-                    }).encode("utf-8")
-                    _LAST_CALL_TS["openrouter"] = time.time()
-                    req = urllib.request.Request(
-                        "https://openrouter.ai/api/v1/chat/completions",
-                        data=body,
-                        headers={
-                            "Authorization": f"Bearer {api_key}",
-                            "Content-Type": "application/json",
-                            "HTTP-Referer": "https://github.com/ishaannspl/MasterCCSU",
-                        },
+                    parsed = _extract_json_payload(txt)
+                elif provider == "groq":
+                    _LAST_CALL_TS["groq"] = time.time()
+                    parsed = _openai_compat_vision_json(
+                        "https://api.groq.com/openai/v1/chat/completions",
+                        api_key,
+                        model,
+                        prompt,
+                        b64_imgs,
+                        temperature,
+                        timeout=30,
+                        use_json_format=True,
                     )
-                    with urllib.request.urlopen(req, timeout=34) as resp:
-                        data = json.loads(resp.read().decode("utf-8"))
-                    ch = (data.get("choices") or [{}])[0]
-                    txt = (ch.get("message") or {}).get("content") or ""
-                    if not txt.strip():
-                        raise ValueError(f"Empty content (finish={ch.get('finish_reason')})")
+                else:
+                    _LAST_CALL_TS["openrouter"] = time.time()
+                    parsed = _openai_compat_vision_json(
+                        "https://openrouter.ai/api/v1/chat/completions",
+                        api_key,
+                        model,
+                        prompt,
+                        b64_imgs,
+                        temperature,
+                        timeout=34,
+                        extra_headers={"HTTP-Referer": "https://github.com/ishaannspl/MasterCCSU"},
+                        reasoning_tokens=650 if ("nemotron" in model or "reasoning" in model) else None,
+                    )
 
-                parsed = _extract_json_payload(txt)
-                if "lite" not in model:
+                if "lite" not in model and provider != "openrouter":
                     _GOOD_MODEL = key_tag
                 print(f"[vision] ok {key_tag} elapsed={time.time()-t0:.1f}s imgs={len(images)}", flush=True)
                 return parsed
@@ -300,23 +353,23 @@ def call_gemini_json(prompt: str, images: list[Image.Image], temperature: float 
                 err_txt = exc.read().decode("utf-8", errors="replace")
                 last_err = f"{key_tag} HTTP {exc.code}: {err_txt[:140]}"
                 print(f"[vision] fail {key_tag} HTTP {exc.code} in {time.time()-t0:.1f}s", flush=True)
-                if exc.code in (400, 404):
+                if exc.code in (400, 404, 410):
                     cooldown = 3600
-                elif provider == "openrouter" and exc.code == 429:
+                elif provider in ("openrouter", "groq") and exc.code == 429:
                     cooldown = 30
                 elif exc.code == 429 and "lite" not in model:
-                    cooldown = 180
+                    cooldown = 65
                 elif exc.code == 503 and "lite" not in model:
-                    cooldown = 25
+                    cooldown = 15
                 else:
-                    cooldown = 300
+                    cooldown = 180
                 _SKIP_MODELS[key_tag] = time.time() + cooldown
                 if _GOOD_MODEL == key_tag:
                     _GOOD_MODEL = None
             except Exception as exc:
                 last_err = f"{key_tag} {type(exc).__name__}: {exc}"
                 print(f"[vision] err {key_tag} {type(exc).__name__} in {time.time()-t0:.1f}s", flush=True)
-                _SKIP_MODELS[key_tag] = time.time() + (25 if (provider == "openrouter" or "lite" not in model) else 180)
+                _SKIP_MODELS[key_tag] = time.time() + (25 if (provider in ("openrouter", "groq") or "lite" not in model) else 120)
                 if _GOOD_MODEL == key_tag:
                     _GOOD_MODEL = None
         if round_i == 0:
@@ -763,16 +816,26 @@ Return JSON keyed by full candidate id:
                 raw_txt = f"{c.get('headline') or ''} {c.get('_box_ocr') or c.get('crop_text') or ''}"
                 if "duplicate" in note_s.lower() and not c.get("_is_container") and CCSU_TOKENS.search(raw_txt) and not NEG_WORDS.search(raw_txt):
                     same_pg_bigger = any(
-                        decisions.get(x["id"], {}).get("decision") == "accept"
+                        (decisions.get(x["id"], {}).get("decision") == "accept" or x["id"] != cid)
                         and (x["publication"], x["section"], int(x["page"])) == (c["publication"], c["section"], int(c["page"]))
-                        and _box_overlap(b_cur, x["bbox_points"]) >= 0.70
-                        and ((x["bbox_points"][2] - x["bbox_points"][0]) * (x["bbox_points"][3] - x["bbox_points"][1])) > box_area
+                        and _box_overlap(b_cur, x["bbox_points"]) >= 0.55
+                        and (
+                            ((x["bbox_points"][2] - x["bbox_points"][0]) * (x["bbox_points"][3] - x["bbox_points"][1])) > box_area
+                            or (not str(c.get("headline") or "").strip() and bool(str(x.get("headline") or "").strip()))
+                        )
                         for x in batch
                     )
                     if not same_pg_bigger:
+                        ocr_hl = ""
+                        if not str(spec.get("headline") or "").strip() and not str(c.get("headline") or "").strip():
+                            pwords = AT.ocr_words(date_str, c["publication"], c["section"], int(c["page"])) or []
+                            tlines = AT.text_lines(pwords, b_cur) if pwords else []
+                            if tlines:
+                                ocr_hl = tlines[0][4][:85].strip()
+                        hl_safe = str(spec.get("headline") or c.get("headline") or ocr_hl or "सीसीएसयू समाचार").strip()
                         decisions[cid] = {
                             "decision": "accept",
-                            "headline": str(spec.get("headline") or c.get("headline") or cid).strip(),
+                            "headline": hl_safe,
                             "sentiment": "positive",
                             "category": "meaningful_event",
                             "evidence": str(spec.get("evidence") or f"Direct CCSU coverage preserved ({raw_txt[:100]})").strip(),
@@ -866,8 +929,8 @@ def audit_rejected_candidates(work_dir: Path, date_str: str, decisions: dict) ->
                 return False
 
     changed = False
-    for b_start in range(0, len(rejected), 6):
-        batch = rejected[b_start:b_start + 6]
+    for b_start in range(0, len(rejected), 5):
+        batch = rejected[b_start:b_start + 5]
         lines = []
         imgs = []
         for idx, (cid, c, d) in enumerate(batch, 1):
@@ -1186,8 +1249,8 @@ Return JSON:
             if pdf_p.exists():
                 with pymupdf.open(pdf_p) as doc:
                     pw0, ph0 = doc[0].rect.width, doc[0].rect.height
-                if ((b[2] - b[0]) * (b[3] - b[1])) > 0.30 * max(1.0, pw0 * ph0):
-                    fix_ids.append((cid, "Clip covers >30% of page — tighten around ONLY this CCSU story"))
+                if ((b[2] - b[0]) * (b[3] - b[1])) > 0.45 * max(1.0, pw0 * ph0):
+                    fix_ids.append((cid, "Clip covers >45% of page — tighten around ONLY this CCSU story"))
                     continue
         words = AT.ocr_words(date_str, pub, sec, pg) or [] if pub else []
         if words and b and AT.find_second_story(words, b):
@@ -1242,6 +1305,11 @@ Return JSON: {{"pct": [L_pct, T_pct, R_pct, B_pct], "parts_pct": [[L, T, R, B], 
                     box[0] = max(box[0], max(0.0, b[0] - 20.0))
                     box[2] = min(box[2], min(pw, b[2] + 20.0))
                 if (box[2] - box[0]) >= 30 and (box[3] - box[1]) >= 25 and _box_overlap(box, b) >= 0.20:
+                    old_area = max(1.0, (b[2] - b[0]) * (b[3] - b[1]))
+                    new_area = (box[2] - box[0]) * (box[3] - box[1])
+                    if not parts_pct and new_area < 0.70 * old_area and ((box[2] - box[0]) < 105.0 or (box[3] - box[1]) < 90.0):
+                        print(f"[pass3_fix] skip over-tight sliver shrink for {cid}: {box} vs {b}", flush=True)
+                        continue
                     upd = {
                         "decision": "accept",
                         "headline": d["headline"],
@@ -1268,9 +1336,11 @@ Return JSON: {{"pct": [L_pct, T_pct, R_pct, B_pct], "parts_pct": [[L, T, R, B], 
         if ruler_updates:
             apply_decisions(work_dir, date_str, ruler_updates, "pass3_fixes.json")
             AT.cmd_trim(date_str, dry=False)
+            AT.cmd_edgeguard(date_str)
             rebuild_offline(work_dir, date_str)
             _dedup_contained_clips(work_dir, date_str)
 
+    AT.cmd_edgeguard(date_str)
     _refine_accepted_crops_with_ocr(work_dir, date_str)
 
 
@@ -1325,8 +1395,9 @@ def _refine_accepted_crops_with_ocr(work_dir: Path, date_str: str, rebuild: bool
         new_parts = None
         attached_photo = False
 
-        # 1. Whole-page / >30% oversized container -> isolate positive CCSU cluster + touching photo using WORD coords
-        if ((b[2] - b[0]) * (b[3] - b[1])) > 0.30 * max(1.0, pw * ph):
+        # 1. True half/whole-page (>=48%) container -> isolate positive CCSU cluster + touching photo using WORD coords
+        #    (keep 30-45% multi-column banner+photo stories like jagran-p22 sports intact)
+        if ((b[2] - b[0]) * (b[3] - b[1])) > 0.48 * max(1.0, pw * ph):
             anchor_word_pat = re.compile(r"जनभवन|राजभवन|योगाभ्यास|संगीता|सी\.?सी\.?एस\.?यू|सीसीएसयू", re.I)
             whits = [
                 w["bbox"]
@@ -1533,6 +1604,38 @@ def _refine_accepted_crops_with_ocr(work_dir: Path, date_str: str, rebuild: bool
                         changed = True
                         print(f"[ocr_refine] expanded top headline {cid} T -> {hy0} (R={b[2]})", flush=True)
 
+        # 4. Recover sliced multi-column continuation when agent_tools region_cap blocked edge_fix (e.g. amarujala-ghaziabad 89x75)
+        if not new_parts:
+            try:
+                ef_box, ef_notes = AT.edge_fix(words, b, region=None)
+            except Exception:
+                ef_box, ef_notes = b, []
+            if ef_notes and ef_box != b and (ef_box[2] - b[2] >= 12.0 or b[0] - ef_box[0] >= 12.0):
+                dx = max(0.0, ef_box[2] - b[2]) + max(0.0, b[0] - ef_box[0])
+                ef_area = (ef_box[2] - ef_box[0]) * (ef_box[3] - ef_box[1])
+                if dx <= 155.0 and ef_area <= 0.32 * max(1.0, pw * ph) and not AT.find_second_story(words, ef_box):
+                    hits_distinct_peer = any(
+                        pid != cid
+                        and pd.get("decision") == "accept"
+                        and not str(pid).startswith("page:")
+                        and AT.parse_id(pid) == (pub, sec, pg)
+                        and isinstance(pd.get("bbox_points"), list)
+                        and len(pd["bbox_points"]) == 4
+                        and _box_overlap(ef_box, pd["bbox_points"]) >= 0.35
+                        and _box_overlap(b, pd["bbox_points"]) < 0.25
+                        for pid, pd in decs.items()
+                    )
+                    extra_txt = " ".join(
+                        str(w.get("text") or "")
+                        for w in words
+                        if ef_box[0] <= w["bbox"][0] <= ef_box[2] and ef_box[1] <= w["bbox"][1] <= ef_box[3]
+                        and not (b[0] <= w["bbox"][0] and w["bbox"][2] <= b[2])
+                    )
+                    if not hits_distinct_peer and not POLICY_REJECT_PAT.search(extra_txt) and not NEG_WORDS.search(extra_txt):
+                        b = [round(ef_box[0], 1), round(ef_box[1], 1), round(ef_box[2], 1), round(ef_box[3], 1)]
+                        changed = True
+                        print(f"[ocr_refine] healed sliced column edge {cid} -> {b} ({'; '.join(ef_notes)})", flush=True)
+
         if changed and (b != orig_b or new_parts):
             if new_parts:
                 b, new_parts = _union_parts_box(new_parts, pw, ph)
@@ -1560,16 +1663,17 @@ def _refine_accepted_crops_with_ocr(work_dir: Path, date_str: str, rebuild: bool
         _dedup_contained_clips(work_dir, date_str, rebuild=True)
 
 
-def _has_pdf_photo(work_dir: Path, date_str: str, cid: str, bbox: list[float] | None) -> bool:
-    """Deterministic fallback: detect real embedded raster photos inside a vector newspaper PDF clip."""
+def _pdf_raster_flags(work_dir: Path, date_str: str, cid: str, bbox: list[float] | None) -> tuple[bool, bool, bool]:
+    """Return (is_full_page_scan, has_large_photo_raster, has_any_raster_inside_clip)."""
     if not bbox or len(bbox) != 4:
-        return False
+        return False, False, False
     pub, _, pg = AT.parse_id(cid)
     if not pub or not pg:
-        return False
+        return False, False, False
     pdf_p = _pdf_path_for(work_dir, date_str, pub, pg)
     if not pdf_p.exists():
-        return False
+        return False, False, False
+    is_full_scan, has_large, has_any = False, False, False
     try:
         with pymupdf.open(pdf_p) as doc:
             page = doc[0]
@@ -1579,18 +1683,24 @@ def _has_pdf_photo(work_dir: Path, date_str: str, cid: str, bbox: list[float] | 
                 if not ib or len(ib) != 4:
                     continue
                 iw, ih = ib[2] - ib[0], ib[3] - ib[1]
-                # Skip full-page scans, thin lines/dividers, tiny logos/icons
-                if iw <= 0 or ih <= 0 or (iw > pw * 0.70 and ih > ph * 0.70):
+                if iw <= 0 or ih <= 0:
                     continue
-                if iw < 55 or ih < 45 or (iw / ih) > 4.5 or (ih / iw) > 4.5:
+                if iw > pw * 0.70 and ih > ph * 0.70:
+                    is_full_scan = True
+                    continue
+                if iw < 26 or ih < 26 or (iw / ih) > 5.0 or (ih / iw) > 5.0:
                     continue
                 ix0, iy0 = max(bbox[0], ib[0]), max(bbox[1], ib[1])
                 ix1, iy1 = min(bbox[2], ib[2]), min(bbox[3], ib[3])
-                if ix1 > ix0 and iy1 > iy0 and ((ix1 - ix0) * (iy1 - iy0)) / (iw * ih) >= 0.55:
-                    return True
+                if ix1 > ix0 and iy1 > iy0:
+                    frac = ((ix1 - ix0) * (iy1 - iy0)) / (iw * ih)
+                    if frac >= 0.45:
+                        has_any = True
+                        if iw >= 50 and ih >= 42 and (iw / ih) <= 4.5 and (ih / iw) <= 4.5 and frac >= 0.50:
+                            has_large = True
     except Exception:
         pass
-    return False
+    return is_full_scan, has_large, has_any
 
 
 def detect_photos_for_accepted(work_dir: Path, date_str: str) -> list[str]:
@@ -1619,18 +1729,21 @@ def detect_photos_for_accepted(work_dir: Path, date_str: str) -> list[str]:
         resp = call_gemini_json(
             f"""For each cropped CCSU article #1..#{len(batch)}:
 - "photo": true ONLY if it contains a real news photograph (people/event/campus — NOT just text or newspaper masthead/logo).
-- "vc": true ONLY if the story features CCSU Vice-Chancellor Prof. Sangeeta Shukla (कुलपति प्रो. संगीता शुक्ला), Raj Bhavan / Governor event representing CCSU (जन भवन / राजभवन), or direct VC leadership/initiative.
+- "vc": true ONLY if the story's MAIN subject/headline is CCSU Vice-Chancellor Prof. Sangeeta Shukla (कुलपति प्रो. संगीता शुक्ला) herself or a Raj Bhavan / Jan Bhavan (जन भवन / राजभवन) event — DO NOT mark routine campus seminars, lectures, or workshops ("व्याख्यान", "संगोष्ठी", "सेमिनार", "कार्यशाला") where VC only gave opening remarks as vc:true!
 {chr(10).join(lines)}
 Return JSON: {{"photo": {{"<id>": true}}, "vc": {{"<id>": true}}}}""",
             imgs,
         )
         pmap = (resp.get("photo") if isinstance(resp, dict) else {}) or {}
         vmap = (resp.get("vc") if isinstance(resp, dict) else {}) or {}
-        for cid, _, _, txt, bbox in batch:
-            is_vc = bool(vmap.get(cid) or VC_STRICT.search(txt) or re.search(r"जन\s*भवन|जनभवन|राजभवन|कुलपति", txt))
+        for cid, _, hl_only, txt, bbox in batch:
+            is_scan, has_large_raster, has_any_raster = _pdf_raster_flags(work_dir, date_str, cid, bbox)
+            has_photo = bool(has_large_raster or (bool(pmap.get(cid)) and (is_scan or has_any_raster)))
+            is_seminar = bool(re.search(r"व्याख्यान\s*श्रृंखला|होमी\s*भाभा|संगोष्ठी|सेमिनार|कार्यशाला|विशेषज्ञों\s*ने", hl_only or ""))
+            vc_strong = bool(VC_STRICT.search(hl_only or "") or re.search(r"जन\s*भवन|जनभवन|राजभवन", f"{hl_only} {txt}"))
+            is_vc = bool(vc_strong or (vmap.get(cid) and not is_seminar and (VC_STRICT.search(txt) or has_photo)))
             if is_vc:
                 force_entries.append(f"vc:{cid}")
-            has_photo = bool(pmap.get(cid)) or _has_pdf_photo(work_dir, date_str, cid, bbox)
             if has_photo:
                 photo_ids.append(cid)
                 force_entries.append(cid)
