@@ -1,0 +1,479 @@
+{
+  "amarujala-my-city-p02-88320884d007": {
+    "decision": "accept",
+    "source_sha256": "769b5bf01fd1a817f071868b785aa62e2e85a9ce16db992af62c6ed845cc9436",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:34:20.267043+05:30",
+    "bbox_points": [
+      144.5,
+      302.5,
+      335.6,
+      578.4
+    ],
+    "headline": "सीसीएसयू के छात्रों को एआई फॉर ऑल का कोर्स करना अनिवार्य",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) परिसर और संबद्ध कॉलेजों के स्नातक (एनईपी) विद्यार्थियों के लिए 'एआई फॉर ऑल' पाठ्यक्रम की पढ़ाई और इसमें उत्तीर्ण होना अनिवार्य कर दिया गया है।",
+      "complete_article_checked": true,
+      "crop_binding": "1620a116d574d46e7ef520ce89d612cb55b4d1660b90f794b3ceb376e121dc4a"
+    }
+  },
+  "amarujala-my-city-p02-c08777df7fc2": {
+    "decision": "reject",
+    "source_sha256": "769b5bf01fd1a817f071868b785aa62e2e85a9ce16db992af62c6ed845cc9436",
+    "note": "Contained inside multi-column CCSU clip amarujala-my-city-p02-88320884d007",
+    "reviewed_at": "2026-12-05T14:34:26.373350+05:30",
+    "bbox_points": [
+      144.0,
+      456.79998779296875,
+      234.8000030517578,
+      582.4000244140625
+    ]
+  },
+  "amarujala-my-city-p05-3aa70e8597a7": {
+    "decision": "accept",
+    "source_sha256": "976e6e1878c014968102412b2346166f08ad8246667e1cdc4748440de49711dd",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:38:02.191673+05:30",
+    "bbox_points": [
+      265.7,
+      228.3,
+      458.1,
+      456.0
+    ],
+    "parts_points": [
+      [
+        265.7,
+        228.3,
+        458.1,
+        271.8
+      ],
+      [
+        265.7,
+        271.8,
+        398.7,
+        456.0
+      ],
+      [
+        398.7,
+        271.8,
+        458.1,
+        456.0
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 133.0,
+    "headline": "मेरठ कॉलेज बना चैंपियन",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की 55वीं अंतर महाविद्यालय पुरुष एवं महिला एथलेटिक्स प्रतियोगिता",
+      "complete_article_checked": true,
+      "crop_binding": "f11ee19d84044149218003e38a898fc5dd93f0063747ca1ecadefe40e304eb65"
+    }
+  },
+  "amarujala-my-city-p05-550c54a4c72e": {
+    "decision": "reject",
+    "source_sha256": "976e6e1878c014968102412b2346166f08ad8246667e1cdc4748440de49711dd",
+    "note": "Contained inside multi-column CCSU clip amarujala-my-city-p05-99043d1b3517",
+    "reviewed_at": "2026-12-05T14:34:26.373385+05:30",
+    "bbox_points": [
+      147.1999969482422,
+      705.5999755859375,
+      454.79998779296875,
+      902.4000244140625
+    ]
+  },
+  "amarujala-my-city-p05-99043d1b3517": {
+    "decision": "reject",
+    "source_sha256": "976e6e1878c014968102412b2346166f08ad8246667e1cdc4748440de49711dd",
+    "note": "Pass-2 clip audit: The article is about PCS (Provincial Civil Services) exam security and monitoring, not a CCSU-specif",
+    "reviewed_at": "2026-12-05T14:37:39.736914+05:30",
+    "bbox_points": [
+      141.1999969482422,
+      714.5999755859375,
+      573.0,
+      898.4000244140625
+    ],
+    "headline": "कलाई घड़ी, डिजिटल सामग्री पर रहेगी रोक"
+  },
+  "amarujala-ghaziabad-my-city-p07-81b0980c6783": {
+    "decision": "accept",
+    "source_sha256": "831b4d65747ae0241f5a66e01dde6384d5d6f1dcf7e6a2e39a310b3b983b1c33",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:34:24.511977+05:30",
+    "bbox_points": [
+      0.5,
+      496.0,
+      421.2,
+      783.2
+    ],
+    "headline": "कॉलेजों से मांगी 500 प्रशिक्षणार्थियों की रूपरेखा",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने संबद्ध महाविद्यालयों और संस्थानों से प्रतिवर्ष 500 लोगों के कौशल प्रशिक्षण की रूपरेखा मांगी है।",
+      "complete_article_checked": true,
+      "crop_binding": "c65e8c51680e6076ada4aec6f532fb3e609c26201e45487f5eb24aaa524a919d"
+    }
+  },
+  "hindustan-main-p03-aed519884581": {
+    "decision": "reject",
+    "source_sha256": "3e0e3db59723734c614a249d153f977bd6e0633adc47628b7de3419d13c6b7bc",
+    "note": "Contained inside multi-column CCSU clip hindustan-main-p03-dbc10e43392e",
+    "reviewed_at": "2026-12-05T14:38:12.599472+05:30",
+    "bbox_points": [
+      833.4000244140625,
+      398.3999938964844,
+      942.4000244140625,
+      712.0
+    ],
+    "headline": "महिला वर्ग में प्राची ने मारी बाजी"
+  },
+  "hindustan-main-p03-dbc10e43392e": {
+    "decision": "accept",
+    "source_sha256": "3e0e3db59723734c614a249d153f977bd6e0633adc47628b7de3419d13c6b7bc",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:38:12.440347+05:30",
+    "bbox_points": [
+      498.4,
+      387.2,
+      941.6,
+      711.2
+    ],
+    "headline": "मेरठ कॉलेज ओवरऑल चैंपियन",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की 55वीं अंतर महाविद्यालयीय पुरुष एवं महिला एथलेटिक्स प्रतियोगिता में मेरठ कॉलेज ने अपना दबदबा कायम रखा",
+      "complete_article_checked": true,
+      "crop_binding": "026f1667f7e3bb36014443028972a6c944e2dcbf9ca4c6c891029f764d1209d5"
+    }
+  },
+  "hindustan-main-p05-4d245abddf66": {
+    "decision": "accept",
+    "source_sha256": "ed65dcdad60fd60d7339818e82c37731f8bd0a42930919d00fe2d8833e2b560d",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:38:02.191387+05:30",
+    "bbox_points": [
+      813.5,
+      1104.2,
+      942.6,
+      1250.2
+    ],
+    "parts_points": [
+      [
+        813.5,
+        1104.2,
+        942.6,
+        1171.5
+      ],
+      [
+        813.5,
+        1171.5,
+        942.6,
+        1250.2
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 129.1,
+    "headline": "ब्रिटेन जाने के लिए कैंपस से 26 छात्र-छात्राएं चयनित",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "student_benefit",
+      "adverse_context": "none",
+      "evidence": "स्काउट प्रोग्राम के तहत चौ. चरण सिंह विवि कैंपस से ब्रिटेन में दो हफ्ते की पढ़ाई के लिए 26 छात्र-छात्राओं को औपबंधिक रूप से चयनित किया गया है",
+      "complete_article_checked": true,
+      "crop_binding": "ad60f91a230fd417d002f1e0992873f1736e89fac10bfe5408f965d875099f71"
+    }
+  },
+  "hindustan-main-p05-9f79435de850": {
+    "decision": "accept",
+    "source_sha256": "ed65dcdad60fd60d7339818e82c37731f8bd0a42930919d00fe2d8833e2b560d",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:34:15.374465+05:30",
+    "bbox_points": [
+      842.8,
+      1265.6,
+      942.0,
+      1481.2
+    ],
+    "headline": "एआई का पेपर सबके लिए जरूरी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौ. चरण सिंह विवि ने यूजी एनईपी के विद्यार्थियों को 'एआई फॉर ऑल' पाठ्यक्रम का विद्यार्थियों के लिए अध्ययन अनिवार्य है",
+      "complete_article_checked": true,
+      "crop_binding": "a28fbb839401a70a0c763c8d0710d87f747ac2c501420715b33c37252cd4054a"
+    }
+  },
+  "jagran-main-p11-3e6a852029a0": {
+    "decision": "accept",
+    "source_sha256": "d45d658701d21cf587736c2e83db97910370b0516364c4a29f47be24e9a28f06",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:34:24.512173+05:30",
+    "bbox_points": [
+      2.4,
+      364.6,
+      699.0,
+      751.6
+    ],
+    "parts_points": [
+      [
+        2.4,
+        364.6,
+        699.0,
+        427.2
+      ],
+      [
+        2.4,
+        429.2,
+        115.6,
+        751.6
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 113.2,
+    "headline": "ब्रिटेन के विश्वविद्यालयों में शैक्षणिक व सांस्कृतिक अनुभव का मिलेगा अवसर",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "collaboration",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की ओर से विद्यार्थियों को वैश्विक स्तर पर शैक्षणिक एवं सांस्कृतिक अनुभव प्रदान करने की दिशा में स्काउट अंतरराष्ट्रीय शैक्षणिक कार्यक्रम-27 संचालित किया जा रहा है",
+      "complete_article_checked": true,
+      "crop_binding": "e0ee8a1754cc0493e4a3e295da2cc1b6d751dd44d3074834719ab08e576babae"
+    }
+  },
+  "jagran-main-p23-a0270ae923e1": {
+    "decision": "accept",
+    "source_sha256": "c2e0c6636a26bdb866831ef915e7bc4757d275f010a3281bbc2e9bff103be8df",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:34:15.374606+05:30",
+    "bbox_points": [
+      459.8,
+      1165.6,
+      573.8,
+      1252.8
+    ],
+    "headline": "महिलाओं को विज्ञान, अनुसंधान और नवाचार में आगे बढ़ने का राष्ट्रीय मंच",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "कार्यशाला में... सीसीएसयू की महिला विज्ञानियों शिक्षाविदों ने भाग लिया",
+      "complete_article_checked": true,
+      "crop_binding": "aca64d0a87b27d386b313a52c1bb01cc28d5ecc32cabf1829a77b7d06dfd80bd"
+    }
+  },
+  "jagran-main-p23-b0db1665f08b": {
+    "decision": "reject",
+    "source_sha256": "c2e0c6636a26bdb866831ef915e7bc4757d275f010a3281bbc2e9bff103be8df",
+    "note": "Final visual gate (duplicate): This is a duplicate story within the same Jagran newspaper family on the same page/section regarding",
+    "reviewed_at": "2026-12-05T14:38:58.395170+05:30",
+    "bbox_points": [
+      0.8999999761581421,
+      563.9000244140625,
+      112.80000305175781,
+      1248.800048828125
+    ],
+    "headline": "छात्रों को एआइ फार आल कोर्स करना होगा जरूरी"
+  },
+  "jagran-main-p24-4997767369a5": {
+    "decision": "accept",
+    "source_sha256": "a4665ebdc312f06a93b13abee31115b51b5a279f6e5ca2725cc6f18bc8a08caf",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:34:24.512244+05:30",
+    "bbox_points": [
+      226.0,
+      47.8,
+      686.6,
+      428.8
+    ],
+    "parts_points": [
+      [
+        226.0,
+        47.8,
+        686.6,
+        115.6
+      ],
+      [
+        226.0,
+        117.6,
+        344.2,
+        428.8
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 118.2,
+    "headline": "मेरठ कालेज ने जीती चैंपियनशिप",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "आयोजित चौधरी चरण सिंह विश्वविद्यालय की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता का शुक्रवार को समापन हो गया",
+      "complete_article_checked": true,
+      "crop_binding": "f4b8b355bdf99bbf0d24049f091c1551e1166d6b2708559b031d5b235e02aaf6"
+    }
+  },
+  "jagran-main-p24-58c31c47d16e": {
+    "decision": "accept",
+    "source_sha256": "a4665ebdc312f06a93b13abee31115b51b5a279f6e5ca2725cc6f18bc8a08caf",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:34:24.512315+05:30",
+    "bbox_points": [
+      226.0,
+      429.0,
+      571.0,
+      762.8
+    ],
+    "parts_points": [
+      [
+        226.0,
+        429.0,
+        571.0,
+        504.5
+      ],
+      [
+        226.0,
+        506.5,
+        346.8,
+        762.8
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 120.8,
+    "headline": "प्रत्येक कक्ष में दीवार घड़ी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "शुक्रवार को चौधरी चरण सिंह विश्वविद्यालय के नेताजी सुभाष चंद्र बोस आडिटोरियम में बैठक हुई",
+      "complete_article_checked": true,
+      "crop_binding": "6e5ae0f568da6d9c5ca5764e9240b60cac85a3e2375ea32563fecbc0ee0aa8f1"
+    }
+  },
+  "jagran-main-p24-aa2d7a69b30b": {
+    "decision": "accept",
+    "source_sha256": "a4665ebdc312f06a93b13abee31115b51b5a279f6e5ca2725cc6f18bc8a08caf",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:38:10.470617+05:30",
+    "bbox_points": [
+      696.6,
+      78.0,
+      919.8,
+      427.6
+    ],
+    "headline": "रिले स्पर्धाओं में मेरठ कालेज ने सिद्ध की श्रेष्ठता",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चयनित खिलाड़ी आगामी अखिल अंतरविश्व एथलेटिक्स प्रतियोगिता में चौधरी चरण सिंह विश्वविद्यालय का प्रतिनिधित्व करेंगे।",
+      "complete_article_checked": true,
+      "crop_binding": "2507c7394e38cc10eeeffd3a56aec7b27822bb49db40d958d36e1e307819fb8c"
+    }
+  },
+  "jagran-ghaziabad-main-p23-3829a301aa37": {
+    "decision": "accept",
+    "source_sha256": "dc7466565aadbca77c980738c7255ca667d78c1bb7569751d4d127de7fe91f8b",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-05T14:34:24.512380+05:30",
+    "bbox_points": [
+      0.9,
+      845.0,
+      645.8,
+      952.0
+    ],
+    "parts_points": [
+      [
+        0.9,
+        845.0,
+        645.8,
+        884.4
+      ],
+      [
+        0.9,
+        886.4,
+        118.4,
+        952.0
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 117.5,
+    "headline": "10 दिसंबर से 29 केंद्रों पर होंगी सीसीएसयू की सेमेस्टर परीक्षाएं",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की दिसंबर में होने वाली विषम सेमेस्टर परीक्षाओं को लेकर तैयारियां पूरी कर ली गई हैं।",
+      "complete_article_checked": true,
+      "crop_binding": "b2b269e5379eab19cb5bc99cefcbf8b154d232d7cf69cca804ca54540f1e16a1"
+    }
+  },
+  "jagran-ghaziabad-main-p23-99ec8a37e525": {
+    "decision": "reject",
+    "source_sha256": "dc7466565aadbca77c980738c7255ca667d78c1bb7569751d4d127de7fe91f8b",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-05T14:34:14.888723+05:30",
+    "bbox_points": [
+      0.0,
+      92.4000015258789,
+      919.8200073242188,
+      1492.0
+    ]
+  },
+  "jagran-ghaziabad-main-p23-c0cf60fc2324": {
+    "decision": "reject",
+    "source_sha256": "dc7466565aadbca77c980738c7255ca667d78c1bb7569751d4d127de7fe91f8b",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-05T14:34:14.888739+05:30",
+    "bbox_points": [
+      463.20001220703125,
+      538.4000244140625,
+      571.5999755859375,
+      844.4000244140625
+    ]
+  },
+  "jagran-ghaziabad-main-p23-c62a3650d462": {
+    "decision": "reject",
+    "source_sha256": "dc7466565aadbca77c980738c7255ca667d78c1bb7569751d4d127de7fe91f8b",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-05T14:34:14.888756+05:30",
+    "bbox_points": [
+      347.6000061035156,
+      482.79998779296875,
+      456.79998779296875,
+      845.2000122070312
+    ]
+  }
+}

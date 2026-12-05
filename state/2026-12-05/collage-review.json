@@ -1,0 +1,378 @@
+{
+ "date": "2026-12-05",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-my-city-p02-88320884d007": {
+   "source_sha256": "769b5bf01fd1a817f071868b785aa62e2e85a9ce16db992af62c6ed845cc9436",
+   "image_sha256": "83af690d1152d352135a4d21bffeb3cfd37d3d34773effba1c64fee6f94980d0",
+   "image_size": [
+    797,
+    1150
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) परिसर और संबद्ध कॉलेजों के स्नातक (एनईपी) विद्यार्थियों के ल Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-my-city-p05-3aa70e8597a7": {
+   "source_sha256": "976e6e1878c014968102412b2346166f08ad8246667e1cdc4748440de49711dd",
+   "image_sha256": "f771b57c226c8e68540e54a13135f7925472ce055dd670ec5bfca417748a1d16",
+   "image_size": [
+    554,
+    2625
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय की 55वीं अंतर महाविद्यालय पुरुष एवं महिला एथलेटिक्स प्रतियोगिता Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      554,
+      67
+     ],
+     [
+      0,
+      89,
+      554,
+      116
+     ]
+    ],
+    "body_start_y": 129,
+    "scale": 1.3,
+    "body_split_ys": [
+     896,
+     2521
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "hindustan-main-p03-dbc10e43392e": {
+   "source_sha256": "3e0e3db59723734c614a249d153f977bd6e0633adc47628b7de3419d13c6b7bc",
+   "image_sha256": "48e163bfc981b445000f5458e69fd7b733ff698e2b74ea8d8a4230b60f6bd761",
+   "image_size": [
+    1848,
+    1351
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय की 55वीं अंतर महाविद्यालयीय पुरुष एवं महिला एथलेटिक्स प्रतियोगिता में म Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p05-4d245abddf66": {
+   "source_sha256": "ed65dcdad60fd60d7339818e82c37731f8bd0a42930919d00fe2d8833e2b560d",
+   "image_sha256": "0bdc7b443118ba6829fdb9eadad95539aca912751efc7df4a952145b515e1d4f",
+   "image_size": [
+    538,
+    617
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "स्काउट प्रोग्राम के तहत चौ. चरण सिंह विवि कैंपस से ब्रिटेन में दो हफ्ते की पढ़ाई के लिए 26 छात्र-छात Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p05-9f79435de850": {
+   "source_sha256": "ed65dcdad60fd60d7339818e82c37731f8bd0a42930919d00fe2d8833e2b560d",
+   "image_sha256": "45efb9a54889e2cf40bbd3e87fbceecdf2dd4fddf6b0058ce4ca53d9a74b0ea8",
+   "image_size": [
+    414,
+    899
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौ. चरण सिंह विवि ने यूजी एनईपी के विद्यार्थियों को 'एआई फॉर ऑल' पाठ्यक्रम का विद्यार्थियों के लिए अ Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      414,
+      77
+     ]
+    ],
+    "body_start_y": 93,
+    "scale": 1.7,
+    "body_split_ys": [
+     534
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "jagran-main-p23-a0270ae923e1": {
+   "source_sha256": "c2e0c6636a26bdb866831ef915e7bc4757d275f010a3281bbc2e9bff103be8df",
+   "image_sha256": "30bf05b2275b86b8e4274dd61d38de9a0a494ea79147f6053d8210d23d11fb7f",
+   "image_size": [
+    476,
+    364
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "कार्यशाला में... सीसीएसयू की महिला विज्ञानियों शिक्षाविदों ने भाग लिया Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p23-b0db1665f08b": {
+   "source_sha256": "c2e0c6636a26bdb866831ef915e7bc4757d275f010a3281bbc2e9bff103be8df",
+   "image_sha256": "1629f1ee08cf9eb7ea8b3ba7037503f091446fa4cb034d30215f68df8f89e54d",
+   "image_size": [
+    467,
+    2855
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय से संबद्ध कालेजों एवं विवि परिसर में स्नातक स्तर के छात्र-छात्राओं को अ Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      467,
+      42
+     ],
+     [
+      0,
+      43,
+      467,
+      79
+     ]
+    ],
+    "body_start_y": 85,
+    "scale": 1.3,
+    "body_split_ys": [
+     1062,
+     1929
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "jagran-main-p24-4997767369a5": {
+   "source_sha256": "a4665ebdc312f06a93b13abee31115b51b5a279f6e5ca2725cc6f18bc8a08caf",
+   "image_sha256": "967917f2fcb53e2b382717c27892674b66f70666596f01c5580b3e8f671884ba",
+   "image_size": [
+    493,
+    1375
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "आयोजित चौधरी चरण सिंह विश्वविद्यालय की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता का शुक्रवार को समापन  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p24-58c31c47d16e": {
+   "source_sha256": "a4665ebdc312f06a93b13abee31115b51b5a279f6e5ca2725cc6f18bc8a08caf",
+   "image_sha256": "9a5076cbebe0527b60d7cddbda03aae14b4e920cc9e06aa25aeda0f791d70d10",
+   "image_size": [
+    503,
+    1185
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "शुक्रवार को चौधरी चरण सिंह विश्वविद्यालय के नेताजी सुभाष चंद्र बोस आडिटोरियम में बैठक हुई Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p24-aa2d7a69b30b": {
+   "source_sha256": "a4665ebdc312f06a93b13abee31115b51b5a279f6e5ca2725cc6f18bc8a08caf",
+   "image_sha256": "910552244a0c131df0a85575cf235db75bb53ec9940da5541ea7a127f233c446",
+   "image_size": [
+    931,
+    1457
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चयनित खिलाड़ी आगामी अखिल अंतरविश्व एथलेटिक्स प्रतियोगिता में चौधरी चरण सिंह विश्वविद्यालय का प्रतिनि Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-ghaziabad-main-p23-3829a301aa37": {
+   "source_sha256": "dc7466565aadbca77c980738c7255ca667d78c1bb7569751d4d127de7fe91f8b",
+   "image_sha256": "ed75968d8819f3aa0b7cc43fd7b155d94662268eff846f16799085ef6700a13d",
+   "image_size": [
+    490,
+    311
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय की दिसंबर में होने वाली विषम सेमेस्टर परीक्षाओं को लेकर तैयारियां पूरी  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  }
+ },
+ "layout_presentation": {
+  "reviewed": true,
+  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (one row).",
+  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
+  "article_cards": {
+   "amarujala-my-city-p02-88320884d007": "83af690d1152d352135a4d21bffeb3cfd37d3d34773effba1c64fee6f94980d0",
+   "amarujala-my-city-p05-3aa70e8597a7": "2e649b78f43ff630e13dc0a50d58f3ae41cc75049ae609022b3b9d096ab3670a",
+   "hindustan-main-p03-dbc10e43392e": "48e163bfc981b445000f5458e69fd7b733ff698e2b74ea8d8a4230b60f6bd761",
+   "hindustan-main-p05-4d245abddf66": "0bdc7b443118ba6829fdb9eadad95539aca912751efc7df4a952145b515e1d4f",
+   "hindustan-main-p05-9f79435de850": "239e5af98cdc70480e51e1d229595a6149ab62de63c116c83ada2dbc4fee7c4e",
+   "jagran-main-p23-a0270ae923e1": "30bf05b2275b86b8e4274dd61d38de9a0a494ea79147f6053d8210d23d11fb7f",
+   "jagran-main-p24-4997767369a5": "967917f2fcb53e2b382717c27892674b66f70666596f01c5580b3e8f671884ba",
+   "jagran-main-p24-58c31c47d16e": "9a5076cbebe0527b60d7cddbda03aae14b4e920cc9e06aa25aeda0f791d70d10",
+   "jagran-main-p24-aa2d7a69b30b": "910552244a0c131df0a85575cf235db75bb53ec9940da5541ea7a127f233c446",
+   "jagran-ghaziabad-main-p23-3829a301aa37": "ed75968d8819f3aa0b7cc43fd7b155d94662268eff846f16799085ef6700a13d"
+  },
+  "frames": {
+   "amarujala-my-city-p05-3aa70e8597a7": [
+    60,
+    980,
+    893,
+    1905
+   ],
+   "hindustan-main-p03-dbc10e43392e": [
+    898,
+    980,
+    2051,
+    1905
+   ],
+   "jagran-main-p24-aa2d7a69b30b": [
+    2056,
+    980,
+    2596,
+    1905
+   ],
+   "jagran-main-p24-4997767369a5": [
+    2601,
+    980,
+    2906,
+    1905
+   ],
+   "jagran-main-p24-58c31c47d16e": [
+    2911,
+    980,
+    3272,
+    1905
+   ],
+   "jagran-main-p23-a0270ae923e1": [
+    60,
+    1910,
+    1899,
+    3390
+   ],
+   "hindustan-main-p05-9f79435de850": [
+    1904,
+    1910,
+    2627,
+    2485
+   ],
+   "hindustan-main-p05-4d245abddf66": [
+    1904,
+    2490,
+    2627,
+    3390
+   ],
+   "amarujala-my-city-p02-88320884d007": [
+    2632,
+    1910,
+    3272,
+    2905
+   ],
+   "jagran-ghaziabad-main-p23-3829a301aa37": [
+    2632,
+    2910,
+    3272,
+    3390
+   ]
+  }
+ }
+}

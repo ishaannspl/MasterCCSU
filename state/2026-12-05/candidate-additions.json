@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "date": "2026-12-05",
+  "articles": [
+    {
+      "key": "amarujala-ghaziabad-p07-pg-ai-exam",
+      "publication": "amarujala-ghaziabad",
+      "section": "my-city",
+      "page": 7,
+      "source_sha256": "831b4d65747ae0241f5a66e01dde6384d5d6f1dcf7e6a2e39a310b3b983b1c33",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "परीक्षा के लिए पांच दिन शेष, पाठ्यक्रम अधूरा रहने से एआई के भरोसे विद्यार्थी",
+      "verified_source_text": "विवि के डिग्री कॉलेजों",
+      "bbox_points": [
+        5.8,
+        732.1,
+        230.4,
+        896.8
+      ]
+    },
+    {
+      "key": "jagran-p11-pg-indian-knowledge",
+      "publication": "jagran",
+      "section": "main",
+      "page": 11,
+      "source_sha256": "d45d658701d21cf587736c2e83db97910370b0516364c4a29f47be24e9a28f06",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "शिक्षा को समावेशी बनाने का आधार है भारतीय ज्ञान परंपरा",
+      "verified_source_text": "विवि के फैकल्टी ऑफ एजुकेशन",
+      "bbox_points": [
+        653.1,
+        766.2,
+        910.6,
+        1021.6
+      ]
+    }
+  ]
+}
