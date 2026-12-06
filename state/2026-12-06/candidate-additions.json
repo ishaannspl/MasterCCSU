@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "date": "2026-12-06",
+  "articles": [
+    {
+      "key": "hindustan-p03-pg-m-p3-1",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 3,
+      "source_sha256": "cbc78f9c0c3fecb60e66e43775a18e5de4a8552ced969afb112a259c04a31b8b",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "निजी कॉलेजों के शिक्षक बनाए परीक्षक, मुल्ता खफा",
+      "verified_source_text": "मेरठ कॉलेज के प्राचार्य डॉ. विमल कुमार",
+      "bbox_points": [
+        488.6,
+        886.4,
+        713.3,
+        1192.0
+      ]
+    },
+    {
+      "key": "hindustan-p06-pg-m-p6-1",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 6,
+      "source_sha256": "53eb98ef1ba75f88fa7d8c233eb859d08614964b07019a880598e9477ffa9daf",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "कॉमनवेल्थ कुश्ती में मवाना की इतिशा को स्वर्ण पदक",
+      "verified_source_text": "एएस डिग्री कॉलेज मवाना की छात्रा",
+      "bbox_points": [
+        517.9,
+        1023.9,
+        713.3,
+        1222.6
+      ]
+    },
+    {
+      "key": "jagran-p22-pg-research",
+      "publication": "jagran",
+      "section": "main",
+      "page": 22,
+      "source_sha256": "77eed4dd4c0f0e86e54c6b4de7b180f4f1bf3eb138eeac8ab457ac3589cd3ff8",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "छह तकनीकी श्रेणियों में उत्कृष्ट शोधकर्ताओं को किया सम्मानित",
+      "verified_source_text": "एमआईईटी में आयोजित दो दिवसीय अंतरराष्ट्रीय सम्मेलन",
+      "bbox_points": [
+        220.8,
+        495.8,
+        450.7,
+        736.2
+      ]
+    },
+    {
+      "key": "jagran-p22-pg-career",
+      "publication": "jagran",
+      "section": "main",
+      "page": 22,
+      "source_sha256": "77eed4dd4c0f0e86e54c6b4de7b180f4f1bf3eb138eeac8ab457ac3589cd3ff8",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "छात्राओं को दिए करियर संवारने के टिप्स",
+      "verified_source_text": "आरजी पीजी कॉलेज में शनिवार को करियर काउंसलिंग",
+      "bbox_points": [
+        551.9,
+        841.3,
+        800.2,
+        1081.7
+      ]
+    }
+  ]
+}

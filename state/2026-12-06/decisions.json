@@ -1,0 +1,314 @@
+{
+  "amarujala-my-city-p02-a0338536ba5d": {
+    "decision": "reject",
+    "source_sha256": "35849f681babf6fe5482128326e1498c30588de67ecaed71594b661613141145",
+    "note": "Pass-2 clip audit: The clip contains a story about a temporary labor shelter (अस्थायी लेबर अड्डा) and lacks any content",
+    "reviewed_at": "2026-12-06T14:23:07.170012+05:30",
+    "bbox_points": [
+      332.20001220703125,
+      530.9000244140625,
+      574.4000244140625,
+      633.2000122070312
+    ],
+    "headline": "सीसीएसयू ने विषम सेमेस्टर परीक्षाओं के केंद्र बदले"
+  },
+  "amarujala-my-city-p02-a153338e20dc": {
+    "decision": "accept",
+    "source_sha256": "35849f681babf6fe5482128326e1498c30588de67ecaed71594b661613141145",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:23.130100+05:30",
+    "bbox_points": [
+      493.6,
+      253.6,
+      573.2,
+      494.0
+    ],
+    "headline": "ब्रिटेन के विश्वविद्यालयों में पढ़ने मिलेगा मौका",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "collaboration",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के प्रतिभाशाली विद्यार्थियों को अब ब्रिटेन के विश्वविद्यालयों में अंतराष्ट्रीय शैक्षणिक अनुभव प्राप्त करने का अवसर मिलेगा।",
+      "complete_article_checked": true,
+      "crop_binding": "fe42292d502c569c11e0538ed90fc51e399f4d485b407c7c047063dd3e3ed735"
+    }
+  },
+  "amarujala-my-city-p02-aaba05c8f38c": {
+    "decision": "accept",
+    "source_sha256": "35849f681babf6fe5482128326e1498c30588de67ecaed71594b661613141145",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:30.490909+05:30",
+    "bbox_points": [
+      371.2,
+      633.4,
+      574.4,
+      898.8
+    ],
+    "headline": "जनवरी अस्थायी से वाले निर्माण श्रमिकों रोज रात्रि भोजन मिलेगा रहने 3। रूप sae _ निशुल्क ।",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "CCSU is named in this second story of the same printed block (auto-split by verify).",
+      "complete_article_checked": true,
+      "crop_binding": "3c67da727ebbd85cf75dcefb0fd58a08fc6eeb355be300395050d658b92f0be2"
+    }
+  },
+  "amarujala-my-city-p06-e677f2d36c16": {
+    "decision": "accept",
+    "source_sha256": "90589c6abb7ccdec6688ff4b18546995308cf4326d6b546ff78911321d95612c",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:31.538597+05:30",
+    "bbox_points": [
+      409.6,
+      655.2,
+      572.6,
+      894.8
+    ],
+    "headline": "शहीद मंगल पांडे राजकीय स्नातकोत्तर महिला महाविद्यालय और सीसीएसयू के संयुक्त तत्वावधान में आयोजित पांच दिवसीय गाइड शिविर का समापन",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "भारत एवं गाइड्स सीसीएसयू के संयुक्त तत्वावधान में आयोजित पांच दिवसीय गाइड शिविर का शनिवार को समापन हुआ।",
+      "complete_article_checked": true,
+      "crop_binding": "e61916373802999bc8d6c70bf860ba41f90fb3047eace894583aee556860676c"
+    }
+  },
+  "hindustan-main-p03-314f58332661": {
+    "decision": "reject",
+    "source_sha256": "cbc78f9c0c3fecb60e66e43775a18e5de4a8552ced969afb112a259c04a31b8b",
+    "note": "This story covers a protest/complaint by the Teachers Association (MULTA) against a CCSU decision regarding practical examiners (मुल्टा भड़क गई... शिकायत की).",
+    "reviewed_at": "2026-12-06T14:22:22.712879+05:30",
+    "bbox_points": [
+      501.6000061035156,
+      951.7999877929688,
+      605.7999877929688,
+      1229.800048828125
+    ]
+  },
+  "hindustan-main-p03-aed519884581": {
+    "decision": "accept",
+    "source_sha256": "cbc78f9c0c3fecb60e66e43775a18e5de4a8552ced969afb112a259c04a31b8b",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:31.538680+05:30",
+    "bbox_points": [
+      503.6,
+      1225.0,
+      947.8,
+      1493.7
+    ],
+    "parts_points": [
+      [
+        503.6,
+        1225.0,
+        947.8,
+        1272.4
+      ],
+      [
+        503.6,
+        1274.4,
+        611.6,
+        1493.7
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 108.0,
+    "headline": "मेरठ कॉलेज की एथलेटिक्स टीम का स्वागत",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता में पुरुष, महिला और ओवरऑल चैंपियनशिप की तीनों ट्रॉफियां जीतकर इतिहास रचने वाली मेरठ कॉलेज की एथलेटिक्स टीम",
+      "complete_article_checked": true,
+      "crop_binding": "956497178960cd3c05e177852e1a736f5926a918ee9194c944514b6be5ba681a"
+    }
+  },
+  "hindustan-main-p06-346da0357932": {
+    "decision": "accept",
+    "source_sha256": "53eb98ef1ba75f88fa7d8c233eb859d08614964b07019a880598e9477ffa9daf",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:25.280675+05:30",
+    "bbox_points": [
+      603.4,
+      790.8,
+      720.8,
+      996.8
+    ],
+    "headline": "जेब्रा क्रासिंग और हेलमेट का करें प्रयोग",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "community_benefit",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू कैंपस के विधि अध्ययन संस्थान में एनएसएस और विधिक सेवा क्लीनिक के संयुक्त तत्वावधान में सड़क सुरक्षा जागरूकता का शुभारंभ",
+      "complete_article_checked": true,
+      "crop_binding": "28d38100677c35ce58ca81a061c611198103ce0b6a5272cdb2d44184a6e1f3f5"
+    }
+  },
+  "jagran-main-p21-b2b404fe7a84": {
+    "decision": "reject",
+    "source_sha256": "601a88d51a02d87af779dd2dadfacd639887221b46264643272a31763fb5c1e1",
+    "note": "Pass-2 clip audit: This is a general city event listing (Pranam) containing various religious and social activities; wh",
+    "reviewed_at": "2026-12-06T14:23:07.170053+05:30",
+    "bbox_points": [
+      2.799999952316284,
+      469.29998779296875,
+      110.0,
+      967.2999877929688
+    ],
+    "headline": "प्रणाम"
+  },
+  "jagran-main-p22-ae2f8f29b684": {
+    "decision": "accept",
+    "source_sha256": "77eed4dd4c0f0e86e54c6b4de7b180f4f1bf3eb138eeac8ab457ac3589cd3ff8",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:30.062371+05:30",
+    "bbox_points": [
+      9.1,
+      657.5,
+      220.2,
+      729.0
+    ],
+    "headline": "सीसीएसयू ने कई परीक्षा केंद्र बदले",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने व्यावसायिक पाठ्यक्रमों की विषम सेमेस्टर दिसंबर-2026 की परीक्षाओं के लिए पूर्व में निर्धारित कई परीक्षा केंद्रों में बदलाव किया है।",
+      "complete_article_checked": true,
+      "crop_binding": "64e63092adb83850c280648a644ec27685b9d21bfe91e7cd9a62da88040b7b2a"
+    }
+  },
+  "jagran-main-p23-b16aae01fcfa": {
+    "decision": "reject",
+    "source_sha256": "9f1e2542ebd59034ddece4eca60992eea5f9b2916326125bf351ae46d3398a26",
+    "note": "This story is about UGC NET and PGT exam center complaints/clashes. While it mentions CCSU students' concerns, it falls under the rejection criteria for general govt/multiple university exam issues and student complaints/allegations.",
+    "reviewed_at": "2026-12-06T14:22:22.713167+05:30",
+    "bbox_points": [
+      361.20001220703125,
+      1251.199951171875,
+      482.79998779296875,
+      1491.199951171875
+    ]
+  },
+  "jagran-main-p23-c9e474de197f": {
+    "decision": "accept",
+    "source_sha256": "9f1e2542ebd59034ddece4eca60992eea5f9b2916326125bf351ae46d3398a26",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:23.130596+05:30",
+    "bbox_points": [
+      227.6,
+      451.6,
+      346.8,
+      572.8
+    ],
+    "headline": "खेलकूद प्रतियोगिता का आयोजन",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "प्रतियोगिता का शुभारंभ चौधरी चरण सिंह विश्वविद्यालय के प्रो. असलम जमशेदपुरी ने मशाल जलाकर किया।",
+      "complete_article_checked": true,
+      "crop_binding": "8532c93301a42029ba843743ca08976f80cc7a3ba33e73d8e177c4ffbf7b7779"
+    }
+  },
+  "jagran-main-p23-e57fa44af212": {
+    "decision": "accept",
+    "source_sha256": "9f1e2542ebd59034ddece4eca60992eea5f9b2916326125bf351ae46d3398a26",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:31.538759+05:30",
+    "bbox_points": [
+      575.0,
+      176.6,
+      915.0,
+      405.6
+    ],
+    "parts_points": [
+      [
+        575.0,
+        176.6,
+        915.0,
+        238.4
+      ],
+      [
+        575.0,
+        240.4,
+        694.0,
+        405.6
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 119.0,
+    "headline": "एथलेटिक्स प्रतियोगिता में इतिहास रचने वाले मेरठ कालेज के खिलाड़ियों का स्वागत",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "आयोजित सीसीएसयू की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता के महिला पुरुष, एवं ओवरआल चैंपियनशिप की तीनों ट्राफियां जीतकर इतिहास रचने वाली",
+      "complete_article_checked": true,
+      "crop_binding": "bf4663a10595ad9760d84f624ac56b123e27c349f0b9696cf6590a03ab0311f8"
+    }
+  },
+  "janwani-main-p04-121802aa3c07": {
+    "decision": "accept",
+    "source_sha256": "7b5550e3939a83042481e4a56ca495d5ad3f1f126c920eed0a860f6fe4d495cd",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:27.827116+05:30",
+    "bbox_points": [
+      543.3,
+      646.4,
+      672.2,
+      1084.0
+    ],
+    "headline": "विवि में जुटे जनप्रतिनिधि उच्च शिक्षा मंत्री ने सुने सुझाव",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "collaboration",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) के अटल सभागार में शनिवार को भाजपा की ओर से जनप्रतिनिधि संवाद कार्यक्रम एवं सुझाव बैठक का आयोजन किया गया।",
+      "complete_article_checked": true,
+      "crop_binding": "06fdfcbfe00ca246f6ed862694ecc8a1b33c209eb607d6014e678f3f052ae000"
+    }
+  },
+  "janwani-main-p04-5f93f32797cd": {
+    "decision": "accept",
+    "source_sha256": "7b5550e3939a83042481e4a56ca495d5ad3f1f126c920eed0a860f6fe4d495cd",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-06T14:22:27.827180+05:30",
+    "bbox_points": [
+      275.7,
+      1166.8,
+      407.2,
+      1347.2
+    ],
+    "headline": "मेरठ कालेज लौटने पर एथलेटिक्स टीम का स्वागत",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विवि की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता 2026-27 में पुरुष, महिला एवं ओवरऑल चैंपियनशिप की तीनों ट्रॉफियां मेरठ कॉलेज जीतकर इतिहास रचने वाली",
+      "complete_article_checked": true,
+      "crop_binding": "dcb7e55771572937f1734177b8259167b9ee54c55af4408dbfe974ae23fd0b91"
+    }
+  }
+}

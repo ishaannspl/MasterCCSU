@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-06",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-my-city-p02-a153338e20dc": {
+   "source_sha256": "35849f681babf6fe5482128326e1498c30588de67ecaed71594b661613141145",
+   "image_sha256": "fa4d4d3894e4b71109b8972ceaf0e6ef823012ac58aaefddd448bf78336ad712",
+   "image_size": [
+    333,
+    1003
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू के प्रतिभाशाली विद्यार्थियों को अब ब्रिटेन के विश्वविद्यालयों में अंतराष्ट्रीय शैक्षणिक अनु Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-my-city-p02-aaba05c8f38c": {
+   "source_sha256": "35849f681babf6fe5482128326e1498c30588de67ecaed71594b661613141145",
+   "image_sha256": "e803d1ec3ddf506b3e15b241e6ba02fca187e7b076f4b5f205f8d4e9990d9c74",
+   "image_size": [
+    848,
+    1106
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "CCSU is named in this second story of the same printed block (auto-split by verify). Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-my-city-p06-e677f2d36c16": {
+   "source_sha256": "90589c6abb7ccdec6688ff4b18546995308cf4326d6b546ff78911321d95612c",
+   "image_sha256": "95af15cbf24e47c10423036ce39ce806d5455236371889ef7ea5ef0266aad459",
+   "image_size": [
+    680,
+    999
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "भारत एवं गाइड्स सीसीएसयू के संयुक्त तत्वावधान में आयोजित पांच दिवसीय गाइड शिविर का शनिवार को समापन ह Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p23-c9e474de197f": {
+   "source_sha256": "9f1e2542ebd59034ddece4eca60992eea5f9b2916326125bf351ae46d3398a26",
+   "image_sha256": "25b6dc115dd97b8f87f127f24f904f94e15ba32cb94a6ccc0e50a736ce375234",
+   "image_size": [
+    497,
+    506
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "प्रतियोगिता का शुभारंभ चौधरी चरण सिंह विश्वविद्यालय के प्रो. असलम जमशेदपुरी ने मशाल जलाकर किया। Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p23-e57fa44af212": {
+   "source_sha256": "9f1e2542ebd59034ddece4eca60992eea5f9b2916326125bf351ae46d3398a26",
+   "image_sha256": "48bad4f7dd06f6062b28b0ac45f84359892a2e652831c2e2fd9d1f084ef59e78",
+   "image_size": [
+    496,
+    787
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "आयोजित सीसीएसयू की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता के महिला पुरुष, एवं ओवरआल चैंपियनशिप की त Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p04-121802aa3c07": {
+   "source_sha256": "7b5550e3939a83042481e4a56ca495d5ad3f1f126c920eed0a860f6fe4d495cd",
+   "image_sha256": "01873b2f24bc03bde327da8438669a1f33c271477dd995b73f834a9e2f253cb8",
+   "image_size": [
+    538,
+    1824
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) के अटल सभागार में शनिवार को भाजपा की ओर से जनप्रतिनिधि संवाद Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p04-5f93f32797cd": {
+   "source_sha256": "7b5550e3939a83042481e4a56ca495d5ad3f1f126c920eed0a860f6fe4d495cd",
+   "image_sha256": "0e9650c98b141d0fca2cff478e0da8d7ade95a684144aa4f178e7daf381f6a3b",
+   "image_size": [
+    549,
+    753
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विवि की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता 2026-27 में पुरुष, महिला एवं ओवरऑल चै Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  }
+ },
+ "layout_presentation": {
+  "reviewed": true,
+  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (photos on top of columns).",
+  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
+  "article_cards": {
+   "amarujala-my-city-p02-a153338e20dc": "fa4d4d3894e4b71109b8972ceaf0e6ef823012ac58aaefddd448bf78336ad712",
+   "amarujala-my-city-p02-aaba05c8f38c": "e803d1ec3ddf506b3e15b241e6ba02fca187e7b076f4b5f205f8d4e9990d9c74",
+   "amarujala-my-city-p06-e677f2d36c16": "95af15cbf24e47c10423036ce39ce806d5455236371889ef7ea5ef0266aad459",
+   "jagran-main-p23-c9e474de197f": "25b6dc115dd97b8f87f127f24f904f94e15ba32cb94a6ccc0e50a736ce375234",
+   "jagran-main-p23-e57fa44af212": "48bad4f7dd06f6062b28b0ac45f84359892a2e652831c2e2fd9d1f084ef59e78",
+   "janwani-main-p04-121802aa3c07": "01873b2f24bc03bde327da8438669a1f33c271477dd995b73f834a9e2f253cb8",
+   "janwani-main-p04-5f93f32797cd": "0e9650c98b141d0fca2cff478e0da8d7ade95a684144aa4f178e7daf381f6a3b"
+  },
+  "frames": {
+   "amarujala-my-city-p02-aaba05c8f38c": [
+    60,
+    980,
+    869,
+    2154
+   ],
+   "janwani-main-p04-5f93f32797cd": [
+    60,
+    2159,
+    869,
+    3390
+   ],
+   "jagran-main-p23-e57fa44af212": [
+    874,
+    980,
+    2285,
+    3390
+   ],
+   "janwani-main-p04-121802aa3c07": [
+    2290,
+    980,
+    2782,
+    2787
+   ],
+   "jagran-main-p23-c9e474de197f": [
+    2290,
+    2792,
+    2782,
+    3390
+   ],
+   "amarujala-my-city-p06-e677f2d36c16": [
+    2787,
+    980,
+    3272,
+    1796
+   ],
+   "amarujala-my-city-p02-a153338e20dc": [
+    2787,
+    1801,
+    3272,
+    3390
+   ]
+  }
+ }
+}
