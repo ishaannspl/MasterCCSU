@@ -1,0 +1,203 @@
+{
+  "amarujala-my-city-p05-ede9bbe7aa79": {
+    "decision": "reject",
+    "source_sha256": "897e7fd532fa7c51a10057bd46ba4393c2c9080d0eda84c3d460fef96a3a4ede",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-07T15:16:39.644485+05:30",
+    "bbox_points": [
+      0.4000000059604645,
+      752.7999877929688,
+      70.0,
+      902.0
+    ]
+  },
+  "hindustan-main-p06-5bfb28af66b0": {
+    "decision": "reject",
+    "source_sha256": "1f117ba01e961afe4c719b8c162baae51dd45eb6962632ce33e9fdebb6d48e6d",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-07T15:16:39.644518+05:30",
+    "bbox_points": [
+      262.0,
+      1310.199951171875,
+      370.20001220703125,
+      1491.800048828125
+    ]
+  },
+  "hindustan-main-p06-6638b64d4833": {
+    "decision": "reject",
+    "source_sha256": "1f117ba01e961afe4c719b8c162baae51dd45eb6962632ce33e9fdebb6d48e6d",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-07T15:16:39.644538+05:30",
+    "bbox_points": [
+      825.2000122070312,
+      1310.5999755859375,
+      943.0,
+      1494.5999755859375
+    ]
+  },
+  "hindustan-main-p07-28264f868ef7": {
+    "decision": "reject",
+    "source_sha256": "b7465fa683944c7c4807f6437f27a9cdc9cbc94411bf20bc58f3203340f2f5ff",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-07T15:16:39.644554+05:30",
+    "bbox_points": [
+      147.1999969482422,
+      567.7999877929688,
+      371.3999938964844,
+      777.4000244140625
+    ]
+  },
+  "hindustan-main-p07-393d51b4669e": {
+    "decision": "reject",
+    "source_sha256": "b7465fa683944c7c4807f6437f27a9cdc9cbc94411bf20bc58f3203340f2f5ff",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-07T15:16:39.644569+05:30",
+    "bbox_points": [
+      627.5999755859375,
+      507.3999938964844,
+      705.0,
+      549.7999877929688
+    ]
+  },
+  "hindustan-main-p07-ebae58a349e2": {
+    "decision": "accept",
+    "source_sha256": "b7465fa683944c7c4807f6437f27a9cdc9cbc94411bf20bc58f3203340f2f5ff",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-07T15:17:05.338440+05:30",
+    "bbox_points": [
+      488.6,
+      440.7,
+      712.4,
+      762.4
+    ],
+    "headline": "बाबा साहेब के विचार आज भी प्रासंगिक: प्रो. परमजीत",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय के मान्यवर कांशीराम शोध पीठ द्वारा भारत रत्न बाबा साहेब डॉ. भीमराव आंबेडकर के महापरिनिर्वाण दिवस पर अटल सभागार में विचार गोष्ठी व वाद-विवाद प्रतियोगिता का आयोजन किया गया।",
+      "complete_article_checked": true,
+      "crop_binding": "45e1be3d9d4a3a6499ad00b5732f9ebe60c09a929036187cca0ff1e9eff82e46"
+    }
+  },
+  "jagran-main-p20-49bd17c55c70": {
+    "decision": "accept",
+    "source_sha256": "b6f2d3feb94dd0531c62067c9b6adf7539a56c2b5682afae75975395bbde42c0",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-07T15:16:41.384735+05:30",
+    "bbox_points": [
+      342.2,
+      1350.4,
+      677.6,
+      1487.2
+    ],
+    "headline": "सीसीएसयू के अटल सभागार में आयोजित राष्ट्रीय विचार गोष्ठी में मंचासीन अतिथि",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के अटल सभागार में आयोजित राष्ट्रीय विचार गोष्ठी में मंचासीन अतिथि",
+      "complete_article_checked": true,
+      "crop_binding": "90f39a0f145db7b7a1a016e31485ffe4cb4ae1724a8a54e270dfbf53f3102082"
+    }
+  },
+  "jagran-main-p20-61efdd56c4a8": {
+    "decision": "accept",
+    "source_sha256": "b6f2d3feb94dd0531c62067c9b6adf7539a56c2b5682afae75975395bbde42c0",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-07T15:17:03.389492+05:30",
+    "bbox_points": [
+      232.1,
+      1233.4,
+      347.2,
+      1486.0
+    ],
+    "headline": "डा. भीमराव आंबेडकर के महापरिनिर्वाण दिवस पर चौधरी चरण सिंह विश्वविद्यालय के अटल सभागार में कांशीराम शोधपीठ की ओर से विचार गोष्ठी और वाद-विवाद प्रतियोगिता का आयोजन किया गया।",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय के अटल सभागार में कांशीराम शोधपीठ की ओर से विचार गोष्ठी और वाद-विवाद प्रतियोगिता का आयोजन किया गया।",
+      "complete_article_checked": true,
+      "crop_binding": "6f7c1277c8cbae9e7f0b8b2d350b9c1063d39be3e461ada60837fc45ba89aa30"
+    }
+  },
+  "amarujala-my-city-p05-3a50098bae80": {
+    "decision": "accept",
+    "source_sha256": "897e7fd532fa7c51a10057bd46ba4393c2c9080d0eda84c3d460fef96a3a4ede",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-07T15:17:03.389634+05:30",
+    "bbox_points": [
+      0.9,
+      702.7,
+      148.1,
+      900.5
+    ],
+    "headline": "डॉ. आंबेडकर को संस्थागत व्यवहार में उतारने की जरूरत",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के कांशीराम शोधपीठ द्वारा डॉ. भीमराव आंबेडकर के परिनिर्वाण दिवस पर अटल सभागार में विचार गोष्ठी एवं वाद-विवाद प्रतियोगिता का आयोजन किया गया।",
+      "complete_article_checked": true,
+      "crop_binding": "a0259e3c1bfd60ec976cf903974901a486b37a245d9267c80e2452c6a7b994cc"
+    }
+  },
+  "hindustan-main-p06-1f5291115dbb": {
+    "decision": "accept",
+    "source_sha256": "1f117ba01e961afe4c719b8c162baae51dd45eb6962632ce33e9fdebb6d48e6d",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-07T15:17:03.389696+05:30",
+    "bbox_points": [
+      845.0,
+      1265.0,
+      941.7,
+      1492.0
+    ],
+    "headline": "गुणवत्ता में सुधार हुआ, एआई सॉफ्टवेयर का हो रहा प्रयोग",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "विवि साहित्यिक चोरी पकड़ने को 'टरनीटिन' सॉफ्टवेयर प्रयुक्त कर रहा है। ... गुणवत्ता में सुधार हो रहा है।-प्रो.जमाल अहमद सिद्दीकी, लाइब्रेरियन, सीसीएसयू",
+      "complete_article_checked": true,
+      "crop_binding": "a13fa0b18c6d0d31ab8a1c25092b6cd216343f2b8a38de138e49d86932c01cf8"
+    }
+  },
+  "hindustan-main-p06-87aa40969b04": {
+    "decision": "reject",
+    "source_sha256": "1f117ba01e961afe4c719b8c162baae51dd45eb6962632ce33e9fdebb6d48e6d",
+    "note": "Final visual gate (duplicate): This is a sub-headline/continuation snippet of the same article #1 within the same newspaper (Hindus",
+    "reviewed_at": "2026-12-07T15:17:23.310675+05:30",
+    "bbox_points": [
+      258.20001220703125,
+      1267.0,
+      499.0,
+      1490.0
+    ],
+    "headline": "सॉफ्टवेयर का असर"
+  },
+  "hindustan-main-p07-78b00e23d9d9": {
+    "decision": "reject",
+    "source_sha256": "b7465fa683944c7c4807f6437f27a9cdc9cbc94411bf20bc58f3203340f2f5ff",
+    "note": "This event is organized by a private trust (Master Sunder Lal Smriti Nyas) at a private residence, not by CCSU.",
+    "reviewed_at": "2026-12-07T15:17:01.722178+05:30",
+    "bbox_points": [
+      261.0,
+      619.0,
+      352.0,
+      775.7000122070312
+    ],
+    "headline": "डॉ. आंबेडकर के विचारों पर विचार एवं काव्य गोष्ठी"
+  }
+}

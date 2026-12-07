@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "date": "2026-12-07",
+  "articles": [
+    {
+      "key": "amarujala-p05-cov-ambedkar-seminar",
+      "publication": "amarujala",
+      "section": "my-city",
+      "page": 5,
+      "source_sha256": "897e7fd532fa7c51a10057bd46ba4393c2c9080d0eda84c3d460fef96a3a4ede",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "डॉ. आंबेडकर को संस्थागत व्यवहार में उतारने की जरूरत",
+      "verified_source_text": "सीसीएसयू के कांशीराम शोधपीठ द्वारा डॉ. भीमराव आंबेडकर के परिनिर्वाण दिवस पर अटल सभागार में विचार गोष्ठी",
+      "bbox_points": [
+        0.0,
+        702.7,
+        140.1,
+        900.5
+      ]
+    },
+    {
+      "key": "hindustan-p06-cov-thesis-software",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 6,
+      "source_sha256": "1f117ba01e961afe4c719b8c162baae51dd45eb6962632ce33e9fdebb6d48e6d",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "सॉफ्टवेयर का असर",
+      "verified_source_text": "चौ. चरण सिंह विवि की ओर से प्रयुक्त एआई सॉफ्टवेयर टरनीटिन का असर दिखने लगा है",
+      "bbox_points": [
+        257.6,
+        1267.0,
+        495.0,
+        1490.5
+      ]
+    },
+    {
+      "key": "hindustan-p06-cov-thesis-quality",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 6,
+      "source_sha256": "1f117ba01e961afe4c719b8c162baae51dd45eb6962632ce33e9fdebb6d48e6d",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "गुणवत्ता में सुधार हुआ, एआई सॉफ्टवेयर का हो रहा प्रयोग",
+      "verified_source_text": "सीसीएसयू ने इन्हीं नियमों को लागू कर दिया था। विवि साहित्यिक चोरी पकड़ने को",
+      "bbox_points": [
+        855.0,
+        1259.0,
+        941.7,
+        1493.2
+      ]
+    },
+    {
+      "key": "hindustan-p07-cov-ambedkar-goshti",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 7,
+      "source_sha256": "b7465fa683944c7c4807f6437f27a9cdc9cbc94411bf20bc58f3203340f2f5ff",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "डॉ. आंबेडकर के विचारों पर विचार एवं काव्य गोष्ठी",
+      "verified_source_text": "रविवार को सीसीएसयू के अटल सभागार में गोष्ठी में मौजूद अतिथि।",
+      "bbox_points": [
+        263.0,
+        622.0,
+        349.0,
+        772.7
+      ]
+    }
+  ]
+}

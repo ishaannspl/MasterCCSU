@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-07",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-my-city-p05-3a50098bae80": {
+   "source_sha256": "897e7fd532fa7c51a10057bd46ba4393c2c9080d0eda84c3d460fef96a3a4ede",
+   "image_sha256": "cc582eeab80941d0285060fba17752bbe52de8092e9ec7d471ea3ab2a9261850",
+   "image_size": [
+    615,
+    826
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू के कांशीराम शोधपीठ द्वारा डॉ. भीमराव आंबेडकर के परिनिर्वाण दिवस पर अटल सभागार में विचार गोष Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p06-1f5291115dbb": {
+   "source_sha256": "1f117ba01e961afe4c719b8c162baae51dd45eb6962632ce33e9fdebb6d48e6d",
+   "image_sha256": "64633e489d478025b047edb559a6cdfd1c14dd1f878925d51553c6abe02c44a5",
+   "image_size": [
+    404,
+    947
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "विवि साहित्यिक चोरी पकड़ने को 'टरनीटिन' सॉफ्टवेयर प्रयुक्त कर रहा है। ... गुणवत्ता में सुधार हो रहा  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      10,
+      404,
+      170
+     ]
+    ],
+    "body_start_y": 185,
+    "scale": 1.7,
+    "body_split_ys": [
+     599
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "hindustan-main-p06-87aa40969b04": {
+   "source_sha256": "1f117ba01e961afe4c719b8c162baae51dd45eb6962632ce33e9fdebb6d48e6d",
+   "image_sha256": "60e3ef50257e039093a3c8aba2cb6920912632456b1beddf64c52d91db6b8240",
+   "image_size": [
+    1005,
+    930
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "पीएचडी थीसिस में साहित्यिक चोरी पकड़ने को चौ.चरण सिंह विवि की ओर से प्रयुक्त एआई सॉफ्टवेयर टरनीटिन क Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p07-ebae58a349e2": {
+   "source_sha256": "b7465fa683944c7c4807f6437f27a9cdc9cbc94411bf20bc58f3203340f2f5ff",
+   "image_sha256": "e0e2170bb84b8b8c366139b2c9d5cc6e9331bc7b7fe4418f88f371331d36e1ca",
+   "image_size": [
+    934,
+    1341
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के मान्यवर कांशीराम शोध पीठ द्वारा भारत रत्न बाबा साहेब डॉ. भीमराव आंबे Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p20-49bd17c55c70": {
+   "source_sha256": "b6f2d3feb94dd0531c62067c9b6adf7539a56c2b5682afae75975395bbde42c0",
+   "image_sha256": "8a97e60385a221c5b16da28ab51d70fd61b73058df9eaf3d6f9d0a149d16204e",
+   "image_size": [
+    1399,
+    571
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू के अटल सभागार में आयोजित राष्ट्रीय विचार गोष्ठी में मंचासीन अतिथि Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p20-61efdd56c4a8": {
+   "source_sha256": "b6f2d3feb94dd0531c62067c9b6adf7539a56c2b5682afae75975395bbde42c0",
+   "image_sha256": "d3c9db2ed47c48575fc6ebef08e7b6193783b51f07f3367548477d43d73244df",
+   "image_size": [
+    480,
+    1053
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के अटल सभागार में कांशीराम शोधपीठ की ओर से विचार गोष्ठी और वाद-विवाद प् Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      480,
+      34
+     ],
+     [
+      0,
+      43,
+      480,
+      79
+     ],
+     [
+      0,
+      87,
+      480,
+      125
+     ]
+    ],
+    "body_start_y": 130,
+    "scale": 1.9500000000000002,
+    "body_split_ys": [
+     548
+    ],
+    "spacing_pixels": 12
+   }
+  }
+ }
+}
