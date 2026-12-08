@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "date": "2026-12-08",
+  "articles": [
+    {
+      "key": "amarujala-ghaziabad-p05-pg-campus-diary",
+      "publication": "amarujala-ghaziabad",
+      "section": "my-city",
+      "page": 5,
+      "source_sha256": "f6cdf36c130fc8b2b7ba56eaf952933f19c19ffa7e3d5337eaf500f0600d48d6",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "डीजे गौरी की प्रस्तुति पर जमकर थिरके छात्र",
+      "verified_source_text": "आईटीएम कॉलेज में विवि का आयोजन",
+      "bbox_points": [
+        5.8,
+        485.0,
+        109.4,
+        613.1
+      ]
+    },
+    {
+      "key": "amarujala-ghaziabad-p05-pg-drone-tech",
+      "publication": "amarujala-ghaziabad",
+      "section": "my-city",
+      "page": 5,
+      "source_sha256": "f6cdf36c130fc8b2b7ba56eaf952933f19c19ffa7e3d5337eaf500f0600d48d6",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "आईआईटी दिल्ली के ड्रोन पार्क पहुंचे छात्र, सीखी आधुनिक तकनीक",
+      "verified_source_text": "एसडीजीआई ग्लोबल यूनिवर्सिटी के छात्र",
+      "bbox_points": [
+        5.8,
+        695.5,
+        109.4,
+        796.1
+      ]
+    },
+    {
+      "key": "amarujala-ghaziabad-p05-pg-blood-donation",
+      "publication": "amarujala-ghaziabad",
+      "section": "my-city",
+      "page": 5,
+      "source_sha256": "f6cdf36c130fc8b2b7ba56eaf952933f19c19ffa7e3d5337eaf500f0600d48d6",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "एनसीसी कैडेट्स ने किया रक्तदान",
+      "verified_source_text": "37 यूपी एनसीसी बटालियन",
+      "bbox_points": [
+        5.8,
+        805.3,
+        138.2,
+        905.9
+      ]
+    },
+    {
+      "key": "hindustan-p04-pg-sports-sepaktakraw",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 4,
+      "source_sha256": "628ccd1db1c75e5c3e6ca633707d13c937f2b920c6f9c350d8391034f29d1ce5",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "ट्रॉफी संग स्पोर्ट्स स्टेडियम पहुंची सेपकटकरा की टीम",
+      "verified_source_text": "मेरठ मंडल की टीम",
+      "bbox_points": [
+        498.3,
+        993.3,
+        713.3,
+        1237.8
+      ]
+    },
+    {
+      "key": "inext-p04-pg-bcom-honors",
+      "publication": "inext",
+      "section": "main",
+      "page": 4,
+      "source_sha256": "b49cbc1f0ce9d04f7d91c4002727c443ebe7fe8a50373301963dcdc16c6b716d",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "बीकॉम ऑनर्स में हासिल किया अव्वल स्थान",
+      "verified_source_text": "सीसीएसयू की ओर से आयोजित दीक्षांत समारोह",
+      "bbox_points": [
+        128.8,
+        706.1,
+        220.8,
+        931.5
+      ]
+    },
+    {
+      "key": "inext-p04-pg-quiz-comp",
+      "publication": "inext",
+      "section": "main",
+      "page": 4,
+      "source_sha256": "b49cbc1f0ce9d04f7d91c4002727c443ebe7fe8a50373301963dcdc16c6b716d",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "क्विज कॉम्पिटिशन में KL ने चौथी बार मारी बाजी",
+      "verified_source_text": "आईआईएमटी विवि में आयोजन",
+      "bbox_points": [
+        229.9,
+        706.1,
+        450.7,
+        931.5
+      ]
+    },
+    {
+      "key": "inext-p04-pg-cultural-fest",
+      "publication": "inext",
+      "section": "main",
+      "page": 4,
+      "source_sha256": "b49cbc1f0ce9d04f7d91c4002727c443ebe7fe8a50373301963dcdc16c6b716d",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "‘ग्लोब टेल्स’ से दिखी 16 देशों की सांस्कृतिक झलक",
+      "verified_source_text": "आईआईएमटी विवि में अंतरराष्ट्रीय छात्र दिवस",
+      "bbox_points": [
+        459.9,
+        706.1,
+        910.6,
+        961.5
+      ]
+    },
+    {
+      "key": "inext-p04-pg-sports-university",
+      "publication": "inext",
+      "section": "main",
+      "page": 4,
+      "source_sha256": "b49cbc1f0ce9d04f7d91c4002727c443ebe7fe8a50373301963dcdc16c6b716d",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "अब तकनीक बताएगी खिलाड़ियों की खूबियां और कमजोरियां",
+      "verified_source_text": "मेजर ध्यानचंद खेल विश्वविद्यालय",
+      "bbox_points": [
+        229.9,
+        1171.9,
+        910.6,
+        1487.4
+      ]
+    }
+  ]
+}

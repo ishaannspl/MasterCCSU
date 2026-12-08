@@ -1,0 +1,490 @@
+{
+  "amarujala-my-city-p05-52994438a2a7": {
+    "decision": "accept",
+    "source_sha256": "ae8a1be0ba1a47cf25dbe28ce26e4f94bc261e6536d7c80041603cfebd35a8e8",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:27:20.562524+05:30",
+    "bbox_points": [
+      133.0,
+      732.0,
+      315.2,
+      821.6
+    ],
+    "headline": "सीसीएसयू की कई परीक्षाओं पर रोक",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) ने परीक्षा कार्यक्रम में बड़ा बदलाव करते हुए परिसर और संबद्ध महाविद्यालयों में संचालित नौ पाठ्यक्रमों की परीक्षाएं अग्रिम आदेश तक स्थगित कर दी हैं",
+      "complete_article_checked": true,
+      "crop_binding": "bda66934b41eaaf478eb7ee2ff8811a126698afc1ecc9b278d7a752379fbb6c1"
+    }
+  },
+  "amarujala-my-city-p05-7c247597da48": {
+    "decision": "accept",
+    "source_sha256": "ae8a1be0ba1a47cf25dbe28ce26e4f94bc261e6536d7c80041603cfebd35a8e8",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:26:55.833225+05:30",
+    "bbox_points": [
+      494.0,
+      717.2,
+      570.8,
+      898.8
+    ],
+    "headline": "सीसीएसयू में हुए व्याख्यान में स्वर्ण भस्म से आधुनिक गोल्ड केमिस्ट्री तक पर की चर्चा",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय में विद्यार्थियों के साथ वैज्ञानिक यात्रा और शोध के अनुभव साझा किए",
+      "complete_article_checked": true,
+      "crop_binding": "368d400d9925167ce45c4a1f299f71a8a8df26a0fd8f23a1045ea28ac006cecc"
+    }
+  },
+  "amarujala-my-city-p05-c596b7718265": {
+    "decision": "accept",
+    "source_sha256": "ae8a1be0ba1a47cf25dbe28ce26e4f94bc261e6536d7c80041603cfebd35a8e8",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:27:02.938308+05:30",
+    "bbox_points": [
+      412.2,
+      719.0,
+      497.2,
+      898.4
+    ],
+    "headline": "मेरठ से मेलबर्न तक पहुंचा वैज्ञानिक सफर, प्रो. सुरेश ने साझा किए अनुभव",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "प्रो. सुरेश के भार्गव ने सोमवार को चौधरी चरण सिंह विश्वविद्यालय में विद्यार्थियों के साथ वैज्ञानिक यात्रा और शोध के अनुभव साझा किए",
+      "complete_article_checked": true,
+      "crop_binding": "93a880171a33e68b98453572f09f06934bad2eb8ecc161e6360fc67d5bd15be5"
+    }
+  },
+  "amarujala-ghaziabad-my-city-p05-39f8b2519b9f": {
+    "decision": "reject",
+    "source_sha256": "f6cdf36c130fc8b2b7ba56eaf952933f19c19ffa7e3d5337eaf500f0600d48d6",
+    "note": "Contained inside multi-column CCSU clip amarujala-ghaziabad-my-city-p05-c5726a62d0c3",
+    "reviewed_at": "2026-12-08T17:27:26.953340+05:30",
+    "bbox_points": [
+      151.60000610351562,
+      430.79998779296875,
+      432.79998779296875,
+      693.5999755859375
+    ]
+  },
+  "amarujala-ghaziabad-my-city-p05-7298cf5f032d": {
+    "decision": "reject",
+    "source_sha256": "f6cdf36c130fc8b2b7ba56eaf952933f19c19ffa7e3d5337eaf500f0600d48d6",
+    "note": "This is a partial crop/fragment of the full story already captured in candidate amarujala-ghaziabad-my-city-p05-39f8b2519b9f.",
+    "reviewed_at": "2026-12-08T17:26:55.017049+05:30",
+    "bbox_points": [
+      152.39999389648438,
+      431.6000061035156,
+      262.3999938964844,
+      494.3999938964844
+    ]
+  },
+  "amarujala-ghaziabad-my-city-p05-a976b157feff": {
+    "decision": "reject",
+    "source_sha256": "f6cdf36c130fc8b2b7ba56eaf952933f19c19ffa7e3d5337eaf500f0600d48d6",
+    "note": "Contained inside multi-column CCSU clip amarujala-ghaziabad-my-city-p05-c5726a62d0c3",
+    "reviewed_at": "2026-12-08T17:27:26.953389+05:30",
+    "bbox_points": [
+      362.79998779296875,
+      684.7999877929688,
+      492.0,
+      705.5999755859375
+    ]
+  },
+  "amarujala-ghaziabad-my-city-p05-c5726a62d0c3": {
+    "decision": "accept",
+    "source_sha256": "f6cdf36c130fc8b2b7ba56eaf952933f19c19ffa7e3d5337eaf500f0600d48d6",
+    "note": "Edge guard: left edge 119 sliced through 16 printed words -> 8",
+    "reviewed_at": "2026-12-08T17:27:18.982664+05:30",
+    "bbox_points": [
+      113.2,
+      434.8,
+      576.0,
+      804.8
+    ],
+    "headline": "सीसीएसयू की कई परीक्षाओं पर रोक एलएलबी से बीकॉम तक के पेपर स्थगित",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने परीक्षा कार्यक्रम में बड़ा बदलाव करते हुए विश्वविद्यालय परिसर और संबद्ध महाविद्यालयों में संचालित नौ पाठ्यक्रमों की परीक्षाएं अग्रिम आदेश तक स्थगित कर दी हैं।",
+      "complete_article_checked": true,
+      "crop_binding": "80726962f9a561c27653eb18899ce02f9235fec194f2f5d04a4fca91848688cd"
+    }
+  },
+  "hindustan-main-p04-0543d36dfcff": {
+    "decision": "reject",
+    "source_sha256": "628ccd1db1c75e5c3e6ca633707d13c937f2b920c6f9c350d8391034f29d1ce5",
+    "note": "This story is about a protest/complaint by electric bus employees against their outsourcing firms regarding exploitation and salary; it is not related to CCSU.",
+    "reviewed_at": "2026-12-08T17:26:55.017299+05:30",
+    "bbox_points": [
+      731.5999755859375,
+      324.20001220703125,
+      947.0,
+      702.5999755859375
+    ]
+  },
+  "hindustan-main-p04-52130feefbbc": {
+    "decision": "reject",
+    "source_sha256": "628ccd1db1c75e5c3e6ca633707d13c937f2b920c6f9c350d8391034f29d1ce5",
+    "note": "The story is about an event at Gurukul Dev Rishi where the Vice Chancellor of the Sports University (Major General Deep Ahlawat) was the guest. It does not involve CCSU.",
+    "reviewed_at": "2026-12-08T17:26:55.017333+05:30",
+    "bbox_points": [
+      729.2000122070312,
+      941.7999877929688,
+      947.0,
+      1339.800048828125
+    ]
+  },
+  "hindustan-main-p07-724c012dd319": {
+    "decision": "accept",
+    "source_sha256": "87d4b6c337e73a3fb19135172365d9de8f0f432489b64ac5285c993e35efcd6d",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:27:20.562841+05:30",
+    "bbox_points": [
+      31.7,
+      370.6,
+      606.2,
+      774.4
+    ],
+    "parts_points": [
+      [
+        31.7,
+        370.6,
+        606.2,
+        459.6
+      ],
+      [
+        31.7,
+        461.6,
+        144.4,
+        774.4
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 112.7,
+    "headline": "सीसीएसयू: प्रथम सेमेस्टर के मुख्य, एक्स-बैक पेपर स्थगित",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "विवि कैंपस एवं संबद्ध कॉलेजों में दस दिसंबर से दो पालियों में प्रस्तावित विषम सेमेस्टर परीक्षाओं में प्रथम सेमेस्टर के पेपर स्थगित हो गए हैं।",
+      "complete_article_checked": true,
+      "crop_binding": "cbc1519459ba2fa2ca82840be42ef6dba66e2ec4708d01c481233d9dbf654b81"
+    }
+  },
+  "hindustan-main-p07-c5e76f50fa58": {
+    "decision": "reject",
+    "source_sha256": "87d4b6c337e73a3fb19135172365d9de8f0f432489b64ac5285c993e35efcd6d",
+    "note": "This is a small fragment/label for a larger story. Candidate #2 is the full story from the same page.",
+    "reviewed_at": "2026-12-08T17:26:55.017459+05:30",
+    "bbox_points": [
+      56.400001525878906,
+      458.6000061035156,
+      119.4000015258789,
+      482.20001220703125
+    ]
+  },
+  "hindustan-main-p07-cd17e75880cd": {
+    "decision": "accept",
+    "source_sha256": "87d4b6c337e73a3fb19135172365d9de8f0f432489b64ac5285c993e35efcd6d",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:27:10.837277+05:30",
+    "bbox_points": [
+      33.3,
+      26.0,
+      719.0,
+      367.6
+    ],
+    "headline": "केवल प्रतिभा नहीं, नए सवालों की तलाश जरूरी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "आरएमआईटी मेलबर्न के वैज्ञानिक प्रो. सुरेश भार्गव ने रखे विचार... वह सीसीएसयू कैंपस के भौतिक विज्ञान विभाग में होमी भाभा व्याख्यान श्रृंखला में बतौर मुख्य वक्ता बोल रहे थे।",
+      "complete_article_checked": true,
+      "crop_binding": "9fdcbb56ab015d54768d158af0d5720910d82def285950c6ed04a5d6c0f59565"
+    }
+  },
+  "hindustan-main-p07-f4cf43ec7cb0": {
+    "decision": "reject",
+    "source_sha256": "87d4b6c337e73a3fb19135172365d9de8f0f432489b64ac5285c993e35efcd6d",
+    "note": "This is a small text fragment of the story already captured in full by candidate #2 on the same page.",
+    "reviewed_at": "2026-12-08T17:26:55.017595+05:30",
+    "bbox_points": [
+      147.60000610351562,
+      320.6000061035156,
+      257.0,
+      370.6000061035156
+    ]
+  },
+  "inext-main-p04-41864eb730b8": {
+    "decision": "accept",
+    "source_sha256": "b49cbc1f0ce9d04f7d91c4002727c443ebe7fe8a50373301963dcdc16c6b716d",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:27:02.938484+05:30",
+    "bbox_points": [
+      575.2,
+      61.2,
+      694.4,
+      695.5
+    ],
+    "headline": "नौ विषयों की मुख्य, बैक पेपर व एक्स परीक्षाएं स्थगित",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की ओर से 10 दिसंबर से दिसंबर-2024 की विषम सेमेस्टर परीक्षाएं शुरू की जा रही हैं. इसमें एक बड़ा बदलाव यह कि विश्वविद्यालय ने सोमवार को नौ पाठ्यक्रमों के विषम सेमेस्टर परीक्षाओं को फिलहाल स्थगित कर दिया है.",
+      "complete_article_checked": true,
+      "crop_binding": "76b020e2eb2bb5d2ce64073e2086a29a659024ec87d1c281141870af3e8675be"
+    }
+  },
+  "jagran-main-p07-1b1ef81fdb1e": {
+    "decision": "accept",
+    "source_sha256": "4517157db37b33c070fa025b0c753f982c45554c771df3e429fdf23676a68cb9",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:29:44.832711+05:30",
+    "bbox_points": [
+      458.6,
+      520.6,
+      915.8,
+      774.0
+    ],
+    "headline": "प्रो. भार्गव ने साझा किया वैज्ञानिक यात्रा",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "प्रोफेसर सुरेश के. भार्गव ने सोमवार को चौधरी चरण सिंह विश्वविद्यालय में विद्यार्थियों के साथ अपनी प्रेरक वैज्ञानिक यात्रा साझा की।",
+      "complete_article_checked": true,
+      "crop_binding": "018d80d002ac83207dfe3de18e280d31a2ccca08652870f8d84d1f784de2599b"
+    }
+  },
+  "jagran-main-p07-39accc0724c1": {
+    "decision": "reject",
+    "source_sha256": "4517157db37b33c070fa025b0c753f982c45554c771df3e429fdf23676a68cb9",
+    "note": "Same-paper repeat capture of the same story, kept once under f53d5d0b4ea6",
+    "reviewed_at": "2026-12-08T17:27:02.938258+05:30",
+    "bbox_points": [
+      4.400000095367432,
+      826.4000244140625,
+      222.0,
+      1484.4000244140625
+    ],
+    "duplicate_of": "jagran-main-p07-f53d5d0b4ea6"
+  },
+  "jagran-main-p07-c9c4eb1a944f": {
+    "decision": "reject",
+    "source_sha256": "4517157db37b33c070fa025b0c753f982c45554c771df3e429fdf23676a68cb9",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p07-1b1ef81fdb1e",
+    "reviewed_at": "2026-12-08T17:27:26.953426+05:30",
+    "bbox_points": [
+      693.2000122070312,
+      548.4000244140625,
+      805.2000122070312,
+      778.4000244140625
+    ]
+  },
+  "jagran-main-p07-f53d5d0b4ea6": {
+    "decision": "reject",
+    "source_sha256": "4517157db37b33c070fa025b0c753f982c45554c771df3e429fdf23676a68cb9",
+    "note": "Pass-2 clip audit: The clip contains multiple unrelated snippets (school trip, pension protest, CSR financial literacy ",
+    "reviewed_at": "2026-12-08T17:28:54.095381+05:30",
+    "bbox_points": [
+      6.400000095367432,
+      840.4000244140625,
+      223.8000030517578,
+      1480.4000244140625
+    ],
+    "headline": "दादी आश्रम में यूथ विंग्स ने वितरित की आवश्यक सामग्री"
+  },
+  "jagran-main-p17-893153f8a3fc": {
+    "decision": "accept",
+    "source_sha256": "b1466c6eefe27690e66b1660ed1b269c1cb7ebfb84339e5b49f279453984a909",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:29:44.832903+05:30",
+    "bbox_points": [
+      227.8,
+      48.2,
+      908.4,
+      283.2
+    ],
+    "headline": "मिट्टी में दफन हैं ब्रज का इतिहास",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय के इतिहास विभाग की गेस्ट फैकल्टी और शोधार्थी प्रज्ञा माहेश्वरी ने पैंठा के पुरातात्विक महत्व पर प्रकाश डाला",
+      "complete_article_checked": true,
+      "crop_binding": "bd1be1822e3846b689e35420698627acededec15c309d5bc6ca13e4eb5e7aac1"
+    }
+  },
+  "jagran-main-p17-912143ccf03f": {
+    "decision": "reject",
+    "source_sha256": "b1466c6eefe27690e66b1660ed1b269c1cb7ebfb84339e5b49f279453984a909",
+    "note": "Final visual gate (duplicate): This is the exact same story regarding the postponement of nine courses' exams appearing within the ",
+    "reviewed_at": "2026-12-08T17:31:12.889746+05:30",
+    "bbox_points": [
+      344.0,
+      1019.4000244140625,
+      835.7999877929688,
+      1386.800048828125
+    ],
+    "headline": "नौ पाठ्यक्रमों की मुख्य, बैक पेपर व एक्स परीक्षाएं स्थगित"
+  },
+  "jagran-main-p17-ff79f4b01c57": {
+    "decision": "reject",
+    "source_sha256": "b1466c6eefe27690e66b1660ed1b269c1cb7ebfb84339e5b49f279453984a909",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p17-893153f8a3fc",
+    "reviewed_at": "2026-12-08T17:27:26.953460+05:30",
+    "bbox_points": [
+      347.6000061035156,
+      84.0,
+      456.3999938964844,
+      287.6000061035156
+    ]
+  },
+  "jagran-ghaziabad-main-p18-0690d282bc3d": {
+    "decision": "accept",
+    "source_sha256": "37ea405c988248bea0f2c259d5ae74ea2e6293cd82bf7acff65cc9c69a8c02c0",
+    "note": "Edge guard: left edge 172 sliced through 23 printed words -> 118",
+    "reviewed_at": "2026-12-08T17:29:19.625892+05:30",
+    "bbox_points": [
+      118.0,
+      331.9,
+      811.6,
+      816.9
+    ],
+    "headline": "नौ पाठ्यक्रमों की विषम सेमेस्टर परीक्षाएं स्थगित",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की ओर से... नौ पाठ्यक्रमों के विषम सेमेस्टर परीक्षाओं को फिलहाल स्थगित कर दिया है।",
+      "complete_article_checked": true,
+      "crop_binding": "73e29c7730e019426ae121f70009d9d2b8167d20eebbed97d854665346cd143c"
+    }
+  },
+  "jagran-ghaziabad-main-p18-3eb16d3656f8": {
+    "decision": "reject",
+    "source_sha256": "37ea405c988248bea0f2c259d5ae74ea2e6293cd82bf7acff65cc9c69a8c02c0",
+    "note": "Contained inside multi-column CCSU clip jagran-ghaziabad-main-p18-0690d282bc3d",
+    "reviewed_at": "2026-12-08T17:29:38.266160+05:30",
+    "bbox_points": [
+      228.39999389648438,
+      398.3999938964844,
+      345.20001220703125,
+      711.2000122070312
+    ],
+    "headline": "23 कालेजों की परीक्षा व्यवस्था तीन केंद्रों के हवाले"
+  },
+  "jagran-ghaziabad-main-p18-d8463a795cff": {
+    "decision": "reject",
+    "source_sha256": "37ea405c988248bea0f2c259d5ae74ea2e6293cd82bf7acff65cc9c69a8c02c0",
+    "note": "Contained inside multi-column CCSU clip jagran-ghaziabad-main-p18-0690d282bc3d",
+    "reviewed_at": "2026-12-08T17:29:38.266213+05:30",
+    "bbox_points": [
+      343.3999938964844,
+      398.3999938964844,
+      459.3999938964844,
+      710.7999877929688
+    ],
+    "headline": "कालेजों की लापरवाही से प्रवेशपत्र पर संकट"
+  },
+  "janwani-main-p04-38ea3a9825fd": {
+    "decision": "accept",
+    "source_sha256": "45bbbab0a7fed3c948ab84a1f3f5f0f8e762e1d0b6454a54ded8225c592dd881",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:26:55.835005+05:30",
+    "bbox_points": [
+      541.2,
+      823.6,
+      672.0,
+      1095.6
+    ],
+    "headline": "विद्यार्थियों ने सीखा पैसों का प्रबंधन",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय के वाणिज्य विभाग की ओर से 4 और 5 दिसंबर को दो दिवसीय वित्तीय साक्षरता कार्यक्रम आयोजित किया गया।",
+      "complete_article_checked": true,
+      "crop_binding": "c65f1512d0eb4a5472b1fdc1e3c1f34fbea7d6f5f03f73bf08636002c61608c7"
+    }
+  },
+  "janwani-main-p04-f91f31413492": {
+    "decision": "accept",
+    "source_sha256": "45bbbab0a7fed3c948ab84a1f3f5f0f8e762e1d0b6454a54ded8225c592dd881",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:29:19.120778+05:30",
+    "bbox_points": [
+      854.3,
+      711.0,
+      928.8,
+      1286.0
+    ],
+    "headline": "मेरठ कॉलेज में आत्मरक्षा के गुर सीखें विद्यार्थी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "मेरठ कॉलेज में सोमवार को समानता क्लब की ओर से आत्मरक्षा और लैंगिक समानता को लेकर एक दिवसीय जागरूकता कार्यक्रम आयोजित किया गया।",
+      "complete_article_checked": true,
+      "crop_binding": "26184c87bb235afc3361aaf09e8dec65d760f96bfa141d98e3448f9970e18a67"
+    }
+  },
+  "janwani-main-p07-6d86de1148dd": {
+    "decision": "accept",
+    "source_sha256": "d71a389e5c237b1225ddaf2d33d1d34a7274190f4dfbbe10e6bb36b2e3b01536",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-08T17:27:20.563420+05:30",
+    "bbox_points": [
+      677.7,
+      1150.6,
+      929.2,
+      1440.0
+    ],
+    "headline": "स्वर्ण भस्म से मिली गोल्ड केमिस्ट्री में शोध की प्रेरणा",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "सोमवार को चौधरी चरण सिंह विश्वविद्यालय में आयोजित होमी भाभा व्याख्यान श्रृंखला में अपनी वैज्ञानिक यात्रा",
+      "complete_article_checked": true,
+      "crop_binding": "213938cf06fb06f0b546e4079112b913eabc1aa9c0cd8622979632dae948675b"
+    }
+  }
+}
