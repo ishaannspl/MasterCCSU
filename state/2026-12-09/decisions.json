@@ -1,0 +1,236 @@
+{
+  "amarujala-my-city-p05-69edc56f0947": {
+    "decision": "reject",
+    "source_sha256": "0c77c489e6ef807861c89721952be1d1b08e598edcbb687fb16c67492829d6e5",
+    "note": "Contained inside multi-column CCSU clip amarujala-my-city-p05-fd65f4991996",
+    "reviewed_at": "2026-12-09T18:14:35.967297+05:30",
+    "bbox_points": [
+      493.6000061035156,
+      676.4000244140625,
+      576.0,
+      805.5999755859375
+    ]
+  },
+  "amarujala-my-city-p05-bc5545b72a47": {
+    "decision": "accept",
+    "source_sha256": "0c77c489e6ef807861c89721952be1d1b08e598edcbb687fb16c67492829d6e5",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-09T18:15:16.956442+05:30",
+    "bbox_points": [
+      140.0,
+      650.4,
+      408.8,
+      822.2
+    ],
+    "headline": "प्रो. गुप्ता के लिए बदला गया पद",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "The OCR mentions 'विश्वविद्यालय' (University) and 'प्रो. मृदुल कुमार गुप्ता' (Prof. Mridul Kumar Gupta), a prominent CCSU official, regarding his appointment as Director of Ranking and Accreditation.",
+      "complete_article_checked": true,
+      "crop_binding": "1850841cc4b27de3f3c58d60183695e95f0a4f7dc50dffbd7c42c3b341a130e1"
+    }
+  },
+  "amarujala-my-city-p05-fd65f4991996": {
+    "decision": "reject",
+    "source_sha256": "0c77c489e6ef807861c89721952be1d1b08e598edcbb687fb16c67492829d6e5",
+    "note": "Final visual gate (negative): This article covers a protest (विरोध) by the Law Teachers Association against changes in practical e",
+    "reviewed_at": "2026-12-09T18:15:37.904700+05:30",
+    "bbox_points": [
+      411.20001220703125,
+      653.5999755859375,
+      574.4000244140625,
+      898.4000244140625
+    ],
+    "headline": "सीसीएसयू : एलएलबी की प्रायोगिक परीक्षाओं में बदलाव का विरोध"
+  },
+  "amarujala-ghaziabad-my-city-p05-23dcb14f30a5": {
+    "decision": "reject",
+    "source_sha256": "f03a3c52601ebbe17116e1a85cfea6ac6d09720623b6a40e8b02ee75a5b60716",
+    "note": "Pass-2 clip audit: The article is about nodal centers for UP Board exams (secondary education) and a primary school ini",
+    "reviewed_at": "2026-12-09T18:15:00.939806+05:30",
+    "bbox_points": [
+      236.39999389648438,
+      160.39999389648438,
+      572.5999755859375,
+      352.0
+    ],
+    "headline": "परीक्षा के लिए छह नोडल केंद्र घोषित"
+  },
+  "hindustan-main-p04-159a1637671f": {
+    "decision": "reject",
+    "source_sha256": "3644a6df9291319bf96686fd13d3ad7b0721b128d7c47b58547cc07a08e9a55e",
+    "note": "Pass-2 clip audit: This is a sports news story about a wrestler's achievement in the Commonwealth Wrestling Championshi",
+    "reviewed_at": "2026-12-09T18:15:00.939855+05:30",
+    "bbox_points": [
+      488.0,
+      316.79998779296875,
+      606.0,
+      468.0
+    ],
+    "headline": "कॉमनवेल्थ कुश्ती में रजत पदक जीतकर मेरठ लौटे मुकुल"
+  },
+  "hindustan-main-p04-9be6c08f94fe": {
+    "decision": "accept",
+    "source_sha256": "3644a6df9291319bf96686fd13d3ad7b0721b128d7c47b58547cc07a08e9a55e",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-09T18:14:30.854622+05:30",
+    "bbox_points": [
+      605.7,
+      317.2,
+      718.2,
+      470.0
+    ],
+    "headline": "सह विवि में भव्य स्वागत किया गया",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "भारत पहुंचने पर वह एयरपोर्ट से सीधे मेरठ चौधरी चरण सिंह विवि के कुश्ती स्टेडियम पहुंचे।",
+      "complete_article_checked": true,
+      "crop_binding": "5be224c4ef0b9e4246f49831e3aec01fe4c77268eb8a70a206624c79f031a9eb"
+    }
+  },
+  "jagran-main-p22-01c8b42d4c22": {
+    "decision": "reject",
+    "source_sha256": "1f4dfdd479383b8ea556f08f350528726ff1176face64c0b3a36f8e4fdc1c1e1",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p22-b63908a6b8e4",
+    "reviewed_at": "2026-12-09T18:14:35.967345+05:30",
+    "bbox_points": [
+      232.39999389648438,
+      1178.0,
+      329.6000061035156,
+      1244.4000244140625
+    ]
+  },
+  "jagran-main-p22-15c7932c6513": {
+    "decision": "reject",
+    "source_sha256": "1f4dfdd479383b8ea556f08f350528726ff1176face64c0b3a36f8e4fdc1c1e1",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p22-b63908a6b8e4",
+    "reviewed_at": "2026-12-09T18:14:35.967377+05:30",
+    "bbox_points": [
+      108.80000305175781,
+      1136.800048828125,
+      342.0,
+      1492.0
+    ]
+  },
+  "jagran-main-p22-b63908a6b8e4": {
+    "decision": "accept",
+    "source_sha256": "1f4dfdd479383b8ea556f08f350528726ff1176face64c0b3a36f8e4fdc1c1e1",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-09T18:15:16.956636+05:30",
+    "bbox_points": [
+      2.4,
+      1145.8,
+      453.2,
+      1466.5
+    ],
+    "headline": "मुकुल ने पहली अंतरराष्ट्रीय प्रतियोगिता में जीता रजत",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय में बीपीईएस के प्रथम वर्ष के छात्र व पहलवान मुकुल चौधरी ने अंतरराष्ट्रीय कुश्ती प्रतियोगिता में देश के लिए रजत पदक जीता है",
+      "complete_article_checked": true,
+      "crop_binding": "b642b45ea5fa951d8ca4d939b91a0c9c5300e6ee00539a16b9b7f050e63d9561"
+    }
+  },
+  "jagran-ghaziabad-main-p16-63386d6d7f90": {
+    "decision": "accept",
+    "source_sha256": "9bdc4cd19249f2503866dbda8550a0ee1c4d6a212a56329f9a294e0a776b4265",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-09T18:14:34.191460+05:30",
+    "bbox_points": [
+      696.8,
+      1318.2,
+      915.4,
+      1482.0
+    ],
+    "parts_points": [
+      [
+        696.8,
+        1318.2,
+        915.4,
+        1344.4
+      ],
+      [
+        696.8,
+        1346.4,
+        811.6,
+        1482.0
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 114.8,
+    "headline": "सीसीएसयू की परीक्षाएं अग्रिम आदेश तक स्थगित",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने 10 दिसंबर से होने वाली सेमेस्टर परीक्षाओं के संबंध में परीक्षा से तीन दिन पहले उनको स्थगित करने का फैसला किया है।",
+      "complete_article_checked": true,
+      "crop_binding": "2d1b3bf3fcc3b05c72406a2d6e94c93dcf7d51e1e4d8b081ad1a743cdb756805"
+    }
+  },
+  "jagran-ghaziabad-main-p16-f111d04b2687": {
+    "decision": "reject",
+    "source_sha256": "9bdc4cd19249f2503866dbda8550a0ee1c4d6a212a56329f9a294e0a776b4265",
+    "note": "Non-CCSU news regarding residential society elections.",
+    "reviewed_at": "2026-12-09T18:14:25.983496+05:30",
+    "bbox_points": [
+      701.2000122070312,
+      963.2000122070312,
+      919.8200073242188,
+      1486.0
+    ]
+  },
+  "jagran-ghaziabad-main-p19-618a9d7e001e": {
+    "decision": "accept",
+    "source_sha256": "cdbe22c383af7bb7282e9c24866d79eccb3b9a0ed7db7a3b2ae4c52ee669197e",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-09T18:14:34.191549+05:30",
+    "bbox_points": [
+      696.8,
+      860.6,
+      917.4,
+      1002.8
+    ],
+    "parts_points": [
+      [
+        696.8,
+        860.6,
+        917.4,
+        887.6
+      ],
+      [
+        696.8,
+        889.6,
+        811.2,
+        1002.8
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 114.4,
+    "headline": "अभियान की प्रगति रिपोर्ट तीन कार्य दिवसों के भीतर",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय प्रशासन ने सख्ती दिखाई है | विश्वविद्यालय ने सभी संबद्ध महाविद्यालयों और संस्थानों से नशामुक्त परिसर अभियान की प्रगति रिपोर्ट मांगी है",
+      "complete_article_checked": true,
+      "crop_binding": "3ff32a5fafbdf4db093e0f990f016ec2d0c1c45a03463bb46a453014def9d755"
+    }
+  }
+}

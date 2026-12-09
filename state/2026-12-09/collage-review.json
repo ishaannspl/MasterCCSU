@@ -1,0 +1,175 @@
+{
+ "date": "2026-12-09",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-my-city-p05-bc5545b72a47": {
+   "source_sha256": "0c77c489e6ef807861c89721952be1d1b08e598edcbb687fb16c67492829d6e5",
+   "image_sha256": "781836dec7a1c2bb71a24786acf78d1604ab423c80788d7ec78fc682d29a9bae",
+   "image_size": [
+    1121,
+    716
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 0,
+    "urgency": 2,
+    "prominence": 5
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "The OCR mentions 'विश्वविद्यालय' (University) and 'प्रो. मृदुल कुमार गुप्ता' (Prof. Mridul Kumar Gup Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-my-city-p05-fd65f4991996": {
+   "source_sha256": "0c77c489e6ef807861c89721952be1d1b08e598edcbb687fb16c67492829d6e5",
+   "image_sha256": "09d0339398ec59ea271dd374bfae4279232e610ba8cf4cf2ab725e5af35562af",
+   "image_size": [
+    681,
+    1021
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 0,
+    "urgency": 2,
+    "prominence": 5
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू में एलएलबी की प्रायोगिक परीक्षाओं में परीक्षकों की नियुक्ति को लेकर विधि शिक्षक संघ ने आपत् Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p04-9be6c08f94fe": {
+   "source_sha256": "3644a6df9291319bf96686fd13d3ad7b0721b128d7c47b58547cc07a08e9a55e",
+   "image_sha256": "f4ad61b5f2f8f2ad006a091ca000da1bfbceadd8aeeb84c172eafbba87aa6782",
+   "image_size": [
+    470,
+    638
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "भारत पहुंचने पर वह एयरपोर्ट से सीधे मेरठ चौधरी चरण सिंह विवि के कुश्ती स्टेडियम पहुंचे। Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p22-b63908a6b8e4": {
+   "source_sha256": "1f4dfdd479383b8ea556f08f350528726ff1176face64c0b3a36f8e4fdc1c1e1",
+   "image_sha256": "393d1e8d7a869143ba46509bd9437e78db4928b90d3b128df7dd8d7d23ad5348",
+   "image_size": [
+    1879,
+    1337
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय में बीपीईएस के प्रथम वर्ष के छात्र व पहलवान मुकुल चौधरी ने अंतरराष्ट्री Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-ghaziabad-main-p16-63386d6d7f90": {
+   "source_sha256": "9bdc4cd19249f2503866dbda8550a0ee1c4d6a212a56329f9a294e0a776b4265",
+   "image_sha256": "78d17874964688e5fc98fa9e8c17cdbb61b247d84c564478a8c8192fda42993b",
+   "image_size": [
+    478,
+    630
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने 10 दिसंबर से होने वाली सेमेस्टर परीक्षाओं के संबंध में परीक्षा से ती Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-ghaziabad-main-p19-618a9d7e001e": {
+   "source_sha256": "cdbe22c383af7bb7282e9c24866d79eccb3b9a0ed7db7a3b2ae4c52ee669197e",
+   "image_sha256": "655470239688ed1df4f86cf345514a5f6402caa33d01f387175d4b5546db7ee5",
+   "image_size": [
+    477,
+    540
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय प्रशासन ने सख्ती दिखाई है | विश्वविद्यालय ने सभी संबद्ध महाविद्यालयों औ Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  }
+ },
+ "layout_presentation": {
+  "reviewed": true,
+  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (photo row + amaruj#0).",
+  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
+  "article_cards": {
+   "amarujala-my-city-p05-bc5545b72a47": "781836dec7a1c2bb71a24786acf78d1604ab423c80788d7ec78fc682d29a9bae",
+   "hindustan-main-p04-9be6c08f94fe": "f4ad61b5f2f8f2ad006a091ca000da1bfbceadd8aeeb84c172eafbba87aa6782",
+   "jagran-main-p22-b63908a6b8e4": "393d1e8d7a869143ba46509bd9437e78db4928b90d3b128df7dd8d7d23ad5348",
+   "jagran-ghaziabad-main-p16-63386d6d7f90": "78d17874964688e5fc98fa9e8c17cdbb61b247d84c564478a8c8192fda42993b",
+   "jagran-ghaziabad-main-p19-618a9d7e001e": "655470239688ed1df4f86cf345514a5f6402caa33d01f387175d4b5546db7ee5"
+  },
+  "frames": {
+   "jagran-main-p22-b63908a6b8e4": [
+    60,
+    980,
+    1577,
+    2133
+   ],
+   "amarujala-my-city-p05-bc5545b72a47": [
+    1582,
+    980,
+    3272,
+    2133
+   ],
+   "jagran-ghaziabad-main-p19-618a9d7e001e": [
+    60,
+    2138,
+    1249,
+    3390
+   ],
+   "jagran-ghaziabad-main-p16-63386d6d7f90": [
+    1254,
+    2138,
+    2275,
+    3390
+   ],
+   "hindustan-main-p04-9be6c08f94fe": [
+    2280,
+    2138,
+    3272,
+    3390
+   ]
+  }
+ }
+}
