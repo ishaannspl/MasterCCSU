@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "articles": [
+    {
+      "key": "jagran-ghaziabad-p21-cov-ccsu-exams",
+      "publication": "jagran-ghaziabad",
+      "section": "main",
+      "page": 21,
+      "source_sha256": "f434d43ea32cc913afcd6302b99b91633f90786fdf88a1178547412eafdba8db",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "चौ. चरण सिंह विवि में विषम सेमेस्टर की परीक्षाएं आज से",
+      "verified_source_text": "नकलविहीन परीक्षा कराने के लिए सीसीएसयू ने सभी राजकीय, अनुदानित और निजी कालेजों को कड़े निर्देश जारी किए हैं।",
+      "bbox_points": [
+        341.4,
+        1201.4,
+        678.0,
+        1481.0
+      ]
+    }
+  ]
+}

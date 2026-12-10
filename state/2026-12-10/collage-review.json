@@ -1,0 +1,202 @@
+{
+ "date": "2026-12-10",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-my-city-p05-fd65f4991996": {
+   "source_sha256": "5bca56ebbff5743a33a69bcfd35eefed5d3521ade860b22baaddf831c41dae77",
+   "image_sha256": "3392248df193a7d472a042191944abead96901c2dd1637c02407e0d369f898d6",
+   "image_size": [
+    1713,
+    791
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय की विषम सेमेस्टर परीक्षाएं ठीक एक दिन पहले विवि ने छह महाविद्यालयों के  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-ghaziabad-my-city-p06-819747f57657": {
+   "source_sha256": "09f4d8ea8c80ad0641e378a1b183b8837fd44482479e2691a7f9589b76e66656",
+   "image_sha256": "dea2e490c67f2101af8afaabf852697bb99c6724ac8639caff271bfa8cb0a9a4",
+   "image_size": [
+    673,
+    690
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की विषम सेमेस्टर सत्र 2024-25 (दिसंबर- 2024) परीक्षाओं को सु Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-ghaziabad-my-city-p06-ed30cd2f9e9a": {
+   "source_sha256": "09f4d8ea8c80ad0641e378a1b183b8837fd44482479e2691a7f9589b76e66656",
+   "image_sha256": "de1342050cf891f99898e7501a58aab33b6b584521f3675ce433a94558e74ebe",
+   "image_size": [
+    325,
+    407
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने आज से शुरू होने वाली परीक्षाओं के प्रवेश पत्र और परीक्षा केंद्रों की Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-ghaziabad-my-city-p06-f859aa522611": {
+   "source_sha256": "09f4d8ea8c80ad0641e378a1b183b8837fd44482479e2691a7f9589b76e66656",
+   "image_sha256": "76cc97dad63e64e5f07bbea83f31fb709d8a5735219ec4b68f47864466e667b0",
+   "image_size": [
+    370,
+    690
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय 3 स्नातक एनईपी पाठ्यक्रमों की परीक्षाओं को लेकर नया कार्यक्रम जारी किया Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-ghaziabad-main-p21-5b588598efdc": {
+   "source_sha256": "f434d43ea32cc913afcd6302b99b91633f90786fdf88a1178547412eafdba8db",
+   "image_sha256": "19a21e1a4babf275e054ba96431460b2c1a69368a58f240c9bb95eba6650fde1",
+   "image_size": [
+    1415,
+    1128
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौ. चरण सिंह विवि में विषम सेमेस्टर की परीक्षाएं आज से शुरू हो रही हैं। नकलविहीन परीक्षा कराने के लि Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p06-57477db50929": {
+   "source_sha256": "c5ba7efe5bfb2b9f8d5a674959db8c2f2f0312a25734c496bed3233c384f4be6",
+   "image_sha256": "cbbdd02ef1dbd35de1089ee142a57f2f3098c5fde5e4dc4f7c9339ebcdd324d9",
+   "image_size": [
+    1661,
+    922
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 0,
+    "urgency": 2,
+    "prominence": 5
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय की विषम सेमेस्टर परीक्षाओं को सुचारू रूप से संपन्न कराने के लिए विश्ववि Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p06-85697f66a876": {
+   "source_sha256": "c5ba7efe5bfb2b9f8d5a674959db8c2f2f0312a25734c496bed3233c384f4be6",
+   "image_sha256": "a1fe1bece9b72abceec23eefb78dd847c875901c6e273fc913e4fa9a9009bb88",
+   "image_size": [
+    537,
+    341
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विवि की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता 2026-27 में मेरठ कालेज की पुरुष और मह Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  }
+ },
+ "layout_presentation": {
+  "reviewed": true,
+  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (photo row + janwan+janwan+amaruj#10).",
+  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
+  "article_cards": {
+   "amarujala-ghaziabad-my-city-p06-819747f57657": "dea2e490c67f2101af8afaabf852697bb99c6724ac8639caff271bfa8cb0a9a4",
+   "amarujala-ghaziabad-my-city-p06-ed30cd2f9e9a": "de1342050cf891f99898e7501a58aab33b6b584521f3675ce433a94558e74ebe",
+   "amarujala-ghaziabad-my-city-p06-f859aa522611": "76cc97dad63e64e5f07bbea83f31fb709d8a5735219ec4b68f47864466e667b0",
+   "jagran-ghaziabad-main-p21-5b588598efdc": "19a21e1a4babf275e054ba96431460b2c1a69368a58f240c9bb95eba6650fde1",
+   "janwani-main-p06-57477db50929": "cbbdd02ef1dbd35de1089ee142a57f2f3098c5fde5e4dc4f7c9339ebcdd324d9",
+   "janwani-main-p06-85697f66a876": "a1fe1bece9b72abceec23eefb78dd847c875901c6e273fc913e4fa9a9009bb88"
+  },
+  "frames": {
+   "amarujala-ghaziabad-my-city-p06-f859aa522611": [
+    60,
+    980,
+    413,
+    1729
+   ],
+   "janwani-main-p06-57477db50929": [
+    418,
+    980,
+    1594,
+    1729
+   ],
+   "janwani-main-p06-85697f66a876": [
+    1599,
+    980,
+    2628,
+    1729
+   ],
+   "amarujala-ghaziabad-my-city-p06-819747f57657": [
+    2633,
+    980,
+    3272,
+    1729
+   ],
+   "jagran-ghaziabad-main-p21-5b588598efdc": [
+    60,
+    1734,
+    2019,
+    3390
+   ],
+   "amarujala-ghaziabad-my-city-p06-ed30cd2f9e9a": [
+    2024,
+    1734,
+    3272,
+    3390
+   ]
+  }
+ }
+}

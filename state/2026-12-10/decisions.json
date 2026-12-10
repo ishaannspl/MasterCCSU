@@ -1,0 +1,263 @@
+{
+  "amarujala-my-city-p05-52994438a2a7": {
+    "decision": "reject",
+    "source_sha256": "5bca56ebbff5743a33a69bcfd35eefed5d3521ade860b22baaddf831c41dae77",
+    "note": "Contained inside multi-column CCSU clip amarujala-my-city-p05-fd65f4991996",
+    "reviewed_at": "2026-12-10T20:53:48.883628+05:30",
+    "bbox_points": [
+      165.1999969482422,
+      669.2000122070312,
+      245.1999969482422,
+      776.0
+    ]
+  },
+  "amarujala-my-city-p05-fd65f4991996": {
+    "decision": "reject",
+    "source_sha256": "5bca56ebbff5743a33a69bcfd35eefed5d3521ade860b22baaddf831c41dae77",
+    "note": "Final visual gate (duplicate): This story about changing exam centers for six colleges is a duplicate report within the Amar Ujala ",
+    "reviewed_at": "2026-12-10T20:55:37.437098+05:30",
+    "bbox_points": [
+      160.60000610351562,
+      644.0,
+      571.5999755859375,
+      833.7000122070312
+    ],
+    "headline": "परीक्षा से एक दिन पहले छह कॉलेजों के केंद्र बदले"
+  },
+  "amarujala-ghaziabad-my-city-p06-80cc3d3b44dd": {
+    "decision": "reject",
+    "source_sha256": "09f4d8ea8c80ad0641e378a1b183b8837fd44482479e2691a7f9589b76e66656",
+    "note": "Rejected by neg_guard (cheating/UFM/protest).",
+    "reviewed_at": "2026-12-10T20:53:39.635683+05:30",
+    "bbox_points": [
+      165.1999969482422,
+      550.4000244140625,
+      327.6000061035156,
+      721.2000122070312
+    ]
+  },
+  "amarujala-ghaziabad-my-city-p06-819747f57657": {
+    "decision": "accept",
+    "source_sha256": "09f4d8ea8c80ad0641e378a1b183b8837fd44482479e2691a7f9589b76e66656",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-10T20:53:46.958909+05:30",
+    "bbox_points": [
+      411.0,
+      550.8,
+      572.4,
+      716.4
+    ],
+    "headline": "विषम सेमेस्टर परीक्षाओं के लिए वरिष्ठ केंद्र अधीक्षक नियुक्त",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की विषम सेमेस्टर सत्र 2024-25 (दिसंबर- 2024) परीक्षाओं को सुचारू रूप से कराने के लिए जिले के 14 स्ववित्त पोषित परीक्षा केंद्रों पर बाह्य वरिष्ठ केंद्र अधीक्षकों की नियुक्ति प्रस्तावित की है",
+      "complete_article_checked": true,
+      "crop_binding": "443ce802d7ccb8fea1c817d3750f3bd76704aa7417f1e9ff24afd7a215af2d79"
+    }
+  },
+  "amarujala-ghaziabad-my-city-p06-b6391204b791": {
+    "decision": "reject",
+    "source_sha256": "09f4d8ea8c80ad0641e378a1b183b8837fd44482479e2691a7f9589b76e66656",
+    "note": "This story is about DIET trainees and primary schools (परिषदीय विद्यालय), not CCSU.",
+    "reviewed_at": "2026-12-10T20:53:39.635825+05:30",
+    "bbox_points": [
+      81.19999694824219,
+      330.3999938964844,
+      411.6000061035156,
+      721.2000122070312
+    ]
+  },
+  "amarujala-ghaziabad-my-city-p06-ed30cd2f9e9a": {
+    "decision": "accept",
+    "source_sha256": "09f4d8ea8c80ad0641e378a1b183b8837fd44482479e2691a7f9589b76e66656",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-10T20:54:54.943113+05:30",
+    "bbox_points": [
+      330.3,
+      538.8,
+      408.1,
+      636.3
+    ],
+    "headline": "समर्थ और अन्य पोर्टल से डाउनलोड करें प्रवेश पत्र",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने आज से शुरू होने वाली परीक्षाओं के प्रवेश पत्र और परीक्षा केंद्रों की एनआर (नॉमिनल रोल) सूची निर्धारित पोर्टल पर उपलब्ध करा दी है।",
+      "complete_article_checked": true,
+      "crop_binding": "cd0bea7e7faa7c26d27786730bf1a9359f339af5a9b14e30864ac430ba91060d"
+    }
+  },
+  "amarujala-ghaziabad-my-city-p06-f859aa522611": {
+    "decision": "accept",
+    "source_sha256": "09f4d8ea8c80ad0641e378a1b183b8837fd44482479e2691a7f9589b76e66656",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-10T20:53:44.039968+05:30",
+    "bbox_points": [
+      81.6,
+      550.8,
+      170.4,
+      716.4
+    ],
+    "headline": "सीसीएसयू: स्नातक एनईपी का नया परीक्षा कार्यक्रम जारी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय 3 स्नातक एनईपी पाठ्यक्रमों की परीक्षाओं को लेकर नया कार्यक्रम जारी किया गया है।",
+      "complete_article_checked": true,
+      "crop_binding": "ed08019460f20f8dc152f2e520875fdd81857b0a0e9fec91b13e1891898c9e20"
+    }
+  },
+  "jagran-ghaziabad-main-p21-01d46f265f72": {
+    "decision": "reject",
+    "source_sha256": "f434d43ea32cc913afcd6302b99b91633f90786fdf88a1178547412eafdba8db",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-10T20:53:39.636057+05:30",
+    "bbox_points": [
+      346.79998779296875,
+      724.7999877929688,
+      918.7999877929688,
+      1492.4000244140625
+    ]
+  },
+  "jagran-ghaziabad-main-p21-524961e3ca90": {
+    "decision": "reject",
+    "source_sha256": "f434d43ea32cc913afcd6302b99b91633f90786fdf88a1178547412eafdba8db",
+    "note": "Contained inside multi-column CCSU clip jagran-ghaziabad-main-p21-5b588598efdc",
+    "reviewed_at": "2026-12-10T20:54:27.114527+05:30",
+    "bbox_points": [
+      464.3999938964844,
+      1264.4000244140625,
+      683.2000122070312,
+      1346.4000244140625
+    ],
+    "headline": "परीक्षा खत्म होते ही केंद्रों को भेजनी होगी दैनिक रिपोर्ट"
+  },
+  "jagran-ghaziabad-main-p21-c54cce206ff9": {
+    "decision": "reject",
+    "source_sha256": "f434d43ea32cc913afcd6302b99b91633f90786fdf88a1178547412eafdba8db",
+    "note": "Contained inside multi-column CCSU clip jagran-ghaziabad-main-p21-5b588598efdc",
+    "reviewed_at": "2026-12-10T20:54:27.114577+05:30",
+    "bbox_points": [
+      463.70001220703125,
+      1366.4000244140625,
+      578.0,
+      1488.0
+    ],
+    "headline": "चौ. चरण सिंह विवि में विषम सेमेस्टर की परीक्षाएं आज से"
+  },
+  "janwani-main-p06-0c969eac852b": {
+    "decision": "reject",
+    "source_sha256": "c5ba7efe5bfb2b9f8d5a674959db8c2f2f0312a25734c496bed3233c384f4be6",
+    "note": "Contained inside multi-column CCSU clip janwani-main-p06-57477db50929",
+    "reviewed_at": "2026-12-10T20:53:48.883742+05:30",
+    "bbox_points": [
+      269.6000061035156,
+      1202.4000244140625,
+      411.3999938964844,
+      1326.5999755859375
+    ]
+  },
+  "janwani-main-p06-57477db50929": {
+    "decision": "accept",
+    "source_sha256": "c5ba7efe5bfb2b9f8d5a674959db8c2f2f0312a25734c496bed3233c384f4be6",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-10T20:53:40.126385+05:30",
+    "bbox_points": [
+      272.8,
+      1214.4,
+      671.2,
+      1435.6
+    ],
+    "headline": "परीक्षा केंद्रों को कक्ष निरीक्षक उपलब्ध कराएंगे दूसरे कॉलेजों के शिक्षक",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की विषम सेमेस्टर परीक्षाओं को सुचारू रूप से संपन्न कराने के लिए विश्वविद्यालय ने स्ववित्तपोषित कॉलेजों से पर्याप्त संख्या में शिक्षक उपलब्ध कराने को कहा है।",
+      "complete_article_checked": true,
+      "crop_binding": "4158e5c1d162ce80796e2086e90062c88b87d22a8e7be7ac9fd07ad2e37ae1d6"
+    }
+  },
+  "janwani-main-p06-7bb09a908b03": {
+    "decision": "reject",
+    "source_sha256": "c5ba7efe5bfb2b9f8d5a674959db8c2f2f0312a25734c496bed3233c384f4be6",
+    "note": "Rejected due to negative sentiment regarding student complaints and technical errors (admit card/roll number issues).",
+    "reviewed_at": "2026-12-10T20:53:39.636481+05:30",
+    "bbox_points": [
+      3.5999999046325684,
+      913.4000244140625,
+      144.60000610351562,
+      1399.0
+    ]
+  },
+  "janwani-main-p06-85697f66a876": {
+    "decision": "accept",
+    "source_sha256": "c5ba7efe5bfb2b9f8d5a674959db8c2f2f0312a25734c496bed3233c384f4be6",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-10T20:54:21.661615+05:30",
+    "bbox_points": [
+      277.7,
+      313.6,
+      406.4,
+      395.2
+    ],
+    "headline": "चौधरी चरण सिंह विवि की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विवि की अंतरमहाविद्यालयीय एथलेटिक्स प्रतियोगिता 2026-27 में मेरठ कालेज की पुरुष और महिला टीमों ने ओवरऑल चैंपियनशिप की",
+      "complete_article_checked": true,
+      "crop_binding": "d498e5414a696acb69f1d94f24d50e55f70f978a68e92a3beb1e8a8fbc89f03b"
+    }
+  },
+  "janwani-main-p06-a8cc151db33f": {
+    "decision": "reject",
+    "source_sha256": "c5ba7efe5bfb2b9f8d5a674959db8c2f2f0312a25734c496bed3233c384f4be6",
+    "note": "Non-CCSU news; covers an achievement at Subharti University.",
+    "reviewed_at": "2026-12-10T20:53:39.636607+05:30",
+    "bbox_points": [
+      672.7999877929688,
+      501.0,
+      936.5999755859375,
+      1139.800048828125
+    ]
+  },
+  "jagran-ghaziabad-main-p21-5b588598efdc": {
+    "decision": "accept",
+    "source_sha256": "f434d43ea32cc913afcd6302b99b91633f90786fdf88a1178547412eafdba8db",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-10T20:54:19.248292+05:30",
+    "bbox_points": [
+      346.6,
+      1207.4,
+      686.0,
+      1477.7
+    ],
+    "headline": "चौ. चरण सिंह विवि में विषम सेमेस्टर की परीक्षाएं आज से",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौ. चरण सिंह विवि में विषम सेमेस्टर की परीक्षाएं आज से शुरू हो रही हैं। नकलविहीन परीक्षा कराने के लिए सीसीएसयू ने सभी राजकीय, अनुदानित और निजी कालेजों को कड़े निर्देश जारी किए हैं।",
+      "complete_article_checked": true,
+      "crop_binding": "8aa6858ae114665874b32559fb550dbef6b7606a9028a4f11490b826e046b068"
+    }
+  }
+}
