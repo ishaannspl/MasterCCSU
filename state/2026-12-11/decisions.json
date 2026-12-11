@@ -1,0 +1,609 @@
+{
+  "amarujala-main-p11-d3115c5f2f79": {
+    "decision": "reject",
+    "source_sha256": "5b2e3f78fa79ec23e36b189b8661cdaa9cd3e9a0a7c01bb6430e9e7c076b9e63",
+    "note": "Negative story (cheating/arrest/fraud/punishment): text आरोपी, गिरफ्तार. Owner rule: never post negative news. If a positive notice sits in the same block, clip the notice on its own.",
+    "reviewed_at": "2026-12-11T21:55:54.427802+05:30",
+    "bbox_points": [
+      0.0,
+      0.0,
+      288.3999938964844,
+      903.2000122070312
+    ]
+  },
+  "amarujala-main-p11-f0effc543ff3": {
+    "decision": "reject",
+    "source_sha256": "5b2e3f78fa79ec23e36b189b8661cdaa9cd3e9a0a7c01bb6430e9e7c076b9e63",
+    "note": "Same-paper repeat capture of the same story, kept once under d3115c5f2f79",
+    "reviewed_at": "2026-12-11T21:55:37.803764+05:30",
+    "bbox_points": [
+      0.0,
+      0.0,
+      288.3999938964844,
+      903.2000122070312
+    ],
+    "duplicate_of": "amarujala-main-p11-d3115c5f2f79"
+  },
+  "amarujala-ghaziabad-my-city-p05-0013edf23dbe": {
+    "decision": "reject",
+    "source_sha256": "e9ab8a288255d24b9f4cf718cb6026ea236d6fae99a3812e3c283caed84d5c9d",
+    "note": "Same-paper repeat capture of the same story, kept once under bed95ce35614",
+    "reviewed_at": "2026-12-11T21:55:37.803810+05:30",
+    "bbox_points": [
+      82.80000305175781,
+      648.4000244140625,
+      164.8000030517578,
+      811.2000122070312
+    ],
+    "duplicate_of": "amarujala-ghaziabad-my-city-p05-bed95ce35614"
+  },
+  "amarujala-ghaziabad-my-city-p05-00886100de03": {
+    "decision": "reject",
+    "source_sha256": "e9ab8a288255d24b9f4cf718cb6026ea236d6fae99a3812e3c283caed84d5c9d",
+    "note": "Pass-2 clip audit: The article is about school ratings (Swachh & Harit Vidyalaya Rating) and does not mention CCSU or u",
+    "reviewed_at": "2026-12-11T21:57:45.583339+05:30",
+    "bbox_points": [
+      422.20001220703125,
+      483.6000061035156,
+      572.4000244140625,
+      568.2000122070312
+    ],
+    "headline": "19 दिसंबर की सभी परीक्षाएं स्थगित"
+  },
+  "amarujala-ghaziabad-my-city-p05-0c768e594b95": {
+    "decision": "accept",
+    "source_sha256": "e9ab8a288255d24b9f4cf718cb6026ea236d6fae99a3812e3c283caed84d5c9d",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:55:45.398321+05:30",
+    "bbox_points": [
+      422.0,
+      568.6,
+      572.4,
+      899.6
+    ],
+    "headline": "में के विषय राजनीति प्रवेश विज्ञान पीएचडी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "CCSU is named in this second story of the same printed block (auto-split by verify).",
+      "complete_article_checked": true,
+      "crop_binding": "6ca7df28bb70146425bfd0e13c14b77943cd44a8f109cde99c5b748b31e0757b"
+    }
+  },
+  "amarujala-ghaziabad-my-city-p05-bed95ce35614": {
+    "decision": "accept",
+    "source_sha256": "e9ab8a288255d24b9f4cf718cb6026ea236d6fae99a3812e3c283caed84d5c9d",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:56:58.763756+05:30",
+    "bbox_points": [
+      75.7,
+      655.2,
+      166.0,
+      807.2
+    ],
+    "headline": "विषम सेमेस्टर की परीक्षाएं शुरू",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की विषम सेमेस्टर की परीक्षाएं बृहस्पतिवार से शुरू हो गईं।",
+      "complete_article_checked": true,
+      "crop_binding": "59f9e1a46e08690a8b917c758cfa0161dfbb019dabd1436e8e691c0af2447414"
+    }
+  },
+  "hindustan-main-p07-7db8ad87c9c5": {
+    "decision": "accept",
+    "source_sha256": "b1b371584cdb0c7dbac8b12771ffb2ae7afd15e1305829b11cefda19cab60412",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:55:30.898408+05:30",
+    "bbox_points": [
+      488.6,
+      148.0,
+      604.0,
+      477.6
+    ],
+    "headline": "hindustan-main-p07-7db8ad87c9c5",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "VC / Raj Bhavan direct CCSU coverage:  ।सीसीएसयू कैंपस के शिक्षा विभाग में प्रो.जगवीर सिंह की वरिष्ठता दरकिनार कर प्रो.राकेश शर्मा को विभागाध्यक्ष बनाने के फैसले में कुलाधिपति का",
+      "complete_article_checked": true,
+      "crop_binding": "fd8dd115410f26f2b74aa9e7534b48629db9a841b40599caac678a43e1356455"
+    }
+  },
+  "hindustan-main-p07-8861400af716": {
+    "decision": "accept",
+    "source_sha256": "b1b371584cdb0c7dbac8b12771ffb2ae7afd15e1305829b11cefda19cab60412",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:56:58.763919+05:30",
+    "bbox_points": [
+      718.8,
+      80.4,
+      944.0,
+      476.0
+    ],
+    "headline": "कांस्य पदक जीतने वाले सूरज शर्मा का स्वागत",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "चौ. चरण सिंह विवि के कुश्ती स्टेडियम में अभ्यास करने वाले पहलवान सूरज शर्मा ने कांस्य पदक जीतकर नाम रोशन किया है।",
+      "complete_article_checked": true,
+      "crop_binding": "3470e01c72deb7a3313719a719d5c335aff4c6095ccf2176dacb561650d90bfc"
+    }
+  },
+  "hindustan-main-p08-5d6f48176b99": {
+    "decision": "reject",
+    "source_sha256": "55247433a28f27035fef6093567b115c1d176be301fadeb85bff94fad05f5587",
+    "note": "Pass-2 clip audit: The visible story is about IIMT Academy and Inner Wheel Club, which is a private school/NGO event, n",
+    "reviewed_at": "2026-12-11T21:57:45.583380+05:30",
+    "bbox_points": [
+      718.7999877929688,
+      77.5999984741211,
+      943.2000122070312,
+      377.79998779296875
+    ],
+    "headline": "समारोह में सीसीएसयू का किया प्रतिनिधित्व"
+  },
+  "hindustan-main-p08-5f2b76eaeadc": {
+    "decision": "accept",
+    "source_sha256": "55247433a28f27035fef6093567b115c1d176be301fadeb85bff94fad05f5587",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:57:10.025054+05:30",
+    "bbox_points": [
+      712.8,
+      384.2,
+      943.2,
+      995.5
+    ],
+    "headline": "विद्यार्थियों लिए आयुर्पवेशिका का के शुभारंभ",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "CCSU is named in this second story of the same printed block (auto-split by verify).",
+      "complete_article_checked": true,
+      "crop_binding": "7c64cb66e0301479887277bae3df1b7960fd47b07bcc7421483fd61d743115a6"
+    }
+  },
+  "hindustan-main-p08-c26888d47f2b": {
+    "decision": "reject",
+    "source_sha256": "55247433a28f27035fef6093567b115c1d176be301fadeb85bff94fad05f5587",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-11T21:55:29.903648+05:30",
+    "bbox_points": [
+      720.7999877929688,
+      74.5999984741211,
+      946.2000122070312,
+      1497.0
+    ]
+  },
+  "hindustan-main-p08-e98d4eecca39": {
+    "decision": "accept",
+    "source_sha256": "55247433a28f27035fef6093567b115c1d176be301fadeb85bff94fad05f5587",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:56:58.764027+05:30",
+    "bbox_points": [
+      33.3,
+      474.5,
+      148.8,
+      620.5
+    ],
+    "headline": "9 दिसंबर को प्रस्तावित समस्त ट्रेडिशनल-प्रोफेशनल पाठ्यक्रमों की परीक्षाएं स्थगित",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौ. चरण सिंह विवि कैंपस और संबद्ध कॉलेजों में 9 दिसंबर को प्रस्तावित समस्त ट्रेडिशनल-प्रोफेशनल पाठ्यक्रमों की परीक्षाएं स्थगित कर दी गई हैं।",
+      "complete_article_checked": true,
+      "crop_binding": "4b0079b3c2f57b350d2dcb9c8097b8019a1506404ddcfff1feab6da2aa0ec825"
+    }
+  },
+  "jagran-main-p20-35cef8ae77b4": {
+    "decision": "reject",
+    "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+    "note": "Pass-2 clip audit: This is a sports achievement story about an individual student (Suraj Sharma) winning a medal in a s",
+    "reviewed_at": "2026-12-11T21:57:45.583406+05:30",
+    "bbox_points": [
+      572.5999755859375,
+      96.9000015258789,
+      696.0,
+      316.8999938964844
+    ],
+    "headline": "सूरज शर्मा ने स्कूल विश्व कुश्ती चैंपियनशिप में जीता पदक"
+  },
+  "jagran-main-p20-4a8c763377a3": {
+    "decision": "accept",
+    "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:56:49.216509+05:30",
+    "bbox_points": [
+      808.8,
+      399.2,
+      916.4,
+      566.8
+    ],
+    "headline": "सीसीएसयू पोर्टल देखते रहें कालेज व परीक्षार्थी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "विश्वविद्यालय की परीक्षाओं सहित अन्य गतिविधियों से जुड़ी सटीक व समय पर जानकारी प्राप्त करने के लिए विश्वविद्यालय ने सभी कालेजों और परीक्षार्थियों को निरंतर पोर्टल देखने का सुझाव दिया है।",
+      "complete_article_checked": true,
+      "crop_binding": "65bfbbbbd6b254a6506735a8946f82474a66611de5f7cdcf858ad60161d7e994"
+    }
+  },
+  "jagran-main-p20-5fa192b20666": {
+    "decision": "accept",
+    "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:55:45.399041+05:30",
+    "bbox_points": [
+      807.0,
+      567.0,
+      916.4,
+      739.2
+    ],
+    "headline": "सकें हो विज्ञप्तियों समय अवगत | से",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "CCSU is named in this second story of the same printed block (auto-split by verify).",
+      "complete_article_checked": true,
+      "crop_binding": "339aedfa176516da85280d5cf8226d8b43f6099fa1fb7783dcf072742f7c623e"
+    }
+  },
+  "jagran-main-p20-c721c7a8d7f8": {
+    "decision": "accept",
+    "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:56:58.764103+05:30",
+    "bbox_points": [
+      695.3,
+      397.9,
+      811.6,
+      740.8
+    ],
+    "headline": "चौधरी चरण सिंह विश्वविद्यालय परिसर और संबद्ध कालेजों की विषम सेमेस्टर परीक्षाएं गुरुवार को शुरू हो गई",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "विश्वविद्यालय परिसर और संबद्ध कालेजों की विषम सेमेस्टर परीक्षाएं गुरुवार को शुरू हो गई। परीक्षार्थियों के प्रवेश पत्र में मिल रही गड़बढ़ियों को बुधवार देर रात ठीक किया गया",
+      "complete_article_checked": true,
+      "crop_binding": "efcfb00440bfb7595668ba57ba29c859b0e214191254a4e6decc2d633740da0b"
+    }
+  },
+  "jagran-main-p20-da013efd8931": {
+    "decision": "accept",
+    "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:56:49.216642+05:30",
+    "bbox_points": [
+      575.0,
+      320.6,
+      690.8,
+      740.6
+    ],
+    "headline": "परीक्षाओं प्रयोगात्मक में",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "CCSU is named in this second story of the same printed block (auto-split by verify).",
+      "complete_article_checked": true,
+      "crop_binding": "f12b3af83d544610eb4f960b27e41a70fa3e6980d63f72da1800ee728e178053"
+    }
+  },
+  "jagran-main-p20-ebdb8543255c": {
+    "decision": "reject",
+    "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-11T21:55:29.904062+05:30",
+    "bbox_points": [
+      810.4000244140625,
+      385.20001220703125,
+      918.4000244140625,
+      743.2000122070312
+    ]
+  },
+  "jagran-ghaziabad-main-p19-fc25f8c59d11": {
+    "decision": "accept",
+    "source_sha256": "0c6278f859a8ae7825b361fcc88025466dd9eb6c540c34cacab7ef88fa2e1fc5",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:58:15.117222+05:30",
+    "bbox_points": [
+      459.1,
+      624.6,
+      734.4,
+      762.3
+    ],
+    "headline": "पीएचडी साक्षात्कार की तिथियां घोषित",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू में राजनीति विज्ञान से पीएचडी करने के इच्छुक अभ्यर्थियों के लिए साक्षात्कार की तिथियां घोषित कर दी गई हैं।",
+      "complete_article_checked": true,
+      "crop_binding": "09f09c3b142f8f5501f347b05d1dbc813a33616a8275d328d334786b82d0beec"
+    }
+  },
+  "janwani-main-p04-079d7533782d": {
+    "decision": "accept",
+    "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:56:49.216763+05:30",
+    "bbox_points": [
+      273.8,
+      472.4,
+      411.2,
+      846.0
+    ],
+    "headline": "सीसीएसयू की 19 दिसंबर को होने वाली सभी परीक्षाएं स्थगित",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय ने दिसंबर में चल रही विषम सेमेस्टर परीक्षाओं के बीच 19 दिसंबर को होने वाली सभी परंपरागत एवं व्यावसायिक पाठ्यक्रमों की परीक्षाएं स्थगित कर दी हैं",
+      "complete_article_checked": true,
+      "crop_binding": "af1370abd191bbbc6c734f13d2a81eb72ecc2dba3ec750f4571c1347994e4edc"
+    }
+  },
+  "janwani-main-p04-46ac01a8d57b": {
+    "decision": "reject",
+    "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+    "note": "Contained inside multi-column CCSU clip janwani-main-p04-5bf8bf8a2707",
+    "reviewed_at": "2026-12-11T21:56:01.242028+05:30",
+    "bbox_points": [
+      138.39999389648438,
+      171.0,
+      409.79998779296875,
+      459.3999938964844
+    ]
+  },
+  "janwani-main-p04-4ea19bf869a3": {
+    "decision": "reject",
+    "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-11T21:55:29.904267+05:30",
+    "bbox_points": [
+      670.0,
+      72.19999694824219,
+      940.5999755859375,
+      853.7999877929688
+    ]
+  },
+  "janwani-main-p04-5bf8bf8a2707": {
+    "decision": "accept",
+    "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:55:30.899210+05:30",
+    "bbox_points": [
+      13.6,
+      76.8,
+      674.0,
+      455.6
+    ],
+    "headline": "दिल्‍ली में गूंजी सीसीएसयू की आवाज",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "नई दिल्‍ली के विज्ञान भवन में आयोजित राष्ट्रीय समारोह में दर्ज कराई अपनी सशक्त उपस्थिति... चौधरी चरण सिंह विश्वविद्यालय की भी उपस्थिति रही।",
+      "complete_article_checked": true,
+      "crop_binding": "27c67c92070e5c9a2bd5927816f315c0e41bf294c20baa0f0ead084aeb13622d"
+    }
+  },
+  "janwani-main-p04-a130785defee": {
+    "decision": "reject",
+    "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+    "note": "Contained inside multi-column CCSU clip janwani-main-p04-5bf8bf8a2707",
+    "reviewed_at": "2026-12-11T21:56:01.242069+05:30",
+    "bbox_points": [
+      404.3999938964844,
+      169.39999389648438,
+      675.0,
+      464.20001220703125
+    ]
+  },
+  "janwani-main-p04-bb4b11b8eb2d": {
+    "decision": "reject",
+    "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+    "note": "Same-paper repeat capture of the same story, kept once under 079d7533782d",
+    "reviewed_at": "2026-12-11T21:55:37.803904+05:30",
+    "bbox_points": [
+      271.20001220703125,
+      467.79998779296875,
+      410.20001220703125,
+      802.5999755859375
+    ],
+    "duplicate_of": "janwani-main-p04-079d7533782d"
+  },
+  "janwani-main-p04-c65741e6ba98": {
+    "decision": "reject",
+    "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+    "note": "Contained inside multi-column CCSU clip janwani-main-p04-5bf8bf8a2707",
+    "reviewed_at": "2026-12-11T21:56:01.242093+05:30",
+    "bbox_points": [
+      5.599999904632568,
+      171.0,
+      347.0,
+      534.5999755859375
+    ]
+  },
+  "janwani-main-p04-f8bf917149a9": {
+    "decision": "reject",
+    "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+    "note": "This is a general literary award for an individual; it does not directly involve CCSU administration, departments, or university-organized events.",
+    "reviewed_at": "2026-12-11T21:55:29.904525+05:30",
+    "bbox_points": [
+      670.0,
+      72.19999694824219,
+      940.5999755859375,
+      853.7999877929688
+    ]
+  },
+  "janwani-main-p05-01413f91d18c": {
+    "decision": "reject",
+    "source_sha256": "1cf674f36a55f3507bfa51057db25106e182911eb2bc7e2aa18c4b9c738d20d7",
+    "note": "Same-paper repeat capture of the same story, kept once under 4fdfa1fad650",
+    "reviewed_at": "2026-12-11T21:55:37.803924+05:30",
+    "bbox_points": [
+      403.6000061035156,
+      1135.800048828125,
+      542.5999755859375,
+      1267.4000244140625
+    ],
+    "duplicate_of": "janwani-main-p05-4fdfa1fad650"
+  },
+  "janwani-main-p05-4f76f0b46aa4": {
+    "decision": "accept",
+    "source_sha256": "1cf674f36a55f3507bfa51057db25106e182911eb2bc7e2aa18c4b9c738d20d7",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:55:55.605066+05:30",
+    "bbox_points": [
+      406.2,
+      1150.2,
+      670.6,
+      1441.6
+    ],
+    "parts_points": [
+      [
+        406.2,
+        1150.2,
+        670.6,
+        1238.0
+      ],
+      [
+        406.2,
+        1240.0,
+        538.6,
+        1441.6
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 132.4,
+    "headline": "सीसीएसयू के अटल अंतरराष्ट्रीय सभागार में सम्मेलन का शुभारंभ",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "वनस्पति विज्ञान विभाग की ओर से आयोजित सम्मेलन में देश-विदेश के वैज्ञानिकों, शिक्षाविदों और शोधकर्ताओं ने भाग लिया। कार्यक्रम का शुभारंभ कुलपति प्रो. संगीता शुक्ला ने दीप प्रज्ज्वलित कर किया।",
+      "complete_article_checked": true,
+      "crop_binding": "abcbb99ec1dd1f0f85c235e7321bbcabe0f9091a0cff72b83e7b95d2a691105a"
+    }
+  },
+  "janwani-main-p05-4fdfa1fad650": {
+    "decision": "reject",
+    "source_sha256": "1cf674f36a55f3507bfa51057db25106e182911eb2bc7e2aa18c4b9c738d20d7",
+    "note": "Contained inside multi-column CCSU clip janwani-main-p05-4f76f0b46aa4",
+    "reviewed_at": "2026-12-11T21:56:01.242115+05:30",
+    "bbox_points": [
+      403.6000061035156,
+      1135.800048828125,
+      542.5999755859375,
+      1327.800048828125
+    ]
+  },
+  "janwani-main-p07-26208ba29223": {
+    "decision": "reject",
+    "source_sha256": "0c76b91d02ee05859fbd5744d0df5af7f3999f8d5b659a646a191bda0974ffad",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-11T21:55:29.904718+05:30",
+    "bbox_points": [
+      138.8000030517578,
+      168.1999969482422,
+      409.0,
+      296.20001220703125
+    ]
+  },
+  "janwani-main-p07-31499799dee6": {
+    "decision": "accept",
+    "source_sha256": "0c76b91d02ee05859fbd5744d0df5af7f3999f8d5b659a646a191bda0974ffad",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:56:58.764236+05:30",
+    "bbox_points": [
+      678.1,
+      75.1,
+      931.2,
+      524.4
+    ],
+    "headline": "सूरज शर्मा का पदक जीतने पर हुआ स्वागत",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "सीसीएस यूनिवर्सिटी के रुस्तम ए जमा दारा सिंह कुश्ती स्टेडियम में कोच... सूरज की उपलब्धि पर बधाई देते हुए इसे विश्वविद्यालय के कुश्ती स्टेडियम के लिए गौरवपूर्ण उपलब्धि बताया।",
+      "complete_article_checked": true,
+      "crop_binding": "e2bcabbe0f7fa5788ae36d925487fb677829cb1f8a005ce0a04e405f62db67f0"
+    }
+  },
+  "janwani-main-p07-ea9d0ccca41e": {
+    "decision": "reject",
+    "source_sha256": "0c76b91d02ee05859fbd5744d0df5af7f3999f8d5b659a646a191bda0974ffad",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-11T21:55:29.904796+05:30",
+    "bbox_points": [
+      5.599999904632568,
+      173.1999969482422,
+      144.60000610351562,
+      401.0
+    ]
+  },
+  "amarujala-main-p11-17bdbe9757f7": {
+    "decision": "accept",
+    "source_sha256": "5b2e3f78fa79ec23e36b189b8661cdaa9cd3e9a0a7c01bb6430e9e7c076b9e63",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-11T21:56:58.764299+05:30",
+    "bbox_points": [
+      0.9,
+      18.3,
+      288.0,
+      79.6
+    ],
+    "headline": "क्यूएस एशिया रैंकिंग में सीसीएसयू मेरठ 694वें स्थान पर",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "इसमें चौधरी चरण सिंह मेरठ ने 694वीं रैंक हासिल की है।",
+      "complete_article_checked": true,
+      "crop_binding": "5e3e724a8c5e9737cf6f9c0927450553cd37b1b3b4526950a7331f366cdcac8b"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "articles": [
+    {
+      "key": "amarujala-p11-pg-qs-ranking",
+      "publication": "amarujala",
+      "section": "main",
+      "page": 11,
+      "source_sha256": "5b2e3f78fa79ec23e36b189b8661cdaa9cd3e9a0a7c01bb6430e9e7c076b9e63",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "क्यूएस एशिया रैंकिंग में सीसीएसयू मेरठ 694वें स्थान पर",
+      "verified_source_text": "चौधरी चरण सिंह विश्वविद्यालय को 694वीं रैंक मिली है",
+      "bbox_points": [
+        5.8,
+        18.3,
+        288.0,
+        82.4
+      ]
+    }
+  ]
+}

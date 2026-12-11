@@ -1,0 +1,538 @@
+{
+ "date": "2026-12-11",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-main-p11-17bdbe9757f7": {
+   "source_sha256": "5b2e3f78fa79ec23e36b189b8661cdaa9cd3e9a0a7c01bb6430e9e7c076b9e63",
+   "image_sha256": "f5d6833756fec81a94085d06e957fb2f3979e555b43fba444884ce387ce3167d",
+   "image_size": [
+    1197,
+    256
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "इसमें चौधरी चरण सिंह मेरठ ने 694वीं रैंक हासिल की है। Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-ghaziabad-my-city-p05-0c768e594b95": {
+   "source_sha256": "e9ab8a288255d24b9f4cf718cb6026ea236d6fae99a3812e3c283caed84d5c9d",
+   "image_sha256": "36aa887be20dbc079662fa021ff0483b5aadaf3a5a02a51f90f33e3f05fdf807",
+   "image_size": [
+    627,
+    1380
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "CCSU is named in this second story of the same printed block (auto-split by verify). Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-ghaziabad-my-city-p05-bed95ce35614": {
+   "source_sha256": "e9ab8a288255d24b9f4cf718cb6026ea236d6fae99a3812e3c283caed84d5c9d",
+   "image_sha256": "922b8fd300b4d237bab9b5a5bacea7fc8eaed14916c8e0eb9aa73af6cc37c92f",
+   "image_size": [
+    377,
+    634
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की विषम सेमेस्टर की परीक्षाएं बृहस्पतिवार से शुरू हो गईं। Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p07-7db8ad87c9c5": {
+   "source_sha256": "b1b371584cdb0c7dbac8b12771ffb2ae7afd15e1305829b11cefda19cab60412",
+   "image_sha256": "93b2d1cf60bd55aa2efff65d627519afab7c10eac212246f17b1b7cb29de8411",
+   "image_size": [
+    482,
+    1374
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 4,
+    "urgency": 2,
+    "prominence": 5
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "VC / Raj Bhavan direct CCSU coverage:  ।सीसीएसयू कैंपस के शिक्षा विभाग में प्रो.जगवीर सिंह की वरिष्ठ Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p07-8861400af716": {
+   "source_sha256": "b1b371584cdb0c7dbac8b12771ffb2ae7afd15e1305829b11cefda19cab60412",
+   "image_sha256": "3aadbab54376c7b1bdc409360506fcdfce82ce1987e2fa72f95724ad95eebda0",
+   "image_size": [
+    939,
+    1649
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौ. चरण सिंह विवि के कुश्ती स्टेडियम में अभ्यास करने वाले पहलवान सूरज शर्मा ने कांस्य पदक जीतकर नाम  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p08-5f2b76eaeadc": {
+   "source_sha256": "55247433a28f27035fef6093567b115c1d176be301fadeb85bff94fad05f5587",
+   "image_sha256": "9dcb2f2317556444f72c67756c71745e16a1fd990acb2792f182d500f866d215",
+   "image_size": [
+    960,
+    2548
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 4,
+    "urgency": 2,
+    "prominence": 5
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "CCSU is named in this second story of the same printed block (auto-split by verify). Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p08-e98d4eecca39": {
+   "source_sha256": "55247433a28f27035fef6093567b115c1d176be301fadeb85bff94fad05f5587",
+   "image_sha256": "63f203125c72242d10dd077b26e8651f30e0ed8a495d9ddb7595278b36b61dc8",
+   "image_size": [
+    482,
+    609
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौ. चरण सिंह विवि कैंपस और संबद्ध कॉलेजों में 9 दिसंबर को प्रस्तावित समस्त ट्रेडिशनल-प्रोफेशनल पाठ्य Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p20-4a8c763377a3": {
+   "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+   "image_sha256": "cc7fdb9cd4d5e83eb879ebb9ef3265d41977014601a2d6c84bc83e0800598993",
+   "image_size": [
+    449,
+    699
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "विश्वविद्यालय की परीक्षाओं सहित अन्य गतिविधियों से जुड़ी सटीक व समय पर जानकारी प्राप्त करने के लिए व Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p20-5fa192b20666": {
+   "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+   "image_sha256": "f6f68cea7e867df2cab661f4faaa4a7fed2b545bfd6ae9b23f71b1c37241d8de",
+   "image_size": [
+    457,
+    718
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "CCSU is named in this second story of the same printed block (auto-split by verify). Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p20-c721c7a8d7f8": {
+   "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+   "image_sha256": "3599fd2201d84fc80af25ca00e5b2e0fe816f411a863051f9dbc4b993693055a",
+   "image_size": [
+    485,
+    1430
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "विश्वविद्यालय परिसर और संबद्ध कालेजों की विषम सेमेस्टर परीक्षाएं गुरुवार को शुरू हो गई। परीक्षार्थिय Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      485,
+      32
+     ],
+     [
+      0,
+      39,
+      485,
+      77
+     ]
+    ],
+    "body_start_y": 81,
+    "scale": 1.3,
+    "body_split_ys": [
+     546,
+     963
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "jagran-main-p20-da013efd8931": {
+   "source_sha256": "aca3d8b598b6684929306aaf761dcd7b018d321691a14325ec95ded98bfb9925",
+   "image_sha256": "8dac4504414b1375cb378585efdd09d584944eebaaff2b936a70d4d29275dde2",
+   "image_size": [
+    484,
+    1751
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "CCSU is named in this second story of the same printed block (auto-split by verify). Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      14,
+      484,
+      76
+     ],
+     [
+      0,
+      99,
+      484,
+      158
+     ],
+     [
+      0,
+      182,
+      484,
+      243
+     ]
+    ],
+    "body_start_y": 256,
+    "scale": 1.9500000000000002,
+    "body_split_ys": [
+     867,
+     1239
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "jagran-ghaziabad-main-p19-fc25f8c59d11": {
+   "source_sha256": "0c6278f859a8ae7825b361fcc88025466dd9eb6c540c34cacab7ef88fa2e1fc5",
+   "image_sha256": "704103d836b516b3c4a685412bb74072f285ffb9979d40ac6699e677d9e4e862",
+   "image_size": [
+    1148,
+    575
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू में राजनीति विज्ञान से पीएचडी करने के इच्छुक अभ्यर्थियों के लिए साक्षात्कार की तिथियां घोषि Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p04-079d7533782d": {
+   "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+   "image_sha256": "bf64471f3678ee88e0a7524963cbc6b9f2467fd2d4ffc92ae97259ee98d1fbb1",
+   "image_size": [
+    574,
+    1557
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय ने दिसंबर में चल रही विषम सेमेस्टर परीक्षाओं के बीच 19 दिसंबर को होने व Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      574,
+      84
+     ],
+     [
+      0,
+      86,
+      574,
+      159
+     ],
+     [
+      0,
+      173,
+      574,
+      248
+     ]
+    ],
+    "body_start_y": 262,
+    "scale": 1.9500000000000002,
+    "body_split_ys": [
+     917
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "janwani-main-p04-5bf8bf8a2707": {
+   "source_sha256": "87fd8c6958e01deec9161f489a3a6cb182ea32e782dd6a4b62bc97b80b9e5c55",
+   "image_sha256": "90d73b7601a054f89a21834b67f1bd0cec37988b71ef33dbafb864602a63593a",
+   "image_size": [
+    2753,
+    1579
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "नई दिल्‍ली के विज्ञान भवन में आयोजित राष्ट्रीय समारोह में दर्ज कराई अपनी सशक्त उपस्थिति... चौधरी चरण Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p05-4f76f0b46aa4": {
+   "source_sha256": "1cf674f36a55f3507bfa51057db25106e182911eb2bc7e2aa18c4b9c738d20d7",
+   "image_sha256": "6b9e46fbac38b361b6b1beea0d1b18aac12b580dd9e45b8469a3ee541886b4f0",
+   "image_size": [
+    552,
+    1031
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 4,
+    "urgency": 2,
+    "prominence": 5
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "वनस्पति विज्ञान विभाग की ओर से आयोजित सम्मेलन में देश-विदेश के वैज्ञानिकों, शिक्षाविदों और शोधकर्ताओ Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p07-31499799dee6": {
+   "source_sha256": "0c76b91d02ee05859fbd5744d0df5af7f3999f8d5b659a646a191bda0974ffad",
+   "image_sha256": "0ff9d8615bec53c2104f30d66f9c4cbc6f12cf7715865799dbcab2236d94a188",
+   "image_size": [
+    1055,
+    1873
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएस यूनिवर्सिटी के रुस्तम ए जमा दारा सिंह कुश्ती स्टेडियम में कोच... सूरज की उपलब्धि पर बधाई देते Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  }
+ },
+ "layout_presentation": {
+  "reviewed": true,
+  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (photo row + janwan#4).",
+  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
+  "article_cards": {
+   "amarujala-main-p11-17bdbe9757f7": "f5d6833756fec81a94085d06e957fb2f3979e555b43fba444884ce387ce3167d",
+   "amarujala-ghaziabad-my-city-p05-0c768e594b95": "36aa887be20dbc079662fa021ff0483b5aadaf3a5a02a51f90f33e3f05fdf807",
+   "amarujala-ghaziabad-my-city-p05-bed95ce35614": "922b8fd300b4d237bab9b5a5bacea7fc8eaed14916c8e0eb9aa73af6cc37c92f",
+   "hindustan-main-p07-7db8ad87c9c5": "93b2d1cf60bd55aa2efff65d627519afab7c10eac212246f17b1b7cb29de8411",
+   "hindustan-main-p07-8861400af716": "3aadbab54376c7b1bdc409360506fcdfce82ce1987e2fa72f95724ad95eebda0",
+   "hindustan-main-p08-5f2b76eaeadc": "9dcb2f2317556444f72c67756c71745e16a1fd990acb2792f182d500f866d215",
+   "hindustan-main-p08-e98d4eecca39": "63f203125c72242d10dd077b26e8651f30e0ed8a495d9ddb7595278b36b61dc8",
+   "jagran-main-p20-4a8c763377a3": "cc7fdb9cd4d5e83eb879ebb9ef3265d41977014601a2d6c84bc83e0800598993",
+   "jagran-main-p20-5fa192b20666": "f6f68cea7e867df2cab661f4faaa4a7fed2b545bfd6ae9b23f71b1c37241d8de",
+   "jagran-main-p20-c721c7a8d7f8": "6c010b680daaf41b90d09c64e8e3af97218488875164931f3a91c7e3759e6855",
+   "jagran-main-p20-da013efd8931": "9311b93be5a7105628a39a1cfbec2d9f9f17348fd8f3268a4d5e1b64c4f41bf3",
+   "jagran-ghaziabad-main-p19-fc25f8c59d11": "704103d836b516b3c4a685412bb74072f285ffb9979d40ac6699e677d9e4e862",
+   "janwani-main-p04-079d7533782d": "b59cc5b5899c6000886c24b4c1d0d802e2f3e8fd1b3a4c148894181cdd85a40c",
+   "janwani-main-p04-5bf8bf8a2707": "90d73b7601a054f89a21834b67f1bd0cec37988b71ef33dbafb864602a63593a",
+   "janwani-main-p05-4f76f0b46aa4": "6b9e46fbac38b361b6b1beea0d1b18aac12b580dd9e45b8469a3ee541886b4f0",
+   "janwani-main-p07-31499799dee6": "0ff9d8615bec53c2104f30d66f9c4cbc6f12cf7715865799dbcab2236d94a188"
+  },
+  "frames": {
+   "janwani-main-p04-5bf8bf8a2707": [
+    60,
+    980,
+    1482,
+    1869
+   ],
+   "janwani-main-p07-31499799dee6": [
+    1487,
+    980,
+    1949,
+    1869
+   ],
+   "hindustan-main-p07-8861400af716": [
+    1954,
+    980,
+    2421,
+    1869
+   ],
+   "janwani-main-p04-079d7533782d": [
+    2426,
+    980,
+    3272,
+    1869
+   ],
+   "jagran-main-p20-da013efd8931": [
+    60,
+    1874,
+    945,
+    2471
+   ],
+   "jagran-main-p20-c721c7a8d7f8": [
+    60,
+    2476,
+    945,
+    2866
+   ],
+   "jagran-ghaziabad-main-p19-fc25f8c59d11": [
+    60,
+    2871,
+    945,
+    3390
+   ],
+   "janwani-main-p05-4f76f0b46aa4": [
+    950,
+    1874,
+    1605,
+    3169
+   ],
+   "amarujala-main-p11-17bdbe9757f7": [
+    950,
+    3174,
+    1605,
+    3390
+   ],
+   "hindustan-main-p07-7db8ad87c9c5": [
+    1610,
+    1874,
+    2117,
+    3390
+   ],
+   "jagran-main-p20-5fa192b20666": [
+    2122,
+    1874,
+    2559,
+    2633
+   ],
+   "jagran-main-p20-4a8c763377a3": [
+    2122,
+    2638,
+    2559,
+    3390
+   ],
+   "amarujala-ghaziabad-my-city-p05-0c768e594b95": [
+    2564,
+    1874,
+    2917,
+    2720
+   ],
+   "amarujala-ghaziabad-my-city-p05-bed95ce35614": [
+    2564,
+    2725,
+    2917,
+    3390
+   ],
+   "hindustan-main-p08-5f2b76eaeadc": [
+    2922,
+    1874,
+    3272,
+    2871
+   ],
+   "hindustan-main-p08-e98d4eecca39": [
+    2922,
+    2876,
+    3272,
+    3390
+   ]
+  }
+ }
+}
