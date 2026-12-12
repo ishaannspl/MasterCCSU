@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "date": "2026-12-12",
+  "articles": [
+    {
+      "key": "amarujala-ghaziabad-p07-cov-ccsu-exam-schedule",
+      "publication": "amarujala-ghaziabad",
+      "section": "my-city",
+      "page": 7,
+      "source_sha256": "318a53527e2b7df09f875c8c79b7a1c2b2321f24aca8a06495ab34673c44d410",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "दर्शनशास्त्र व इंडस्ट्रियल केमिस्ट्री की परीक्षा आज",
+      "verified_source_text": "सीसीएसयू ने स्नातक एनईपी तृतीय सेमेस्टर की दो विषयों की परीक्षाओं का कार्यक्रम बदल दिया है",
+      "bbox_points": [
+        488.0,
+        296.2,
+        576.0,
+        467.1
+      ]
+    },
+    {
+      "key": "hindustan-p07-cov-self-finance-federation",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 7,
+      "source_sha256": "986df8b328e777a44237807d1da54764870ea90727434d075d669dfbf8c522e1",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "अपील",
+      "verified_source_text": "सेल्फ फाइनेंस कॉलेज फेडरेशन ने सीसीएसयू को पत्र लिख उठाई मांग",
+      "bbox_points": [
+        27.0,
+        1281.6,
+        265.0,
+        1486.2
+      ]
+    },
+    {
+      "key": "hindustan-p07-cov-ccsu-london-trip",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 7,
+      "source_sha256": "986df8b328e777a44237807d1da54764870ea90727434d075d669dfbf8c522e1",
+      "complete_source_page_reviewed": true,
+      "note": "Recovered from OCR coverage hit by cloud_collage_runner.",
+      "headline": "पढ़ाई के लिए छह मार्च को ब्रिटेन रवाना होंगी बेटियां",
+      "verified_source_text": "सीसीएसयू का दावा है कि स्काउट प्रोग्राम में विद्यार्थियों को लंदन भेजने वाला उत्तर भारत का पहला विवि है",
+      "bbox_points": [
+        377.8,
+        1348.0,
+        488.0,
+        1488.6
+      ]
+    },
+    {
+      "key": "amarujala-p13-pg-slug",
+      "publication": "amarujala",
+      "section": "main",
+      "page": 13,
+      "source_sha256": "3999c5a1a43c2b352b6e539a4599ecb6f6c11efd95b40a8198236012a421ed04",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "बेटियों को मिलेगी अंतरराष्ट्रीय उड़ान लंदन में शैक्षिक अध्ययन कर सकेंगी",
+      "verified_source_text": "चौधरी चरण सिंह विश्वविद्यालय के विद्यार्थियों को वैश्विक अनुभव",
+      "bbox_points": [
+        63.4,
+        219.6,
+        576.0,
+        915.1
+      ]
+    },
+    {
+      "key": "hindustan-p07-pg-exam-duty",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 7,
+      "source_sha256": "986df8b328e777a44237807d1da54764870ea90727434d075d669dfbf8c522e1",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "नियुक्ति में किसी से भी भेदभाव नहीं हो, सभी अर्ह शिक्षक बनें परीक्षक",
+      "verified_source_text": "मेरठ कॉलेज फेडरेशन ने वीसी को पत्र लिखा",
+      "bbox_points": [
+        332.2,
+        1176.7,
+        586.3,
+        1283.7
+      ]
+    },
+    {
+      "key": "hindustan-p11-pg-practical-exams",
+      "publication": "hindustan",
+      "section": "main",
+      "page": 11,
+      "source_sha256": "b929dc5b3b79d13c448eda0ce63003e0b8f446efe2b2178f6ca50476f4a847ab",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "सीसीएसयू: 17 से होंगे छूटे प्रैक्टिकल",
+      "verified_source_text": "सीसीएसयू से संबद्ध कॉलेजों में विषम सेमेस्टर",
+      "bbox_points": [
+        332.2,
+        779.4,
+        977.1,
+        1008.6
+      ]
+    },
+    {
+      "key": "jagran-p06-pg-tender",
+      "publication": "jagran",
+      "section": "main",
+      "page": 6,
+      "source_sha256": "0d95e76723ab1ec4aecb0592b0ef009d881ca02c0a277a3b435feda0413e3210",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "निविदा सूचना",
+      "verified_source_text": "Chaudhary Charan Singh University, Meerut",
+      "bbox_points": [
+        690.8,
+        853.4,
+        913.4,
+        963.0
+      ]
+    }
+  ]
+}

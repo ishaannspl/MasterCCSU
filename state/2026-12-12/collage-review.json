@@ -1,0 +1,423 @@
+{
+ "date": "2026-12-12",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-my-city-p23-51b3796b9f2a": {
+   "source_sha256": "b9b04190e495a340e30f8ffca34a197c8f651d2f44080767a5c39a3ab8ac9fea",
+   "image_sha256": "95c6e70957f6290557f9fac6663a68e28a8ad6d670ce78522d6fbeebe2dbd6d8",
+   "image_size": [
+    271,
+    1783
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "मेरठ। चौधरी चरण सिंह विश्वविद्यालय से संबद्ध देवनागरी महाविद्यालय (डीएन कॉलेज) में छूटी हुई प्रयोगात Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-ghaziabad-my-city-p07-ebe1a66587f2": {
+   "source_sha256": "318a53527e2b7df09f875c8c79b7a1c2b2321f24aca8a06495ab34673c44d410",
+   "image_sha256": "0f494f5ba319e375b458f372e86a2641e991c3eed0aea0086f69a99bb181fe5d",
+   "image_size": [
+    1123,
+    1041
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "23 केंद्रों पर हुई सीसीएसयू की सेमेस्टर परीक्षाएं, विद्यार्थियों ने साझा किया अनुभव... चौधरी चरण सिं Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "amarujala-ghaziabad-my-city-p07-f55ba4da842e": {
+   "source_sha256": "318a53527e2b7df09f875c8c79b7a1c2b2321f24aca8a06495ab34673c44d410",
+   "image_sha256": "2e3cb8199009328b0b54ac43ca63dd35741acf93139216a234817c8e80baa5da",
+   "image_size": [
+    346,
+    689
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू ने स्नातक एनईपी तृतीय सेमेस्टर की दो विषयों की परीक्षाओं का कार्यक्रम बदल दिया है Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p11-101e7df9b5c8": {
+   "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+   "image_sha256": "a6c21a3bafb7df6630de5fd6d6b622c67a06080af426e72a61dd106bebca61d2",
+   "image_size": [
+    1393,
+    1229
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के चयनित 30 विद्यार्थी छह मार्च 2027 को लंदन के लिए रवाना होंगे। स्काउट Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p11-4aab8af67f71": {
+   "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+   "image_sha256": "ce974fe2bb98998e6fcb987781494acf0aa12463b8738dd1d8ed4330894a0bac",
+   "image_size": [
+    990,
+    1377
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) के वनस्पति विज्ञान की ओर से आयोजित तीन दिवसीय अंतरराष्ट्रीय  Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p11-d475520d7767": {
+   "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+   "image_sha256": "9d4e623bbbf80e3520830686fd0208c3f15717a99e8df989957f77536080799b",
+   "image_size": [
+    470,
+    1189
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू के अंतरराष्ट्रीय सम्मेलन में माइक्रोबियल जैव विविधता, जैविक खेती और पर्यावरण संरक्षण पर हुआ Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p11-eef3a8670ca1": {
+   "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+   "image_sha256": "2624441f80ed20e95e4554a239381e40372142840fdf1b81f2421fc9484cf2d0",
+   "image_size": [
+    930,
+    877
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू के प्रो. पीके गुप्ता ने माइक्रोबियल जेनेटिक्स की विविधता को टिकाऊ विकास के लिए महत्वपूर्ण ब Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p22-95744337cfc4": {
+   "source_sha256": "4fad188eab1b87b19d66f85ba9a9cd80de3ddc0fa883579faaa763a0c11ff56f",
+   "image_sha256": "695e023b6ac02ad135e078e36bd32e446ec13aa2db7345dd3cedca56b30cc934",
+   "image_size": [
+    3812,
+    2203
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के योग विज्ञान विभाग में प्रतिदिन सुबह छह से सात बजे तक योग-प्राणायाम क Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p24-0fa4c6b2ff0d": {
+   "source_sha256": "b1f2197ceb2a68fa58435e7e5e6f46c518cce2db88fcb4b8044252aaf547858c",
+   "image_sha256": "ae6dd9c29440c07703e3416bd2c388ac26cf79f9e9cc66dd38d8fe487db68843",
+   "image_size": [
+    501,
+    2477
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू के तहत वार्षिक व सेमेस्टर प्रणाली के अंतर्गत संचालित एनईपी सहित अन्य पाठ्यक्रमों की छूटी प् Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      2,
+      501,
+      36
+     ]
+    ],
+    "body_start_y": 50,
+    "scale": 2.2,
+    "body_split_ys": [
+     816,
+     1640
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "jagran-ghaziabad-main-p09-749123859255": {
+   "source_sha256": "c412c79e7e97ba467236ffa0b3ad001108225a360b3726dd70d7da633ec1825b",
+   "image_sha256": "d803208a354cadb469c9d7a526bc01cfc357c65d3acc6a3939b0556c9400fe4f",
+   "image_size": [
+    949,
+    2821
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय, मेरठ... निविदा सूचना... Smart Mobile Medical Unit Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-ghaziabad-main-p21-6e86234b5be3": {
+   "source_sha256": "712f52c8ff8b2126be790c7228d2d4218a984a755652c7f2a3bdc51963dc04b9",
+   "image_sha256": "143b8cd2fd008532e3eeb13d1cefde044c90958d5ad636b1b57f7060ec11e8b3",
+   "image_size": [
+    601,
+    1754
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू सेमेस्टर परीक्षाओं के प्रथम सेमेस्टर का परीक्षा फार्म भरने से वंचित रह गए छात्र-छात्राओं को Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p04-4efef9e64c04": {
+   "source_sha256": "78143adb0af2e561eab72d8d72dbea4f7493fa12562544f0cc3b23c6f225f005",
+   "image_sha256": "8f49320a5ce3b31705ee1ab18bbc1e742d7dec109e9301761cde33f20bfe57e9",
+   "image_size": [
+    1097,
+    719
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) ने दिसंबर 2026 की विषम सेमेस्टर परीक्षाओं के तहत प्रथम सेमेस Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p04-bb5efd7fd222": {
+   "source_sha256": "78143adb0af2e561eab72d8d72dbea4f7493fa12562544f0cc3b23c6f225f005",
+   "image_sha256": "453a98f96247542bcb1285f2266ca99398123fd4ff98bdeb5518088f3613eb23",
+   "image_size": [
+    1075,
+    864
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के वनस्पति विज्ञान विभाग की ओर से आयोजित तीन दिवसीय अंतरराष्ट्रीय सम्मे Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p04-e11e7b0d5b5a": {
+   "source_sha256": "78143adb0af2e561eab72d8d72dbea4f7493fa12562544f0cc3b23c6f225f005",
+   "image_sha256": "d77a58b5cb2d969bdc23bfa73fb20c6084935781c8cbc01303a77a7b7e23389d",
+   "image_size": [
+    1125,
+    899
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के वनस्पति विज्ञान विभाग की ओर से आयोजित तीन दिवसीय अंतरराष्ट्रीय सम्मे Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p11-18c10cd1a291": {
+   "source_sha256": "09bd0c08baae2c52038f4d6f330661d65ae5b7eaa02e362a914cdfe789d36a05",
+   "image_sha256": "dd94d1c5a68cf7c96dbcb6942a1f9bed052d6f0b80da6198612bd7660fc5d394",
+   "image_size": [
+    1400,
+    1441
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "This is a direct official tender notice from Chaudhary Charan Singh University (CCSU) regarding a Sm Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  }
+ },
+ "layout_presentation": {
+  "reviewed": true,
+  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (one row).",
+  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
+  "article_cards": {
+   "amarujala-my-city-p23-51b3796b9f2a": "95c6e70957f6290557f9fac6663a68e28a8ad6d670ce78522d6fbeebe2dbd6d8",
+   "amarujala-ghaziabad-my-city-p07-ebe1a66587f2": "0f494f5ba319e375b458f372e86a2641e991c3eed0aea0086f69a99bb181fe5d",
+   "amarujala-ghaziabad-my-city-p07-f55ba4da842e": "2e3cb8199009328b0b54ac43ca63dd35741acf93139216a234817c8e80baa5da",
+   "jagran-main-p11-101e7df9b5c8": "a6c21a3bafb7df6630de5fd6d6b622c67a06080af426e72a61dd106bebca61d2",
+   "jagran-main-p11-4aab8af67f71": "ce974fe2bb98998e6fcb987781494acf0aa12463b8738dd1d8ed4330894a0bac",
+   "jagran-main-p11-d475520d7767": "9d4e623bbbf80e3520830686fd0208c3f15717a99e8df989957f77536080799b",
+   "jagran-main-p11-eef3a8670ca1": "2624441f80ed20e95e4554a239381e40372142840fdf1b81f2421fc9484cf2d0",
+   "jagran-main-p22-95744337cfc4": "695e023b6ac02ad135e078e36bd32e446ec13aa2db7345dd3cedca56b30cc934",
+   "jagran-main-p24-0fa4c6b2ff0d": "c1dd645bd5b077a9c6d4244db6565618fa4ac9b91f49b87077ee66a308e273c1",
+   "jagran-ghaziabad-main-p21-6e86234b5be3": "143b8cd2fd008532e3eeb13d1cefde044c90958d5ad636b1b57f7060ec11e8b3",
+   "janwani-main-p04-4efef9e64c04": "8f49320a5ce3b31705ee1ab18bbc1e742d7dec109e9301761cde33f20bfe57e9",
+   "janwani-main-p04-e11e7b0d5b5a": "d77a58b5cb2d969bdc23bfa73fb20c6084935781c8cbc01303a77a7b7e23389d"
+  },
+  "frames": {
+   "jagran-main-p22-95744337cfc4": [
+    60,
+    980,
+    1023,
+    1623
+   ],
+   "jagran-main-p11-101e7df9b5c8": [
+    1028,
+    980,
+    1661,
+    1623
+   ],
+   "jagran-main-p11-4aab8af67f71": [
+    1666,
+    980,
+    2068,
+    1623
+   ],
+   "amarujala-ghaziabad-my-city-p07-ebe1a66587f2": [
+    2073,
+    980,
+    2675,
+    1623
+   ],
+   "jagran-main-p11-eef3a8670ca1": [
+    2680,
+    980,
+    3272,
+    1623
+   ],
+   "janwani-main-p04-e11e7b0d5b5a": [
+    60,
+    1628,
+    2208,
+    3390
+   ],
+   "jagran-main-p24-0fa4c6b2ff0d": [
+    2213,
+    1628,
+    2694,
+    1985
+   ],
+   "janwani-main-p04-4efef9e64c04": [
+    2213,
+    1990,
+    2694,
+    2373
+   ],
+   "amarujala-ghaziabad-my-city-p07-f55ba4da842e": [
+    2213,
+    2378,
+    2694,
+    3390
+   ],
+   "jagran-ghaziabad-main-p21-6e86234b5be3": [
+    2699,
+    1628,
+    3003,
+    2564
+   ],
+   "jagran-main-p11-d475520d7767": [
+    2699,
+    2569,
+    3003,
+    3390
+   ],
+   "amarujala-my-city-p23-51b3796b9f2a": [
+    3008,
+    1628,
+    3272,
+    3390
+   ]
+  }
+ }
+}

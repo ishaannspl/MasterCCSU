@@ -1,0 +1,616 @@
+{
+  "amarujala-my-city-p23-1e7840d29b92": {
+    "decision": "reject",
+    "source_sha256": "b9b04190e495a340e30f8ffca34a197c8f651d2f44080767a5c39a3ab8ac9fea",
+    "note": "Contained inside multi-column CCSU clip amarujala-my-city-p23-e8bd4392773b",
+    "reviewed_at": "2026-12-12T21:11:34.460348+05:30",
+    "bbox_points": [
+      0.4000000059604645,
+      475.6000061035156,
+      69.5999984741211,
+      566.7999877929688
+    ]
+  },
+  "amarujala-my-city-p23-51b3796b9f2a": {
+    "decision": "accept",
+    "source_sha256": "b9b04190e495a340e30f8ffca34a197c8f651d2f44080767a5c39a3ab8ac9fea",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:15:03.104657+05:30",
+    "bbox_points": [
+      0.0,
+      613.9,
+      127.1,
+      840.3
+    ],
+    "parts_points": [
+      [
+        0.0,
+        613.9,
+        127.1,
+        639.4
+      ],
+      [
+        0.0,
+        639.4,
+        62.1,
+        840.3
+      ],
+      [
+        62.1,
+        639.4,
+        127.1,
+        840.3
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 65.0,
+    "headline": "डीएन कॉलेज में छूटी प्रयोगात्मक परीक्षाएं 17 से 22 दिसंबर तक होंगी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "मेरठ। चौधरी चरण सिंह विश्वविद्यालय से संबद्ध देवनागरी महाविद्यालय (डीएन कॉलेज) में छूटी हुई प्रयोगात्मक एवं मौखिक परीक्षाएं 17 से 22 दिसंबर तक आयोजित की जाएंगी।",
+      "complete_article_checked": true,
+      "crop_binding": "9551d1b60d92debc1f958f32335758484fbe0c399bde699bf7a610d47c5d444c"
+    }
+  },
+  "amarujala-my-city-p23-e8bd4392773b": {
+    "decision": "reject",
+    "source_sha256": "b9b04190e495a340e30f8ffca34a197c8f651d2f44080767a5c39a3ab8ac9fea",
+    "note": "Pass-2 clip audit: The primary story is about a school/college competition (essay and speech) and a drug awareness semi",
+    "reviewed_at": "2026-12-12T21:14:40.549618+05:30",
+    "bbox_points": [
+      1.2000000476837158,
+      300.79998779296875,
+      284.79998779296875,
+      606.4000244140625
+    ],
+    "headline": "निबंध में इशिका और भाषण में पूजा प्रथम"
+  },
+  "amarujala-ghaziabad-my-city-p07-7cb770721324": {
+    "decision": "reject",
+    "source_sha256": "318a53527e2b7df09f875c8c79b7a1c2b2321f24aca8a06495ab34673c44d410",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.111596+05:30",
+    "bbox_points": [
+      493.6000061035156,
+      96.80000305175781,
+      574.7999877929688,
+      463.20001220703125
+    ]
+  },
+  "amarujala-ghaziabad-my-city-p07-ebe1a66587f2": {
+    "decision": "accept",
+    "source_sha256": "318a53527e2b7df09f875c8c79b7a1c2b2321f24aca8a06495ab34673c44d410",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:13:04.399463+05:30",
+    "bbox_points": [
+      138.6,
+      67.6,
+      408.0,
+      317.2
+    ],
+    "headline": "बीसीए व बीए के न्यूमेरिकल ने उलझाया, बीबीए का पेपर आसान",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "23 केंद्रों पर हुई सीसीएसयू की सेमेस्टर परीक्षाएं, विद्यार्थियों ने साझा किया अनुभव... चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) की विषम सेमेस्टर परीक्षाओं के तहत शुक्रवार को जिले के 23 केंद्रों पर परीक्षाएं हुईं।",
+      "complete_article_checked": true,
+      "crop_binding": "13b3810bcf34f8c5ddf724170b6c140eca15de6028917f37b9ecc87914372134"
+    }
+  },
+  "hindustan-main-p07-29d231f89eba": {
+    "decision": "accept",
+    "source_sha256": "986df8b328e777a44237807d1da54764870ea90727434d075d669dfbf8c522e1",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:10:39.850126+05:30",
+    "bbox_points": [
+      374.6,
+      1301.6,
+      489.2,
+      1489.6
+    ],
+    "headline": "ब्रिटिश काउंसिल के विशेष प्रोग्राम स्काउट के लिए चौ.चरण सिंह विवि कैंपस की बेटियां ब्रिटेन रवाना",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "ब्रिटिश काउंसिल के विशेष प्रोग्राम स्काउट के लिए चौ.चरण सिंह विवि कैंपस की बेटियां दो हफ्ते के लिए ब्रिटेन रवाना हो जाएंगी। सीसीएसयू का दावा है कि स्काउट प्रोग्राम में विद्यार्थियों को लंदन भेजने वाला भारत का पहला विवि है।",
+      "complete_article_checked": true,
+      "crop_binding": "06fad6b9662be6e9a3d090bed1e46226c4494ef517ce9639d03f344e7bbb98d8"
+    }
+  },
+  "hindustan-main-p07-3334b769f7ec": {
+    "decision": "reject",
+    "source_sha256": "986df8b328e777a44237807d1da54764870ea90727434d075d669dfbf8c522e1",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.111845+05:30",
+    "bbox_points": [
+      262.79998779296875,
+      1278.199951171875,
+      372.6000061035156,
+      1492.5999755859375
+    ]
+  },
+  "hindustan-main-p07-3af718635027": {
+    "decision": "reject",
+    "source_sha256": "986df8b328e777a44237807d1da54764870ea90727434d075d669dfbf8c522e1",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.111886+05:30",
+    "bbox_points": [
+      32.79999923706055,
+      1311.0,
+      141.8000030517578,
+      1491.0
+    ]
+  },
+  "hindustan-main-p11-3815105cd3ca": {
+    "decision": "accept",
+    "source_sha256": "b929dc5b3b79d13c448eda0ce63003e0b8f446efe2b2178f6ca50476f4a847ab",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:11:07.899792+05:30",
+    "bbox_points": [
+      33.2,
+      830.0,
+      162.0,
+      1479.9
+    ],
+    "headline": "सीसीएसयू से संबद्ध कॉलेजों में प्रैक्टिकल से छूटे छात्र अब 17 दिसंबर से दोबारा शामिल हो सकेंगे",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "मेरठ मंडल में सीसीएसयू से संबद्ध कॉलेजों में वार्षिक एवं एनईपी सहित सेमेस्टर प्रणाली में प्रैक्टिकल से छूटे छात्र अब 17 दिसंबर से दोबारा प्रैक्टिकल में शामिल हो सकेंगे।",
+      "complete_article_checked": true,
+      "crop_binding": "9980c4e5d8832d59ef116fb6e04862ef007991998dde8481a29b2d94001d74fa"
+    }
+  },
+  "hindustan-ghaziabad-main-p08-98ebd3694023": {
+    "decision": "reject",
+    "source_sha256": "5d36f34b96fa77323003e8f2940fbebfb5d973680b63ca14d7c60a6a5123eab3",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.112112+05:30",
+    "bbox_points": [
+      248.8000030517578,
+      562.5999755859375,
+      485.79998779296875,
+      919.0
+    ]
+  },
+  "jagran-main-p06-222680ab8719": {
+    "decision": "reject",
+    "source_sha256": "0d95e76723ab1ec4aecb0592b0ef009d881ca02c0a277a3b435feda0413e3210",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.112164+05:30",
+    "bbox_points": [
+      578.7999877929688,
+      382.3999938964844,
+      919.8200073242188,
+      1492.4000244140625
+    ]
+  },
+  "jagran-main-p11-0874db2c24a8": {
+    "decision": "reject",
+    "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.112195+05:30",
+    "bbox_points": [
+      694.7999877929688,
+      215.60000610351562,
+      733.2000122070312,
+      308.0
+    ]
+  },
+  "jagran-main-p11-101e7df9b5c8": {
+    "decision": "accept",
+    "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:13:04.399701+05:30",
+    "bbox_points": [
+      345.6,
+      1192.0,
+      679.8,
+      1486.8
+    ],
+    "headline": "छह मार्च को लंदन रवाना होंगे सीसीएसयू के विद्यार्थी, छह मार्च तक जमा होंगे पासपोर्ट",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय के चयनित 30 विद्यार्थी छह मार्च 2027 को लंदन के लिए रवाना होंगे। स्काउट-2027 इंटरनेशनल एकेडमिक प्रोग्राम के तहत विद्यार्थियों को ब्रिटेन की प्रतिष्ठित यूनिवर्सिटी ऑफ ग्रीनविच में शॉर्ट टर्म इंटरनेशनल कोर्स करने का मौका मिलेगा।",
+      "complete_article_checked": true,
+      "crop_binding": "72050d53d1bbc3c9735e621bb5ca73b6c510f432264beb9283e819ba062313ba"
+    }
+  },
+  "jagran-main-p11-4aab8af67f71": {
+    "decision": "accept",
+    "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:13:04.399832+05:30",
+    "bbox_points": [
+      231.6,
+      375.6,
+      469.2,
+      706.0
+    ],
+    "headline": "सूक्ष्मजीवों की जैव विविधता कृषि उत्पादन बढ़ाने में महत्वपूर्ण",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) के वनस्पति विज्ञान की ओर से आयोजित तीन दिवसीय अंतरराष्ट्रीय सम्मेलन",
+      "complete_article_checked": true,
+      "crop_binding": "a7b189790889192e9b0f53061aa7ece385726f30f762f37a5fb151cf9f7b1f6b"
+    }
+  },
+  "jagran-main-p11-72f352c9e4d8": {
+    "decision": "reject",
+    "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.112432+05:30",
+    "bbox_points": [
+      241.1999969482422,
+      360.0,
+      348.0,
+      498.0
+    ]
+  },
+  "jagran-main-p11-83f9348b719e": {
+    "decision": "reject",
+    "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+    "note": "This is a duplicate fragment of jagran-main-p11-eef3a8670ca1 on the same page. Rejecting the smaller fragment.",
+    "reviewed_at": "2026-12-12T21:10:39.112464+05:30",
+    "bbox_points": [
+      468.0,
+      482.79998779296875,
+      574.7999877929688,
+      586.7999877929688
+    ]
+  },
+  "jagran-main-p11-d475520d7767": {
+    "decision": "accept",
+    "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:13:04.399937+05:30",
+    "bbox_points": [
+      691.2,
+      292.0,
+      804.0,
+      577.2
+    ],
+    "headline": "सीसीएसयू के अंतरराष्ट्रीय सम्मेलन में माइक्रोबियल जैव विविधता, जैविक खेती और पर्यावरण संरक्षण पर हुआ मंथन",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के अंतरराष्ट्रीय सम्मेलन में माइक्रोबियल जैव विविधता, जैविक खेती और पर्यावरण संरक्षण पर हुआ मंथन",
+      "complete_article_checked": true,
+      "crop_binding": "5f5411c47db1b405d51ad01035cc3a859eeac707445650c851b0c2a146cc9d8a"
+    }
+  },
+  "jagran-main-p11-eef3a8670ca1": {
+    "decision": "accept",
+    "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:13:26.689153+05:30",
+    "bbox_points": [
+      355.3,
+      374.4,
+      578.4,
+      584.8
+    ],
+    "headline": "व्याख्यान के बाद प्रोफेसर इमेरिटस डा. पीके गुप्ता को सम्मानित करते विभाग के पदाधिकारी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के प्रो. पीके गुप्ता ने माइक्रोबियल जेनेटिक्स की विविधता को टिकाऊ विकास के लिए महत्वपूर्ण बताया।",
+      "complete_article_checked": true,
+      "crop_binding": "a2d49600686355902cba8212d3efb50556a2aaffe991adfcaff7ab241aef2def"
+    }
+  },
+  "jagran-main-p11-f9ed9d26aebe": {
+    "decision": "reject",
+    "source_sha256": "879ce1f2373c1379d43a7ba516e2edb13aa14147406c00092d145ec9627a395e",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p11-101e7df9b5c8",
+    "reviewed_at": "2026-12-12T21:11:34.460406+05:30",
+    "bbox_points": [
+      354.0,
+      1240.0,
+      457.6000061035156,
+      1490.0
+    ]
+  },
+  "jagran-main-p22-924cecfd95f8": {
+    "decision": "reject",
+    "source_sha256": "4fad188eab1b87b19d66f85ba9a9cd80de3ddc0fa883579faaa763a0c11ff56f",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p22-95744337cfc4",
+    "reviewed_at": "2026-12-12T21:11:34.460442+05:30",
+    "bbox_points": [
+      0.4000000059604645,
+      372.0,
+      919.8200073242188,
+      1206.4000244140625
+    ]
+  },
+  "jagran-main-p22-95744337cfc4": {
+    "decision": "accept",
+    "source_sha256": "4fad188eab1b87b19d66f85ba9a9cd80de3ddc0fa883579faaa763a0c11ff56f",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:11:07.900192+05:30",
+    "bbox_points": [
+      2.4,
+      959.2,
+      917.2,
+      1487.6
+    ],
+    "headline": "संधि संचालन से प्राणायाम तक जानें सर्दियों में योग साधना",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "community_benefit",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय के योग विज्ञान विभाग में प्रतिदिन सुबह छह से सात बजे तक योग-प्राणायाम कराया जाता है।",
+      "complete_article_checked": true,
+      "crop_binding": "cd3525c1a14d8307372d324f051d7999d74fa5d7179b4d52d5dd2fac42709d5c"
+    }
+  },
+  "jagran-main-p22-9b832c89c252": {
+    "decision": "reject",
+    "source_sha256": "4fad188eab1b87b19d66f85ba9a9cd80de3ddc0fa883579faaa763a0c11ff56f",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p22-95744337cfc4",
+    "reviewed_at": "2026-12-12T21:11:34.460474+05:30",
+    "bbox_points": [
+      774.4000244140625,
+      960.4000244140625,
+      910.4000244140625,
+      1052.800048828125
+    ]
+  },
+  "jagran-main-p24-0fa4c6b2ff0d": {
+    "decision": "accept",
+    "source_sha256": "b1f2197ceb2a68fa58435e7e5e6f46c518cce2db88fcb4b8044252aaf547858c",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:13:04.400139+05:30",
+    "bbox_points": [
+      229.0,
+      893.2,
+      349.2,
+      1487.5
+    ],
+    "headline": "बीए, बीकाम, बीएससी की छूटी प्रयोगात्मक परीक्षाएं डीएन में 17 से",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के तहत वार्षिक व सेमेस्टर प्रणाली के अंतर्गत संचालित एनईपी सहित अन्य पाठ्यक्रमों की छूटी प्रयोगात्मक परीक्षाओं के लिए एक और मौका मिल रहा है।",
+      "complete_article_checked": true,
+      "crop_binding": "0f4f2649024ae73a7dd9677f2200282336e238af5045becb48860012045aa97d"
+    }
+  },
+  "jagran-ghaziabad-main-p09-749123859255": {
+    "decision": "reject",
+    "source_sha256": "c412c79e7e97ba467236ffa0b3ad001108225a360b3726dd70d7da633ec1825b",
+    "note": "Final visual gate (not_story): This is a pure tender notice (निविदा सूचना).",
+    "reviewed_at": "2026-12-12T21:16:14.871438+05:30",
+    "bbox_points": [
+      117.19999694824219,
+      810.0,
+      344.79998779296875,
+      1486.9000244140625
+    ],
+    "headline": "निविदा सूचना"
+  },
+  "jagran-ghaziabad-main-p09-de49367d14f6": {
+    "decision": "reject",
+    "source_sha256": "c412c79e7e97ba467236ffa0b3ad001108225a360b3726dd70d7da633ec1825b",
+    "note": "This is a news report about a protest/clash involving lawyers and police in Aligarh (भड़के वकील, दीवानी में चार पुलिसकर्मियों को दौड़ाते वकील वीडियो), which is unrelated to CCSU.",
+    "reviewed_at": "2026-12-12T21:10:39.113259+05:30",
+    "bbox_points": [
+      115.19999694824219,
+      532.7999877929688,
+      347.20001220703125,
+      1492.0
+    ]
+  },
+  "jagran-ghaziabad-main-p21-17427f2c3064": {
+    "decision": "reject",
+    "source_sha256": "712f52c8ff8b2126be790c7228d2d4218a984a755652c7f2a3bdc51963dc04b9",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.113290+05:30",
+    "bbox_points": [
+      0.4000000059604645,
+      984.0,
+      136.8000030517578,
+      1368.4000244140625
+    ]
+  },
+  "jagran-ghaziabad-main-p21-6e86234b5be3": {
+    "decision": "accept",
+    "source_sha256": "712f52c8ff8b2126be790c7228d2d4218a984a755652c7f2a3bdc51963dc04b9",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:13:26.689342+05:30",
+    "bbox_points": [
+      0.9,
+      1066.4,
+      144.8,
+      1487.2
+    ],
+    "headline": "सीसीएसयू ने प्रथम सेमेस्टर परीक्षा फार्म के लिए दिया अंतिम मौका",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू सेमेस्टर परीक्षाओं के प्रथम सेमेस्टर का परीक्षा फार्म भरने से वंचित रह गए छात्र-छात्राओं को एक अंतिम अवसर प्रदान किया है।",
+      "complete_article_checked": true,
+      "crop_binding": "3dc8caed4103b4e759e8a18ee45c2429cdf79199ef6e74c7e7f05c749e35258d"
+    }
+  },
+  "janwani-main-p04-4efef9e64c04": {
+    "decision": "accept",
+    "source_sha256": "78143adb0af2e561eab72d8d72dbea4f7493fa12562544f0cc3b23c6f225f005",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:11:24.448782+05:30",
+    "bbox_points": [
+      405.0,
+      895.3,
+      668.0,
+      1067.6
+    ],
+    "headline": "सीसीएसयू में प्रथम सेमेस्टर के परीक्षा फॉर्म भरने का अंतिम मौका",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) ने दिसंबर 2026 की विषम सेमेस्टर परीक्षाओं के तहत प्रथम सेमेस्टर के परीक्षा फॉर्म भरने से वंचित रह गए छात्र-छात्राओं को एक और अवसर दिया है।",
+      "complete_article_checked": true,
+      "crop_binding": "96e01222fcf3c006c161c5dcce28fefac169831bc349a667d6b6148f3e94a99e"
+    }
+  },
+  "janwani-main-p04-556e6c2e4672": {
+    "decision": "reject",
+    "source_sha256": "78143adb0af2e561eab72d8d72dbea4f7493fa12562544f0cc3b23c6f225f005",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.113517+05:30",
+    "bbox_points": [
+      5.199999809265137,
+      859.7999877929688,
+      144.60000610351562,
+      1113.800048828125
+    ]
+  },
+  "janwani-main-p04-ba844b2c274b": {
+    "decision": "reject",
+    "source_sha256": "78143adb0af2e561eab72d8d72dbea4f7493fa12562544f0cc3b23c6f225f005",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-12T21:10:39.113552+05:30",
+    "bbox_points": [
+      5.199999809265137,
+      653.4000244140625,
+      675.7999877929688,
+      1113.800048828125
+    ]
+  },
+  "janwani-main-p04-bb5efd7fd222": {
+    "decision": "reject",
+    "source_sha256": "78143adb0af2e561eab72d8d72dbea4f7493fa12562544f0cc3b23c6f225f005",
+    "note": "Final visual gate (duplicate): Exact same article repeated in the same Janwani newspaper edition.",
+    "reviewed_at": "2026-12-12T21:16:14.871382+05:30",
+    "bbox_points": [
+      675.7000122070312,
+      1091.0999755859375,
+      933.4000244140625,
+      1298.4000244140625
+    ],
+    "headline": "कृषि से खाद्य सुरक्षा और सूक्ष्मजीवों के उपयोग पर चर्चा"
+  },
+  "janwani-main-p04-e11e7b0d5b5a": {
+    "decision": "accept",
+    "source_sha256": "78143adb0af2e561eab72d8d72dbea4f7493fa12562544f0cc3b23c6f225f005",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:15:33.424383+05:30",
+    "bbox_points": [
+      673.4,
+      1226.0,
+      943.1,
+      1441.5
+    ],
+    "headline": "कृषि से खाद्य सुरक्षा और सूक्ष्मजीवों के उपयोग पर चर्चा",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय के वनस्पति विज्ञान विभाग की ओर से आयोजित तीन दिवसीय अंतरराष्ट्रीय सम्मेलन के दूसरे दिन देश-विदेश के वैज्ञानिकों ने शोध प्रस्तुत किए।",
+      "complete_article_checked": true,
+      "crop_binding": "227776d038f3f111200b07e802e6c98a685134aeb05f0cf266b37ef2e2f29df2"
+    }
+  },
+  "janwani-main-p11-18c10cd1a291": {
+    "decision": "reject",
+    "source_sha256": "09bd0c08baae2c52038f4d6f330661d65ae5b7eaa02e362a914cdfe789d36a05",
+    "note": "Final visual gate (not_story): This is a pure tender notice (निविदा सूचना).",
+    "reviewed_at": "2026-12-12T21:16:14.871475+05:30",
+    "bbox_points": [
+      597.5999755859375,
+      76.0,
+      933.5999755859375,
+      421.6000061035156
+    ],
+    "headline": "चौधरी चरण सिंह विश्वविद्यालय, मेरठ निविदा सूचना"
+  },
+  "amarujala-main-p13-6e5c35ba8414": {
+    "decision": "reject",
+    "source_sha256": "3999c5a1a43c2b352b6e539a4599ecb6f6c11efd95b40a8198236012a421ed04",
+    "note": "Rejected by deterministic OCR-in-box guard: final clip text lacks CCSU keywords (न रखकर उन्हें समझने का अवसर मिलेगा। अर्थशास्त्र, भौतिक विज्ञान, रसायन विज्ञान, प्रतिभा दिखाने, नेतृत).",
+    "reviewed_at": "2026-12-12T21:14:16.961320+05:30",
+    "bbox_points": [
+      53.400001525878906,
+      223.5,
+      576.0,
+      915.0999755859375
+    ],
+    "headline": "बेटियों को मिलेगी अंतरराष्ट्रीय उड़ान लंदन में शैक्षिक अध्ययन कर सकेंगी"
+  },
+  "amarujala-ghaziabad-my-city-p07-f55ba4da842e": {
+    "decision": "accept",
+    "source_sha256": "318a53527e2b7df09f875c8c79b7a1c2b2321f24aca8a06495ab34673c44d410",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-12T21:13:15.337623+05:30",
+    "bbox_points": [
+      493.0,
+      296.9,
+      576.0,
+      462.2
+    ],
+    "headline": "दर्शनशास्त्र व इंडस्ट्रियल केमिस्ट्री की परीक्षा आज",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू ने स्नातक एनईपी तृतीय सेमेस्टर की दो विषयों की परीक्षाओं का कार्यक्रम बदल दिया है",
+      "complete_article_checked": true,
+      "crop_binding": "390dbe73624b2db5e911a6c89327f3fae53f3764da8b166d1ace3a3a10e63709"
+    }
+  },
+  "jagran-main-p06-42955dad3ce7": {
+    "decision": "reject",
+    "source_sha256": "0d95e76723ab1ec4aecb0592b0ef009d881ca02c0a277a3b435feda0413e3210",
+    "note": "Rejected as per rule 4: clinic/tender ads (निविदा) are excluded.",
+    "reviewed_at": "2026-12-12T21:13:03.754615+05:30",
+    "bbox_points": [
+      688.7999877929688,
+      839.4000244140625,
+      915.4000244140625,
+      967.0
+    ],
+    "headline": "निविदा सूचना"
+  }
+}
