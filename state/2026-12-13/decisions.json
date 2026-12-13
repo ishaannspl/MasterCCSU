@@ -1,0 +1,281 @@
+{
+  "amarujala-ghaziabad-my-city-p07-735674c14ed4": {
+    "decision": "reject",
+    "source_sha256": "10af2aaebfeb670b4c3cb4b32f50f93fd5a039e9fe81a62e02ece2f28d91c489",
+    "note": "Contained inside multi-column CCSU clip amarujala-ghaziabad-my-city-p07-8382e42c2be7",
+    "reviewed_at": "2026-12-13T19:56:02.244863+05:30",
+    "bbox_points": [
+      412.79998779296875,
+      507.20001220703125,
+      576.0,
+      783.5999755859375
+    ]
+  },
+  "amarujala-ghaziabad-my-city-p07-8382e42c2be7": {
+    "decision": "accept",
+    "source_sha256": "10af2aaebfeb670b4c3cb4b32f50f93fd5a039e9fe81a62e02ece2f28d91c489",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-13T19:56:32.239943+05:30",
+    "bbox_points": [
+      0.8,
+      496.6,
+      573.0,
+      752.8
+    ],
+    "headline": "जावा व प्रोग्रामिंग के सवालों ने उलझाया",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की सेमेस्टर परीक्षाओं में बीसीए सेमेस्टर के विद्यार्थियों को जावा और प्रोग्रामिंग से जुड़े सवालों ने खूब उलझाया।",
+      "complete_article_checked": true,
+      "crop_binding": "d137f887dfc3df91d89a903876d34e918582c891c7eb13fed35a41c803df58c1"
+    }
+  },
+  "amarujala-ghaziabad-my-city-p07-f94be8c6fa9c": {
+    "decision": "reject",
+    "source_sha256": "10af2aaebfeb670b4c3cb4b32f50f93fd5a039e9fe81a62e02ece2f28d91c489",
+    "note": "Contained inside multi-column CCSU clip amarujala-ghaziabad-my-city-p07-8382e42c2be7",
+    "reviewed_at": "2026-12-13T19:56:02.244891+05:30",
+    "bbox_points": [
+      330.3999938964844,
+      509.20001220703125,
+      410.79998779296875,
+      631.2000122070312
+    ]
+  },
+  "hindustan-main-p08-166817f6e46d": {
+    "decision": "accept",
+    "source_sha256": "f4577ff0c02a32c4e4d70ab21c878c37b5a621553512e083a36718820456493b",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-13T19:55:54.442525+05:30",
+    "bbox_points": [
+      373.6,
+      1064.4,
+      488.8,
+      1260.8
+    ],
+    "headline": "शोध को समाज की समस्याओं से जोड़ना जरूरी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू में शोध निदेशक प्रो. बीरपाल सिंह ने कही।",
+      "complete_article_checked": true,
+      "crop_binding": "a33f9e0c2cb82017cccdda69882aae64134fb7e2a0c22e543fbd5a5f1f272b70"
+    }
+  },
+  "hindustan-main-p08-3592c886e6c6": {
+    "decision": "accept",
+    "source_sha256": "f4577ff0c02a32c4e4d70ab21c878c37b5a621553512e083a36718820456493b",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-13T19:55:54.442572+05:30",
+    "bbox_points": [
+      603.0,
+      758.4,
+      719.0,
+      1007.6
+    ],
+    "headline": "मशरूम उत्पादन के छात्रों ने सीखे गुर",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू कैंपस के वनस्पति विज्ञान विभाग में प्रो. वी.पुरी की स्मृति में जारी अंतरराष्ट्रीय सम्मेलन... एवं मशरूम की खेती वर्कशॉप संपन्न हो गई।",
+      "complete_article_checked": true,
+      "crop_binding": "e2ce4317bdfed4f3877f69b148358ddb2dc993b401d1fdf0863dcf8b88203cc2"
+    }
+  },
+  "inext-main-p06-2ab8338420e7": {
+    "decision": "reject",
+    "source_sha256": "39512f9520a8dd8f1eab5e431e05b20357558aa7d35fcbf031d32fc605b43ef9",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-13T19:55:54.152236+05:30",
+    "bbox_points": [
+      366.79998779296875,
+      979.5999755859375,
+      466.0,
+      1150.800048828125
+    ]
+  },
+  "inext-main-p06-2ba8386724fc": {
+    "decision": "accept",
+    "source_sha256": "39512f9520a8dd8f1eab5e431e05b20357558aa7d35fcbf031d32fc605b43ef9",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-13T19:55:54.442617+05:30",
+    "bbox_points": [
+      270.8,
+      791.2,
+      364.0,
+      980.8
+    ],
+    "headline": "न्यायिक व्यवस्था की व्यावहारिक जानकारी दी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के इंस्टीट्यूट आफ लीगल स्टडीज की ओर से विधि के विद्यार्थियों को न्यायिक व्यवस्था की व्यावहारिक जानकारी उपलब्ध कराने के उद्देश्य से गतिविधियां आयोजित की जा रही हैं",
+      "complete_article_checked": true,
+      "crop_binding": "6b89dfcfa2abae35e10755302bb39c4aa68e690d525a227284e71f6357e4d4b8"
+    }
+  },
+  "jagran-main-p22-1d7245b1541b": {
+    "decision": "reject",
+    "source_sha256": "fe128c646e12e4fb9e8290b155a527b3975b19f4c29c8459e60ac065a98c3ab4",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-13T19:55:54.152301+05:30",
+    "bbox_points": [
+      116.0,
+      158.8000030517578,
+      225.1999969482422,
+      609.2000122070312
+    ]
+  },
+  "jagran-main-p22-7403bdaf2c5d": {
+    "decision": "accept",
+    "source_sha256": "fe128c646e12e4fb9e8290b155a527b3975b19f4c29c8459e60ac065a98c3ab4",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-13T19:55:58.066730+05:30",
+    "bbox_points": [
+      108.0,
+      19.2,
+      573.8,
+      596.9
+    ],
+    "headline": "छात्रों को मशरूम उत्पादन एवं गुणवत्ता नियंत्रण की दी गई व्यावहारिक ट्रेनिंग",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) के वनस्पति विज्ञान विभाग की ओर से आयोजित तीन दिवसीय अंतरराष्ट्रीय सम्मेलन का शनिवार को समापन हो गया।",
+      "complete_article_checked": true,
+      "crop_binding": "d5fdc499751e9da3a607d1c79f49df1721f49f7879b990b795844b66ef640015"
+    }
+  },
+  "jagran-main-p22-966d54c12e1f": {
+    "decision": "reject",
+    "source_sha256": "fe128c646e12e4fb9e8290b155a527b3975b19f4c29c8459e60ac065a98c3ab4",
+    "note": "Omitted by pass1 vision review.",
+    "reviewed_at": "2026-12-13T19:55:54.152362+05:30",
+    "bbox_points": [
+      116.0,
+      5.199999809265137,
+      574.0,
+      611.2000122070312
+    ]
+  },
+  "jagran-main-p23-7c265c04f7d0": {
+    "decision": "reject",
+    "source_sha256": "a84507fd66f227c654c8aa1ea1ea0d6bbd18ab3783e7e5ff3f046c3feecd8800",
+    "note": "Rejected as it involves allegations/complaints regarding the legality of private exams at CCSU.",
+    "reviewed_at": "2026-12-13T19:55:54.152377+05:30",
+    "bbox_points": [
+      0.4000000059604645,
+      44.400001525878906,
+      108.4000015258789,
+      610.0
+    ]
+  },
+  "jagran-main-p23-a0270ae923e1": {
+    "decision": "accept",
+    "source_sha256": "a84507fd66f227c654c8aa1ea1ea0d6bbd18ab3783e7e5ff3f046c3feecd8800",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-13T19:55:54.442708+05:30",
+    "bbox_points": [
+      2.4,
+      1220.8,
+      115.6,
+      1486.8
+    ],
+    "headline": "महावीर विश्वविद्यालय में सतत विकास की चुनौतियों पर मंथन",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "शुभारंभ मुख्य अतिथि सीसीएसयू के अनुसंधान एवं विकास निदेशक प्रो. (डा.) वीरपाल सिंह",
+      "complete_article_checked": true,
+      "crop_binding": "b3735d997872001edfd1c4c3f9788d2b07c4ba3c28aec96480d243dd8fce4576"
+    }
+  },
+  "jagran-main-p23-ab5c1f928bf1": {
+    "decision": "accept",
+    "source_sha256": "a84507fd66f227c654c8aa1ea1ea0d6bbd18ab3783e7e5ff3f046c3feecd8800",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-13T19:55:58.066779+05:30",
+    "bbox_points": [
+      579.3,
+      792.0,
+      920.0,
+      1162.8
+    ],
+    "headline": "सीसीएसयू के इंस्टीट्यूट आफ लीगल स्टडीज की ओर से विधि के विद्यार्थियों को किताबी ज्ञान के साथ-साथ व्यवस्था की व्यावहारिक जानकारी उपलब्ध कराने के उद्देश्य से शैक्षणिक एवं विधिक गतिविधियां आयोजित की जा रही हैं।",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "student_benefit",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के इंस्टीट्यूट आफ लीगल स्टडीज की ओर से विधि के विद्यार्थियों को... शैक्षणिक एवं विधिक गतिविधियां आयोजित की जा रही हैं",
+      "complete_article_checked": true,
+      "crop_binding": "d26c98c607ed2eb3fba7b5b62f3d59a10722cef764434d8d8576b7efe6456655"
+    }
+  },
+  "jagran-main-p24-cf941970d5a1": {
+    "decision": "accept",
+    "source_sha256": "e93329923ac4d18275aecefa2fcfb68b757c812eda63c90b9233f2a612ff0045",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-13T19:56:29.550768+05:30",
+    "bbox_points": [
+      232.5,
+      953.2,
+      454.4,
+      1181.2
+    ],
+    "headline": "प्रथम सेमेस्टर के परीक्षा फार्म 15 तक भरने का मिला अवसर",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "neutral",
+      "relevance": "direct_ccsu",
+      "category": "routine_notice",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय की ओर से विषम सेमेस्टर परीक्षा फार्म भरवाए गए थे।",
+      "complete_article_checked": true,
+      "crop_binding": "813fe43214710e934a48efbda11b674bd3bd492dac27a18593c9b8b4b3e64e83"
+    }
+  },
+  "inext-main-p06-2b594f1ff9f0": {
+    "decision": "accept",
+    "source_sha256": "39512f9520a8dd8f1eab5e431e05b20357558aa7d35fcbf031d32fc605b43ef9",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-13T19:56:34.561294+05:30",
+    "bbox_points": [
+      364.5,
+      779.0,
+      777.2,
+      1148.0
+    ],
+    "headline": "वैज्ञानिक दृष्टिकोण और रिसर्च को समझाया",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "research",
+      "adverse_context": "none",
+      "evidence": "प्रो. (डॉ.) बीरपाल सिंह, निदेशक, अनुसंधान एवं विकास, चौधरी चरण सिंह विश्वविद्यालय मुख्य वक्ता",
+      "complete_article_checked": true,
+      "crop_binding": "a17e403ee3c8a08333bb18ce8aa109cfd26d4813456359253c52184e9da55b0d"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "articles": [
+    {
+      "key": "inext-p06-pg-research",
+      "publication": "inext",
+      "section": "main",
+      "page": 6,
+      "source_sha256": "39512f9520a8dd8f1eab5e431e05b20357558aa7d35fcbf031d32fc605b43ef9",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "वैज्ञानिक दृष्टिकोण और रिसर्च को समझाया",
+      "verified_source_text": "चौधरी चरण सिंह विवि के कुलपति",
+      "bbox_points": [
+        372.5,
+        788.8,
+        777.2,
+        1149.3
+      ]
+    },
+    {
+      "key": "jagran-p22-pg-mental-health",
+      "publication": "jagran",
+      "section": "main",
+      "page": 22,
+      "source_sha256": "fe128c646e12e4fb9e8290b155a527b3975b19f4c29c8459e60ac065a98c3ab4",
+      "complete_source_page_reviewed": true,
+      "note": "Visually discovered in page-scan outside existing accepted boxes.",
+      "headline": "मन को मजबूत बनाएगा यूजीसी, छात्र छात्राएं कहलाएंगे 'मेंटल हेल्थ चैंपियन'",
+      "verified_source_text": "यूजीसी ने उच्च शिक्षण संस्थानों को दिए निर्देश",
+      "bbox_points": [
+        50.6,
+        1089.2,
+        455.3,
+        1479.9
+      ]
+    }
+  ]
+}

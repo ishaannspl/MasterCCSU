@@ -1,0 +1,254 @@
+{
+ "date": "2026-12-13",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-ghaziabad-my-city-p07-8382e42c2be7": {
+   "source_sha256": "10af2aaebfeb670b4c3cb4b32f50f93fd5a039e9fe81a62e02ece2f28d91c489",
+   "image_sha256": "891a655e337d1884f72b269b46163082eee32157763c911c6b000c10b0658479",
+   "image_size": [
+    2385,
+    1068
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय की सेमेस्टर परीक्षाओं में बीसीए सेमेस्टर के विद्यार्थियों को जावा और प् Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "hindustan-main-p08-166817f6e46d": {
+   "source_sha256": "f4577ff0c02a32c4e4d70ab21c878c37b5a621553512e083a36718820456493b",
+   "image_sha256": "2c1f95f2ed5110b77bc1ef90794c8eb8c60726496a7b47e930090c4a88c58779",
+   "image_size": [
+    481,
+    819
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 4,
+    "urgency": 2,
+    "prominence": 5
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू में शोध निदेशक प्रो. बीरपाल सिंह ने कही। Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      481,
+      44
+     ],
+     [
+      0,
+      45,
+      481,
+      80
+     ]
+    ],
+    "body_start_y": 84,
+    "scale": 1.3,
+    "body_split_ys": [
+     409
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "hindustan-main-p08-3592c886e6c6": {
+   "source_sha256": "f4577ff0c02a32c4e4d70ab21c878c37b5a621553512e083a36718820456493b",
+   "image_sha256": "c52737fc1ca334ab8e25064173abaf85c5acb4f839d7aead58a66b71aad58a09",
+   "image_size": [
+    484,
+    1039
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू कैंपस के वनस्पति विज्ञान विभाग में प्रो. वी.पुरी की स्मृति में जारी अंतरराष्ट्रीय सम्मेलन.. Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      484,
+      81
+     ],
+     [
+      0,
+      99,
+      484,
+      195
+     ]
+    ],
+    "body_start_y": 204,
+    "scale": 1.3,
+    "body_split_ys": [
+     489
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "inext-main-p06-2b594f1ff9f0": {
+   "source_sha256": "39512f9520a8dd8f1eab5e431e05b20357558aa7d35fcbf031d32fc605b43ef9",
+   "image_sha256": "668c00617f657f084a5c892422782405067795ef0b2618ef79d5a9a563dc6dd1",
+   "image_size": [
+    1721,
+    1539
+   ],
+   "scores": {
+    "importance": 5,
+    "positivity": 4,
+    "urgency": 2,
+    "prominence": 5
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "प्रो. (डॉ.) बीरपाल सिंह, निदेशक, अनुसंधान एवं विकास, चौधरी चरण सिंह विश्वविद्यालय मुख्य वक्ता Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "inext-main-p06-2ba8386724fc": {
+   "source_sha256": "39512f9520a8dd8f1eab5e431e05b20357558aa7d35fcbf031d32fc605b43ef9",
+   "image_sha256": "3211c8bfeb40b9c8996fa32004b7ec8166cfdb977a277bedcffc515d192614fc",
+   "image_size": [
+    389,
+    791
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू के इंस्टीट्यूट आफ लीगल स्टडीज की ओर से विधि के विद्यार्थियों को न्यायिक व्यवस्था की व्यावहा Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+   "headline_presentation": {
+    "reviewed": true,
+    "note": "Auto-reflowed tall column into balanced columns with straight headline.",
+    "lines_pixels": [
+     [
+      0,
+      0,
+      389,
+      41
+     ],
+     [
+      0,
+      50,
+      389,
+      95
+     ]
+    ],
+    "body_start_y": 104,
+    "scale": 1.3,
+    "body_split_ys": [
+     429
+    ],
+    "spacing_pixels": 12
+   }
+  },
+  "jagran-main-p24-cf941970d5a1": {
+   "source_sha256": "e93329923ac4d18275aecefa2fcfb68b757c812eda63c90b9233f2a612ff0045",
+   "image_sha256": "9f930870708b9316c48c3ef5cd72813e5e97231f2fd1d1314b7eec5e5dcd2ecf",
+   "image_size": [
+    926,
+    951
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 0,
+    "urgency": 4,
+    "prominence": 2
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय की ओर से विषम सेमेस्टर परीक्षा फार्म भरवाए गए थे। Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  }
+ },
+ "layout_presentation": {
+  "reviewed": true,
+  "note": "simplepack: VC photos biggest on top, other photos top band, text columns below (one row).",
+  "config_fingerprint": "4e179b2773fc0f7b4c8bbfea0ad039ce315295d4f8eba1e555af2b862269a0b3",
+  "article_cards": {
+   "amarujala-ghaziabad-my-city-p07-8382e42c2be7": "891a655e337d1884f72b269b46163082eee32157763c911c6b000c10b0658479",
+   "hindustan-main-p08-166817f6e46d": "098733b439f3866f86e87653121809294491196f7e5690ec0dd978ebdf3b2c47",
+   "hindustan-main-p08-3592c886e6c6": "0f68b7cfbda0948e8a127c794ed3a3ad40662cd9e0b983dbd2c3f8cd8e130ce5",
+   "inext-main-p06-2b594f1ff9f0": "668c00617f657f084a5c892422782405067795ef0b2618ef79d5a9a563dc6dd1",
+   "inext-main-p06-2ba8386724fc": "33b34a9d0e0d9993b623b652ac082e10405f8a896dcc31c8e306ca66e763074e",
+   "jagran-main-p24-cf941970d5a1": "9f930870708b9316c48c3ef5cd72813e5e97231f2fd1d1314b7eec5e5dcd2ecf"
+  },
+  "frames": {
+   "inext-main-p06-2b594f1ff9f0": [
+    60,
+    980,
+    1131,
+    1969
+   ],
+   "amarujala-ghaziabad-my-city-p07-8382e42c2be7": [
+    1136,
+    980,
+    3272,
+    1969
+   ],
+   "hindustan-main-p08-166817f6e46d": [
+    60,
+    1974,
+    2737,
+    3390
+   ],
+   "jagran-main-p24-cf941970d5a1": [
+    2742,
+    1974,
+    3272,
+    2555
+   ],
+   "hindustan-main-p08-3592c886e6c6": [
+    2742,
+    2560,
+    3272,
+    3043
+   ],
+   "inext-main-p06-2ba8386724fc": [
+    2742,
+    3048,
+    3272,
+    3390
+   ]
+  }
+ }
+}
