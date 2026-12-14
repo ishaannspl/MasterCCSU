@@ -1,0 +1,170 @@
+{
+  "amarujala-my-city-p06-2b608fa62632": {
+    "decision": "accept",
+    "source_sha256": "5dce62d5cf55db1cd91bb7d2a61bc9e78411a4033f4c030e7f5d59463021218a",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-14T21:08:15.229600+05:30",
+    "bbox_points": [
+      328.8,
+      557.6,
+      490.0,
+      716.8
+    ],
+    "headline": "भारत को जानो प्रतियोगिता",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय के अटल सभागार में क्षेत्र स्तरीय भारत को जानो प्रतियोगिता कराई।",
+      "complete_article_checked": true,
+      "crop_binding": "c824f539ee41f60fe72d444a74767b1cf71389e7433e927695861a245b245284"
+    }
+  },
+  "jagran-main-p19-417fc497d043": {
+    "decision": "accept",
+    "source_sha256": "5535e60dfec31d69e37fccdde60d91106bf9658726929c313a2970bf4fa70157",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-14T21:08:15.229781+05:30",
+    "bbox_points": [
+      2.4,
+      634.2,
+      701.4,
+      867.2
+    ],
+    "parts_points": [
+      [
+        2.4,
+        634.2,
+        701.4,
+        652.8
+      ],
+      [
+        2.4,
+        654.8,
+        113.6,
+        867.2
+      ]
+    ],
+    "parts_layout": "reading_order",
+    "parts_width_points": 111.2,
+    "headline": "जनगणना में संस्कृत को भाषा के रूप में अंकित कराने का आह्वान",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "community_benefit",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय में संस्कृत विभाग के सह विभागाध्यक्ष डा. प्रशांत ने लोगों से आग्रह किया",
+      "complete_article_checked": true,
+      "crop_binding": "675749f3c0ead49256fd52d6159cb0511e814c1256afb047aef23145a98f4777"
+    }
+  },
+  "jagran-main-p19-64582cea860e": {
+    "decision": "accept",
+    "source_sha256": "5535e60dfec31d69e37fccdde60d91106bf9658726929c313a2970bf4fa70157",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-14T21:08:09.654581+05:30",
+    "bbox_points": [
+      0.9,
+      57.9,
+      919.2,
+      628.8
+    ],
+    "headline": "कनिष्ठ में हस्तिनापुर और वरिष्ठ वर्ग में उत्तराखंड पश्चिम प्रांत की टीम विजयी",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "सीसीएसयू के अटल सभागार में हुई क्षेत्रीय स्तरीय भारत को जानो प्रतियोगिता",
+      "complete_article_checked": true,
+      "crop_binding": "e33eec24c214f0b8c7515e832625afa2658f83c9cc09c85200da37ac6e815c53"
+    }
+  },
+  "jagran-main-p19-b3928c5eaa9f": {
+    "decision": "reject",
+    "source_sha256": "5535e60dfec31d69e37fccdde60d91106bf9658726929c313a2970bf4fa70157",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p19-64582cea860e",
+    "reviewed_at": "2026-12-14T21:08:19.354534+05:30",
+    "bbox_points": [
+      463.20001220703125,
+      114.0,
+      572.0,
+      319.20001220703125
+    ]
+  },
+  "jagran-main-p20-084609381783": {
+    "decision": "accept",
+    "source_sha256": "24a18f2f9babc68257edfb79926db3cd6c62e1f0af0f64720527213b465d86ec",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-14T21:08:14.327409+05:30",
+    "bbox_points": [
+      463.6,
+      58.0,
+      920.0,
+      1153.3
+    ],
+    "headline": "सीसीएसयू के छात्र रहे डा. दिनेश अमेरिका की टेक्सास टेक यूनिवर्सिटी में बने असिस्टेंट प्रोफेसर",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "achievement",
+      "adverse_context": "none",
+      "evidence": "चौधरी चरण सिंह विश्वविद्यालय (सीसीएसयू) के पूर्व छात्र एवं स्वर्ण पदक विजेता डा. दिनेश कुमार सैनी",
+      "complete_article_checked": true,
+      "crop_binding": "5f2250eae7bca67dec7be5137696b41c05af3278debe9a27c3edacf445a48bc0"
+    }
+  },
+  "jagran-main-p20-f8a86fe16c4a": {
+    "decision": "reject",
+    "source_sha256": "24a18f2f9babc68257edfb79926db3cd6c62e1f0af0f64720527213b465d86ec",
+    "note": "Contained inside multi-column CCSU clip jagran-main-p20-084609381783",
+    "reviewed_at": "2026-12-14T21:08:19.354575+05:30",
+    "bbox_points": [
+      578.7999877929688,
+      504.3999938964844,
+      688.0,
+      822.7999877929688
+    ]
+  },
+  "janwani-main-p06-0c7c88028db5": {
+    "decision": "reject",
+    "source_sha256": "a182e4e2b990eab5ae84debea2a0f06b09899655ccb40e79bcb1ae3428ce6aaf",
+    "note": "Pass-2 clip audit: This is a general religious event report (monthly yagya and discourse at Gurukul Prabhat Ashram) wit",
+    "reviewed_at": "2026-12-14T21:08:47.123725+05:30",
+    "bbox_points": [
+      406.6000061035156,
+      145.1999969482422,
+      540.2000122070312,
+      240.39999389648438
+    ],
+    "headline": "गुरुकुल प्रभात आश्रम टीकरी में मासिक यज्ञ एवं वैदिक प्रवचन का आयोजन"
+  },
+  "janwani-main-p06-d6bf6a5ffec7": {
+    "decision": "accept",
+    "source_sha256": "a182e4e2b990eab5ae84debea2a0f06b09899655ccb40e79bcb1ae3428ce6aaf",
+    "note": "Reviewed via batch review",
+    "reviewed_at": "2026-12-14T21:08:13.934276+05:30",
+    "bbox_points": [
+      406.6,
+      240.8,
+      540.2,
+      418.8
+    ],
+    "headline": "विवेकानन्द निरन्तर समर्पित स्वामी महाराज",
+    "selection_review": {
+      "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec",
+      "sentiment": "positive",
+      "relevance": "direct_ccsu",
+      "category": "meaningful_event",
+      "adverse_context": "none",
+      "evidence": "CCSU is named in this second story of the same printed block (auto-split by verify).",
+      "complete_article_checked": true,
+      "crop_binding": "162cf159b98d6fc5ea59de5727f5c52855aed1e8d85d525ef94d49014ac24d9e"
+    }
+  }
+}

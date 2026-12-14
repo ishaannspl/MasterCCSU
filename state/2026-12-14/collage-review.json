@@ -1,0 +1,91 @@
+{
+ "date": "2026-12-14",
+ "selection_policy": {
+  "id": "positive-neutral-ccsu",
+  "version": 2,
+  "name": "Positive and neutral CCSU news",
+  "fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+ },
+ "articles": {
+  "amarujala-my-city-p06-2b608fa62632": {
+   "source_sha256": "5dce62d5cf55db1cd91bb7d2a61bc9e78411a4033f4c030e7f5d59463021218a",
+   "image_sha256": "6776b8965a3e5ee79c6be67ea2ef92d425e50cb5fc2186a5612b5c03e0319f04",
+   "image_size": [
+    672,
+    664
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय के अटल सभागार में क्षेत्र स्तरीय भारत को जानो प्रतियोगिता कराई। Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p19-417fc497d043": {
+   "source_sha256": "5535e60dfec31d69e37fccdde60d91106bf9658726929c313a2970bf4fa70157",
+   "image_sha256": "e8195ffce64a96bb53ec224bb9fcc40b7d2ef394fdba8a14542752c5fa8a0353",
+   "image_size": [
+    463,
+    904
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "चौधरी चरण सिंह विश्वविद्यालय में संस्कृत विभाग के सह विभागाध्यक्ष डा. प्रशांत ने लोगों से आग्रह किया Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "jagran-main-p19-64582cea860e": {
+   "source_sha256": "5535e60dfec31d69e37fccdde60d91106bf9658726929c313a2970bf4fa70157",
+   "image_sha256": "24e9b40a1ecef391bd12a912af43a27e5e1c981bfa9cdc91e3208fab705f2e7f",
+   "image_size": [
+    3827,
+    2379
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 4
+   },
+   "body_text_pixels": 32,
+   "branding_present": false,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "सीसीएसयू के अटल सभागार में हुई क्षेत्रीय स्तरीय भारत को जानो प्रतियोगिता Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  },
+  "janwani-main-p06-d6bf6a5ffec7": {
+   "source_sha256": "a182e4e2b990eab5ae84debea2a0f06b09899655ccb40e79bcb1ae3428ce6aaf",
+   "image_sha256": "7261a922e1d2373042bca142932638a133f62b0b92306b697f71f0356d4949d3",
+   "image_size": [
+    557,
+    742
+   ],
+   "scores": {
+    "importance": 4,
+    "positivity": 3,
+    "urgency": 2,
+    "prominence": 3
+   },
+   "body_text_pixels": 32,
+   "branding_present": true,
+   "masthead_present": false,
+   "masthead_review_note": "Full selected clipping inspected: no standalone newspaper masthead present.",
+   "reason": "CCSU is named in this second story of the same printed block (auto-split by verify). Evaluated and ranked for university impact.",
+   "policy_fingerprint": "a4d777700ea722584fb416133e32ed229b3167f6478842a276c2c2962a98e0ec"
+  }
+ }
+}
